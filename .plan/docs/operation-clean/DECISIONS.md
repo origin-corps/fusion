@@ -432,6 +432,10 @@ is not touched without an operator decision.
 - The first sweep died with `WinError 206` (path too long) after 33,284 mirrored backups. It was
   completed with a flat, hash-named backup: `.plan/.rea-tmp/rlb-20261113-113652/` (83 entries,
   `index.jsonl` maps every rewritten file to its backup). Re-running the sweep changes 0 files.
+- **Cleanup (2026-11-18):** the failed mirrored-backup tree
+  `.plan/.rea-tmp/rename-lowerf-backup-20261113-105000` (628 nested levels / 33,284 files /
+  6.0 GB) was removed after verifying the flat backup `rlb-20261113-113652` (83 `.bak` files +
+  `index.jsonl`, 6.4 MB). Originals under `.plan/` verified intact; `.plan/.rea-tmp` is now 48 MB.
 - Excluded on purpose: `.git`, `.mimosa`, build trees, `__pycache__`, `.rea-tmp` snapshots, every
   `*.bak*` / backup copy, and this file (the decision log keeps the historical spelling).
 - Wire format: the writer magic is lowered; the reader keeps the pre-D-28 spelling as a fourth
