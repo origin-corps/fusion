@@ -4,12 +4,12 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-11-28 17:30:44** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-11-28 18:10:02** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `4f640d8 merge origin/main into local main`
-- branch: `## main` (dirty entries: 0)
+- HEAD: `28222d3 docs(plan): refer to sessions without product names`
+- branch: `## main` (dirty entries: 2)
 - submodule `code`: ## main...origin/main
 - submodule `transformers`: ## main...origin/main
 - push: operator-ordered 2026-11-13 (commit + push all three repos)

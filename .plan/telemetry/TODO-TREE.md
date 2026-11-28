@@ -167,7 +167,7 @@ Gate evidence: `ctest --test-dir build-gate -j 4` → **78/78 passed, 0 failed, 
 - [x] T9.1 Dashboard after EVERY step (regen + paste in chat) — **DONE this session**: regenerated
       after every completed step (L2b, L2c, L2d, docs, gate); standing rule continues on every
       future step.
-- [ ] T9.2 All 7 verifiers green at every checkpoint
+- [x] T9.2 All 7 verifiers green at every checkpoint
 - [ ] T9.3 Ledger tags updated as items close (nothing silently open)
 - [ ] T9.4 **GRAPHIFY reminder (operator, 2026-11-12): regenerate the full `fusion/` graph** with
       the graphify skill (both component repos + `.plan` in scope; `graphify-out/` is git-ignored
