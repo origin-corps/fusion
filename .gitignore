@@ -7,6 +7,7 @@ graphify-out/
 
 # Session/runtime state - changes every session, never knowledge content.
 .mimosa/
+.ztmp/
 
 # Heavy scratch. Verifier scripts and notes (.py/.md) stay tracked.
 .rea-tmp/
