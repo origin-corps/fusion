@@ -8,16 +8,16 @@
 
 ## Sources
 
-1. **Session A** (MiniMax `mvs_a628699fe5b548a2aaf7bfdd610c20e8`,
+1. **Session A** (`mvs_a628699fe5b548a2aaf7bfdd610c20e8`,
    `.minimax/v2/sessions/2026/11/13/06-14-19-094-session_*/messages.jsonl`,
    `todowrite` tool, 6 snapshots, last = 9 items).
-2. **Session B** (dsh `session-a67a52b9-f231-42c5-8d58-7bfe64038e4d`,
+2. **Session B** (`session-a67a52b9-f231-42c5-8d58-7bfe64038e4d`,
    `.dsh/sessions/--C-Users-thaku-Workspaces-fusion--/session-*/session.v4.jsonl.zstd`
    (zstd, v4; `todo/write` + `tool/call todo_write`, 10 snapshots, last = 10 items)).
-3. **Session C** (Claude Code, name exactly `Greeting session`, this workspace,
+3. **Session C** (name exactly `Greeting session`, this workspace,
    `mcp__ccd_turn__update_plan`).
-   **Correction to the request's premise:** there are not one but **six** Claude
-   Code sessions in this workspace named exactly `Greeting session`
+   **Correction to the request's premise:** there are not one but **six**
+   sessions in this workspace named exactly `Greeting session`
    (`191e8d5a`, `7ea01dbb`, `8500d7cc`, `9074d79a`, `b1399a8e`, `d11c6ae9`
    under `.claude/projects/C--Users-thaku-Workspaces-fusion/`; `d11c6ae9` is
    the currently running interactive one). All six were read; their to-dos are
