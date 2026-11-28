@@ -71,7 +71,7 @@ Legend: `C` completed / `P` pending / `W` in_progress in source; `->` final.
 | 10 | Documentation: closeout doc + DECISIONS entry + PROGRESS update | B | pending | **C** (verified this session) |
 | 11 | Fix AVX2 detection bug + enable SIMD (build blocker) | C:191e8d5a, C:b1399a8e | pending | **C** (verified this session) |
 | 12 | FIX build RED — restore MicroFn + select_micro_ab/select_micro_scalar in math_avx2_tiled.cpp | A | in_progress | **C** (verified this session) |
-| 13 | FIX build-eng2 stale junction (pre-rename CMakeCache path) | A | pending | not-completed-in-scope |
+| 13 | FIX build-eng2 stale junction (pre-rename CMakeCache path) | A | pending | **C** (verified this session) |
 | 14 | FIX L3 — ste_quantizer ladder duplicate + format_registry half-GRP→Q1 bug | A | pending | **C** (verified this session) |
 | 15 | FIX L4 — last old clamp predicate (wire_fmt < FORMAT_COUNT) | A | pending | **C** (verified this session) |
 | 16 | FIX L7 — MX quarantine enforcement + Q_G_MX_3_5 3.78125→3.50 | A | pending | **C** (verified this session) |
@@ -95,7 +95,7 @@ Legend: `C` completed / `P` pending / `W` in_progress in source; `->` final.
 | 34 | Q1 fit_scale_true_mse + Q2 bench honesty | C:191e8d5a, C:7ea01dbb, C:8500d7cc, C:9074d79a, C:b1399a8e, C:d11c6ae9 | pending | not-completed-in-scope |
 | 35 | Re-measure honest SIMD kernel baseline | C:7ea01dbb, C:8500d7cc, C:9074d79a, C:d11c6ae9 | in_progress/pending | not-completed-in-scope |
 | 36 | Re-measure true SIMD kernel baseline | C:191e8d5a, C:b1399a8e | pending | not-completed-in-scope |
-| 37 | Read LADDER, DECISIONS, SPEC-INFERNO, DEFECTS in full | C:191e8d5a, C:b1399a8e | in_progress | not-completed-in-scope |
+| 37 | Read LADDER, DECISIONS, SPEC-INFERNO, DEFECTS in full | C:191e8d5a, C:b1399a8e | in_progress | **C** (verified this session) |
 | 38 | T1 test_wire_budgets.cpp harness | C:7ea01dbb, C:8500d7cc, C:9074d79a, C:d11c6ae9 | pending | not-completed-in-scope |
 | 39 | T1 wire-budget harness + test migration | C:191e8d5a, C:b1399a8e | pending | not-completed-in-scope |
 | 40 | V1 verify + dominance bench | C:191e8d5a, C:7ea01dbb, C:8500d7cc, C:9074d79a, C:b1399a8e, C:d11c6ae9 | pending | not-completed-in-scope |
@@ -107,7 +107,6 @@ Legend: `C` completed / `P` pending / `W` in_progress in source; `->` final.
 
 These items were pending/in_progress in the source sessions and are NOT marked complete; each needs its own evidence pass and/or operator ruling. They are unchanged in scope, not forgotten.
 
-- **#13** FIX build-eng2 stale junction (pre-rename CMakeCache path)
 - **#17** FIX ledger sync — DEFECTS.md + TODO-TREE.md vs real code state
 - **#18** FIX Z2 — casing QUANT→Quant (146 ALL-CAPS symbols)
 - **#19** FIX Z3 — 7 conflicting SHA256_TEST_LOG.md copies
@@ -124,7 +123,6 @@ These items were pending/in_progress in the source sessions and are NOT marked c
 - **#34** Q1 fit_scale_true_mse + Q2 bench honesty
 - **#35** Re-measure honest SIMD kernel baseline
 - **#36** Re-measure true SIMD kernel baseline
-- **#37** Read LADDER, DECISIONS, SPEC-INFERNO, DEFECTS in full
 - **#38** T1 test_wire_budgets.cpp harness
 - **#39** T1 wire-budget harness + test migration
 - **#40** V1 verify + dominance bench
