@@ -4,14 +4,14 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-11-29 12:25:03** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-11-29 12:58:57** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `18dbcc4 chore(submodule): point transformers at f995236 (CI GCC-15)`
-- branch: `## main` (dirty entries: 11)
-- submodule `code`: ## main...origin/main [ahead 1]
-- submodule `transformers`: ## main...origin/main [ahead 1]
+- HEAD: `ed243e7 chore(submodule): point transformers at 9e999cb (D-6 bug #3 scalar+AVX2 padding fix; CI)`
+- branch: `## main` (dirty entries: 1)
+- submodule `code`: ## main...origin/main
+- submodule `transformers`: ## main...origin/main
 - push: operator-ordered 2026-11-13 (commit + push all three repos)
 
 ## 1. Plan verifiers (live run)
