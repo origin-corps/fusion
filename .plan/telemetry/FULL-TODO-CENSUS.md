@@ -1,7 +1,9 @@
 # Fusion Superproject — Full To-Do Census
 
-> **Generated:** 2026-11-18 · **Scope:** the whole `fusion/` superproject (plan tree + both
-> engine repos). Every number below is read from disk, not from memory.
+> **Generated:** 2026-11-29 (zero-drift round: every §0 number re-verified live on disk —
+> census.py run + checkbox counts + JSON parses; prior snapshot 2026-11-18) · **Scope:** the
+> whole `fusion/` superproject (plan tree + both engine repos). Every number below is read
+> from disk, not from memory.
 > **Regen:** `python .plan/.rea-tmp/census.py` (counts) · `python .plan/.rea-tmp/plan_scan.py`
 > (plan-side sweep) · `python .plan/.rea-tmp/opclean_state.py` (Operation Clean code state).
 
@@ -9,19 +11,25 @@
 
 | Ledger | Open | Total | Source |
 |---|---|---|---|
-| Grind tree (`TODO-TREE.md`) | **45** | 78 | `.plan/telemetry/TODO-TREE.md` |
-| Defect ledger (`DEFECTS.md`) | **58** | 58 open | `.plan/review-tracking/DEFECTS.md` |
-| Master plan Phase-0 OPEN bullets | **21** | — | master plan §11 (L2335–L2363) |
+| Grind tree (`TODO-TREE.md`) | **44** | 78 (34 done) | `.plan/telemetry/TODO-TREE.md` |
+| Defect ledger (`DEFECTS.md`) | **55 pending** | 61 rows (3 fixed · 3 verified-not-a-bug) | `.plan/review-tracking/DEFECTS.md` |
+| Master plan Phase-0 OPEN bullets | **22** (`[OPEN-` occurrences, census.py rule) · **20** (bold-tagged queue, gen_dashboard.py rule) | — | master plan; two script counting rules differ — unification queued |
 | Operation Clean task register | **9 open** | 24 | `.plan/docs/operation-clean/PLAN.md` |
 | Verification gates (V1–V33) | 33 gates | 33 | master plan §14 |
 | Execution phases | 9 | 9 | master plan §11 |
 | Review findings queue (`FIX_QUEUE.json`) | **51** | 51 | `.plan/review-tracking/` |
 | Verified findings (`findings_verified.json`) | 44 confirmed · 59 incomplete · 21 unverified · 23 refuted | 147 | same |
-| **Source `TODO`/`FIXME`/`HACK` markers** | **0** | — | `transformers/` + `code/` (both clean) |
+| **Source `TODO`/`FIXME`/`HACK` markers** | **0** | — | `transformers/` + `code/` (both clean, 2026-11-29 re-run) |
 
-**Plan-side open checkboxes: 103.** (45 tree + 58 defects; every other `.md` in the tree is
+**Plan-side open checkboxes: 99.** (44 tree + 55 defects; every other `.md` in the tree is
 either prose or a closed ledger — `code/payloads/skills/**` checklists are third-party
 artefacts, not project to-dos, and are excluded.)
+
+> **2026-11-29 refresh note:** §0 is the live-verified snapshot. Sections 1+ below remain the
+> 2026-11-18 detailed snapshot pending their own regen — do not cite their per-item counts
+> against §0 until refreshed. The Phase-0 discrepancy (22 vs 20) is a counting-rule difference
+> between `census.py` (every `[OPEN-` occurrence in the master plan) and `gen_dashboard.py`
+> (only bold-tagged `**[OPEN-…**` queue items); both rules are recorded here as-is.
 
 ---
 
