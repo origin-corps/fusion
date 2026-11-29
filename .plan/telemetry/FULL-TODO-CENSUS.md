@@ -13,7 +13,7 @@
 |---|---|---|---|
 | Grind tree (`TODO-TREE.md`) | **44** | 78 (34 done) | `.plan/telemetry/TODO-TREE.md` |
 | Defect ledger (`DEFECTS.md`) | **58 pending** (55 top-level + 3 indented sub-items) | 64 rows (3 fixed · 3 verified-not-a-bug) | `.plan/review-tracking/DEFECTS.md` |
-| Master plan Phase-0 OPEN bullets | **22** (`[OPEN-` occurrences, census.py rule) · **20** (bold-tagged queue, gen_dashboard.py rule) | — | master plan; two script counting rules differ — unification queued |
+| Master plan Phase-0 OPEN bullets | **20** (bold-tagged `**[OPEN-…**` queue items — unified rule, 2026-11-29) | — | master plan §11 Phase-0; the two prose `[OPEN-…]` mentions at L1061/L1065 are cross-references, not items |
 | Operation Clean task register | **9 open** | 24 | `.plan/docs/operation-clean/PLAN.md` |
 | Verification gates (V1–V33) | 33 gates | 33 | master plan §14 |
 | Execution phases | 9 | 9 | master plan §11 |
@@ -34,13 +34,13 @@ artefacts, not project to-dos, and are excluded.)
 
 > **2026-11-29 refresh note:** §0 is the live-verified snapshot. Sections 1+ below remain the
 > 2026-11-18 detailed snapshot pending their own regen — do not cite their per-item counts
-> against §0 until refreshed. The Phase-0 discrepancy (22 vs 20) is a counting-rule difference
-> between `census.py` (every `[OPEN-` occurrence in the master plan) and `gen_dashboard.py`
-> (only bold-tagged `**[OPEN-…**` queue items); both rules are recorded here as-is.
+> against §0 until refreshed. Phase-0 counting is now **unified** on the bold-tagged queue
+> rule (20 items) across `census.py` and `gen_dashboard.py`; the old 22-vs-20 discrepancy was
+> two prose cross-references (L1061/L1065) counted as items.
 
 ---
 
-## 1. Grind tree — 45 open (`.plan/telemetry/TODO-TREE.md`)
+## 1. Grind tree — 44 open (`.plan/telemetry/TODO-TREE.md`, regen 2026-11-29)
 
 ### T1 · Loop Transformers (5)
 - [ ] **T1.2** Loop-exit policy decision (OPEN-DECISION #6) — evidence note → operator ruling
@@ -68,9 +68,10 @@ artefacts, not project to-dos, and are excluded.)
 - [ ] **T5.2** MX family ruling (D-13 quarantine vs fix) informed by T5.1
 - [ ] **T5.3** Security audit 2/10 — MX quarantine enforcement (no MX id sneaks into the wire path)
 
-### T6 · DSpine × NCM merger (2)
+### T6 · DSpine × NCM merger (3)
 - [ ] **T6.1** NCM full read — arXiv `2610.14162` Appendix F.1.1 + I (OPEN-RESEARCH #10) — browser
 - [ ] **T6.2** DSpine §3c spec × NCM §3b spec → **merger design** (one generation-mechanism doc)
+- [ ] **T6.4** Security audit 3/10 — generation paths (V20 class: JIT-emitted C++ bounds)
 
 ### T7 · EAIN (3)
 - [ ] **T7.1** Scope to the implementable subset (OPEN-DESIGN #7) — per-unit importance/decay + thresholded activation + local plasticity
@@ -82,8 +83,7 @@ artefacts, not project to-dos, and are excluded.)
 - [ ] **T8.2** Security audit 4–10 across Inferno (memory-safety, dead code, bench honesty)
 - [ ] **T8.3** Gap review vs origin requirement → close every miss
 
-### T9 · Cross-cutting (3)
-- [ ] **T9.2** All 7 verifiers green at every checkpoint
+### T9 · Cross-cutting (2)
 - [ ] **T9.3** Ledger tags updated as items close (nothing silently open)
 - [ ] **T9.4** **GRAPHIFY** — regenerate the full `fusion/` graph with the graphify skill (both component repos + `.plan` in scope)
 
@@ -191,7 +191,7 @@ artefacts, not project to-dos, and are excluded.)
 
 ---
 
-## 3. Master plan Phase-0 OPEN ledger — 21 bullets (master plan §11, L2335–L2363)
+## 3. Master plan Phase-0 OPEN ledger — 20 bullets (master plan §11, L2336–L2363; unified bold-tag rule)
 
 **15 × OPEN-DECISION**
 1. #5 — shared weights vs separate weights for transformed layers
@@ -226,6 +226,11 @@ artefacts, not project to-dos, and are excluded.)
 ---
 
 ## 4. Operation Clean register — 24 tasks, 9 still open
+
+> **Lane note (2026-11-29):** §4, §9 and §10 carry **Operation Clean agent's lane** (the
+> `transformers/` engine work: S1/S2, L3/L4/L7, Q1/Q2/Z2, build state). Their state below is
+> the 2026-11-18 snapshot; the OC agent's own rounds supersede it — do not cite these rows
+> against the live engine state, and this agent does not rewrite them.
 
 **Verified closed:** L1 (enum + validity, `FORMAT_COUNT=69`, `format_is_valid`, `kFormatValid`) ·
 L2 (+ L2b/L2c/L2d — refinement, ternary, half-retirement; gate **78/78**) · L5 (consumers) ·
@@ -308,6 +313,11 @@ Phase 6 Training · Phase 6b NCM · Phase 7 Docs, release, cleanup.
 
 ## 9. Infra / hygiene debt (not in any ledger)
 
+> **Lane note (2026-11-29):** rows 1–3 below (build-eng2 junction, MicroFn symbols, the
+> `transformers/` working tree) are **Operation Clean agent's lane** — snapshot state, do not
+> cite as live. Row 4 (`graphify-out/` staleness → T9.4) is **this agent's lane** (fusion
+> telemetry, regenerable output).
+
 - `transformers/build-eng2/` — a **stale junction** whose CMakeCache points at the pre-rename
   `transformers-fusion/` path; `cmake -S . -B build-eng2` refuses to reconfigure. Delete the
   junction (not its target) and re-create. Working alternative: `transformers/build-gate/`.
@@ -322,6 +332,9 @@ Phase 6 Training · Phase 6b NCM · Phase 7 Docs, release, cleanup.
 ---
 
 ## 10. Master priority queue (what to pull next)
+
+> **Lane note (2026-11-29):** items 1–7 are **Operation Clean agent's lane** (engine
+> build/codec/test work). Items 8–10 are the research/docs grind — this agent's lane.
 
 1. **Unbreak the build** — restore the 3 `MicroFn` symbols in `math_avx2_tiled.cpp`; drop the
    stale `build-eng2` junction.
