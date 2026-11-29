@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|
 | Fusion superproject | `fusion/` | origin-labs-ai/fusion | see `git log -1` | main | dirty (telemetry + publication WIP, pre-existing) |
 | Transformers-Fusion | `fusion/transformers/` (submodule) | origin-labs-ai/transformers | `28373ed` | main | 4 modified + 3 untracked (pre-existing, peer work) **[V]** |
-| Reference fork | `fusion/.ref/llama.cpp/` | ggml-org/llama.cpp | `61dbf49228c8a96b72e40c89d93cb7c003411f8c` | master | clean, 0 entries **[V]** |
+| Reference fork | `fusion/_ref/llama.cpp/` | ggml-org/llama.cpp | `61dbf49228c8a96b72e40c89d93cb7c003411f8c` | master | clean, 0 entries **[V]** |
 | CodeFusion | `fusion/code/` (submodule) | origin-labs-ai/code | HEAD at superproject commit | main | out of scope (D-28 rule: do not touch) |
 
 Reference fork upstream pin (verified `git log -1`):
@@ -19,7 +19,7 @@ Reference fork upstream pin (verified `git log -1`):
 Hexagon: add support for IQ2_XXS and NVFP4 (#31954)
 ```
 
-**License:** llama.cpp / ggml = MIT, "Copyright (c) 2023-2026 The ggml authors" (`head -5 .ref/llama.cpp/LICENSE`). MIT permits reuse, adaptation and redistribution; we preserve attribution by recording the source commit + file in `MIGRATION-MATRIX.md` for every ported implementation. No GPL/AGPL code is pulled in. **Transformers-Fusion = Apache-2.0** (`transformers/LICENSE`). MIT → Apache-2.0 incorporation is compatible; however a ported file must carry a notice that it is derived from ggml/llama.cpp (MIT, copyright notice retained) and is distributed under Apache-2.0. Every ported kernel in this mission carries such a header.
+**License:** llama.cpp / ggml = MIT, "Copyright (c) 2023-2026 The ggml authors" (`head -5 _ref/llama.cpp/LICENSE`). MIT permits reuse, adaptation and redistribution; we preserve attribution by recording the source commit + file in `MIGRATION-MATRIX.md` for every ported implementation. No GPL/AGPL code is pulled in. **Transformers-Fusion = Apache-2.0** (`transformers/LICENSE`). MIT → Apache-2.0 incorporation is compatible; however a ported file must carry a notice that it is derived from ggml/llama.cpp (MIT, copyright notice retained) and is distributed under Apache-2.0. Every ported kernel in this mission carries such a header.
 
 ## 2. Toolchain
 
@@ -122,7 +122,7 @@ Known from source reads so far:
 # toolchain
 clang++ --version; cmake --version; ninja --version
 # reference identity
-git -C .ref/llama.cpp log -1 --format='%H %ad %s'
+git -C _ref/llama.cpp log -1 --format='%H %ad %s'
 # build + tests
 cd transformers/build-gate && ninja && ctest --output-on-failure -j 6
 # kernels baseline

@@ -365,7 +365,7 @@ def pages() -> list[dict]:
     ]))
     P.append(wp("23. Inferno", [
         "Inferno is the kernel and training-engine programme.",
-        "The spec lives in `SPEC-INFERNO.md`.",
+        "The spec lives in `INFERNO.md`.",
         "The programme has its own benchmarks and its own targets.",
         "The programme is part of the engine, not a separate product.",
         "The next section describes serving.",

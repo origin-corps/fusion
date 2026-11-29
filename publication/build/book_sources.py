@@ -217,7 +217,7 @@ CHAPTERS = [
 
     # Part III
     dict(id="engine-spec", part="III", title="The training engine specification",
-         sources=["transformers/SPEC-INFERNO.md"]),
+         sources=["transformers/INFERNO.md"]),
     dict(id="engine-arch", part="III", title="Engine architecture",
          sources=[".plan/_archive/docs/ARCHITECTURE.md"]),
     dict(id="engine-api", part="III", title="The engine API",
