@@ -17,7 +17,7 @@
     <a href="#-what-fusion-is"><b>Fusion</b></a> •
     <a href="#-research-foundation"><b>Research</b></a> •
     <a href="#-architecture"><b>Architecture</b></a> •
-    <a href="#-the-decision-log-d-01--d-31"><b>Decisions</b></a> •
+    <a href="#-the-decision-log-d-01--d-33"><b>Decisions</b></a> •
     <a href="#-the-mathematics"><b>Math</b></a> •
     <a href="#-theorems-and-proofs"><b>Theorems</b></a> •
     <a href="#-phase-by-phase-roadmap"><b>Roadmap</b></a> •
@@ -25,7 +25,7 @@
   </p>
 
   [![Docs](https://img.shields.io/badge/docs-2048%20LOC-2B7FFF?style=flat-square)](README.md)
-  [![Decisions](https://img.shields.io/badge/decisions-31-8b5cf6?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
+  [![Decisions](https://img.shields.io/badge/decisions-33-8b5cf6?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
   [![Ladder](https://img.shields.io/badge/ladder-69%20formats-f59e0b?style=flat-square)](.plan/docs/operation-clean/LADDER.md)
   [![Research](https://img.shields.io/badge/research-18%20items-22c55e?style=flat-square)](.plan/RESEARCH-INDEX.md)
   [![Goal](https://img.shields.io/badge/side%20goal-exact%201.0%20BPW-16a34a?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
@@ -59,7 +59,7 @@ pdfinfo publication/build/Fusion-Report-512.pdf   # Pages: 266 today, 512 target
 - [The Context-Recovery Contract](#-the-context-recovery-contract)
 - [Research Foundation](#-research-foundation)
 - [Architecture](#-architecture)
-- [The Decision Log (D-01..D-31)](#-the-decision-log-d-01--d-31)
+- [The Decision Log (D-01..D-33)](#-the-decision-log-d-01--d-33)
 - [The Mathematics](#-the-mathematics)
 - [Theorems and Proofs](#-theorems-and-proofs)
 - [The Documentation Programme (D-31)](#-the-documentation-programme-d-31)
@@ -92,7 +92,7 @@ exact, the counts are exact, the goal is exact.
   `.0 / .25 / .50` grid.
 - **One registry**: `arch/windows.json` is the single source of truth for the launcher's nine
   seats; aliases resolve to exactly one part.
-- **One decision log**: D-01..D-31, append-only, every rule with provenance and trace.
+- **One decision log**: D-01..D-33, append-only, every rule with provenance and trace.
 - **One grind tree**: T1..T15, one item to 100% before the next starts.
 - **Ten security audits**, each producing a finding, a severity, a fix and a regression test.
 - **A 512-page publication** in PDF and DOCX, hand-written from the same facts as this README.
@@ -316,11 +316,11 @@ plan verifiers (verify_step1, step2_fix2_verify, step3_verify, step3_subanchors,
 with 65 checks, step6_audit, arxiv_recheck) run from `.plan/.rea-tmp/` and record their exit
 codes in the dashboard; a red verifier is visible, not averaged away.
 
-## 📜 The Decision Log (D-01..D-31)
+## 📜 The Decision Log (D-01..D-33)
 
 The decision log is the constitution: append-only, every rule with provenance and trace. The
 digest below carries each rule distilled; the full text lives in
-`.plan/docs/operation-clean/DECISIONS.md` (565 lines).
+`.plan/docs/operation-clean/DECISIONS.md` (749 lines).
 
 ### The quantization rules (D-01..D-14)
 
@@ -772,7 +772,7 @@ honestly — including the audits that are still open.
 
 ## 🗂️ Catalogs & Inventories
 
-### The knowledge-base line inventory (verified 2026-11-14, wc -l)
+### The knowledge-base line inventory (re-verified 2026-11-29, wc -l)
 
 | Document | Lines |
 |---|---|
@@ -780,9 +780,9 @@ honestly — including the audits that are still open.
 | `.plan/DRAFT.md` | 677 |
 | `.plan/PLAN.md` | 194 |
 | `.plan/RESEARCH-INDEX.md` | 241 |
-| `.plan/docs/operation-clean/DECISIONS.md` | 565 |
-| `.plan/docs/operation-clean/LADDER.md` | 169 |
-| `.plan/docs/operation-clean/PLAN.md` | 155 |
+| `.plan/docs/operation-clean/DECISIONS.md` | 749 |
+| `.plan/docs/operation-clean/LADDER.md` | 240 |
+| `.plan/docs/operation-clean/PLAN.md` | 184 |
 | `.plan/docs/operation-clean/WORKING-TREE.md` | 55 |
 | `.plan/review-tracking/MASTER_PLAN.md` | 267 |
 | `.plan/review-tracking/DEFECTS.md` | 167 |
@@ -790,10 +790,10 @@ honestly — including the audits that are still open.
 | `.plan/review-tracking/FINAL_REPORT.md` | 315 |
 | `.plan/review-tracking/PROGRESS.md` | 104 |
 | `.plan/review-tracking/QODER_REPO_WIKI_RE.md` | 192 |
-| `.plan/telemetry/TODO-TREE.md` | 257 |
+| `.plan/telemetry/TODO-TREE.md` | 458 |
 | `.plan/telemetry/DASHBOARD.md` | 99 |
 | `.plan/cuddly-yawning-lamport.md` | 371 |
-| `.plan/pasted-content-id-43ed-….md` | 3,175 |
+| `.plan/pasted-content-id-43ed-….md` | 3,180 |
 | `.plan/fusion-full-review-retry-queue.md` | 122 |
 | `.plan/transformers-fusion-spec-inferno-….md` | 124 |
 
@@ -808,7 +808,7 @@ growth.
 | Record | What it recorded |
 |---|---|
 | `cuddly-yawning-lamport.md` | the quant session plan — superseded by `review-tracking/MASTER_PLAN.md` |
-| `pasted-content-id-43ed-….md` | the architecture master plan (3,175 lines) — the long-form plan |
+| `pasted-content-id-43ed-….md` | the architecture master plan (3,180 lines) — the long-form plan |
 | `cuddly-yawning-lamport-agent-*.md` | six dated agent-session records of the quant plan loop |
 | `fusion-full-review-retry-queue.md` | the review retry queue after provider 429s |
 | `transformers-fusion-spec-inferno-….md` | the Inferno spec draft |
@@ -841,7 +841,7 @@ OCR-searchable text throughout.
 | `.plan/DRAFT.md` | the working draft that led to the master plan |
 | `.plan/PLAN.md` | the Fusion master-plan completion loop (2026-11-10) |
 | `.plan/RESEARCH-INDEX.md` | 18 research items with audit protocol |
-| `.plan/docs/operation-clean/DECISIONS.md` | the constitution: D-01..D-31 |
+| `.plan/docs/operation-clean/DECISIONS.md` | the constitution: D-01..D-33 |
 | `.plan/docs/operation-clean/LADDER.md` | the 69-format ladder contract |
 | `.plan/docs/operation-clean/PLAN.md` | the Operation Clean task DAG |
 | `.plan/docs/operation-clean/WORKING-TREE.md` | the P0.0 disposition audit |
@@ -1076,7 +1076,7 @@ Every number in this README is reproducible. The table maps each claim to its co
 | Report PDF | `pdfinfo publication/build/Fusion-Report-512.pdf` | 266 pages today; 512 target |
 | DOCX | `ls publication/` | absent today |
 | Knowledge-base sizes | `wc -l .plan/BLUEPRINT.md ...` | the catalog tables above |
-| Decision count | `grep -c "^## D-" .plan/docs/operation-clean/DECISIONS.md` | 31 |
+| Decision count | `grep -c "^## D-" .plan/docs/operation-clean/DECISIONS.md` | 33 |
 | Research count | `grep -c "^### R-" .plan/RESEARCH-INDEX.md` | 18 |
 | Defect clusters | `head -30 .plan/review-tracking/DEFECTS.md` | A-cluster counts |
 | Dashboard | `python .plan/telemetry/gen_dashboard.py` | writes DASHBOARD.md |
@@ -1179,7 +1179,7 @@ arXiv identifiers checked against the abstract page. The arxiv_recheck verifier 
 | Payloads | skills (79 dirs) + extras (4 zips) + empty seats, per-file manifests |
 | Grind tree | the T1..T15 queue in .plan/telemetry/TODO-TREE.md |
 | Dashboard | the generated live instrument (.plan/telemetry/DASHBOARD.md) |
-| Decision log | D-01..D-31, append-only, with operator traces |
+| Decision log | D-01..D-33, append-only, with operator traces |
 | Research index | R-01..R-18 with the audit protocol |
 | Defect register | DEFECTS.md — nothing silently open |
 | Operation Clean | the quant overhaul effort (D-18) |
@@ -1365,22 +1365,22 @@ The ledger below is generated from the live tree: every row is computed by readi
 | `.plan/BLUEPRINT.md` | 93 |
 | `.plan/DRAFT.md` | 677 |
 | `.plan/PLAN.md` | 194 |
-| `README.md` | 1,453 |
+| `README.md` | 2,048 |
 | `.plan/RESEARCH-INDEX.md` | 241 |
-| `.plan/docs/operation-clean/DECISIONS.md` | 565 |
-| `.plan/docs/operation-clean/LADDER.md` | 169 |
-| `.plan/docs/operation-clean/PLAN.md` | 156 |
-| `.plan/docs/operation-clean/WORKING-TREE.md` | 56 |
-| `.plan/review-tracking/MASTER_PLAN.md` | 268 |
+| `.plan/docs/operation-clean/DECISIONS.md` | 749 |
+| `.plan/docs/operation-clean/LADDER.md` | 240 |
+| `.plan/docs/operation-clean/PLAN.md` | 184 |
+| `.plan/docs/operation-clean/WORKING-TREE.md` | 55 |
+| `.plan/review-tracking/MASTER_PLAN.md` | 267 |
 | `.plan/review-tracking/DEFECTS.md` | 167 |
 | `.plan/review-tracking/DRAFT.md` | 511 |
 | `.plan/review-tracking/FINAL_REPORT.md` | 315 |
 | `.plan/review-tracking/PROGRESS.md` | 104 |
 | `.plan/review-tracking/QODER_REPO_WIKI_RE.md` | 192 |
-| `.plan/telemetry/TODO-TREE.md` | 257 |
+| `.plan/telemetry/TODO-TREE.md` | 458 |
 | `.plan/telemetry/DASHBOARD.md` | 99 |
 | `.plan/cuddly-yawning-lamport.md` | 371 |
-| `.plan/pasted-content-id-43ed-ye-aur-melodic-puddle.md` | 3,175 |
+| `.plan/pasted-content-id-43ed-ye-aur-melodic-puddle.md` | 3,180 |
 | `.plan/fusion-full-review-retry-queue.md` | 122 |
 | `.plan/transformers-fusion-spec-inferno-md-pla-pure-parrot.md` | 124 |
 
@@ -1517,7 +1517,7 @@ The ledger below is generated from the live tree: every row is computed by readi
 | 🧭 The context-recovery contract |
 | 🔬 Research foundation |
 | 🏗️ Architecture |
-| 📜 The Decision Log (D-01..D-31) |
+| 📜 The Decision Log (D-01..D-33) |
 | 🧮 The Mathematics |
 | 🧪 Theorems and Proofs |
 | 📄 The documentation programme (D-31) |
@@ -1976,11 +1976,11 @@ its own licence file; read it before redistributing.
 
 ### Internal
 
-7. `.plan/docs/operation-clean/DECISIONS.md` — the constitution (D-01..D-31, 565 lines).
-8. `.plan/docs/operation-clean/LADDER.md` — the 69-format ladder contract (169 lines).
+7. `.plan/docs/operation-clean/DECISIONS.md` — the constitution (D-01..D-33, 749 lines).
+8. `.plan/docs/operation-clean/LADDER.md` — the 69-format ladder contract (240 lines).
 9. `.plan/review-tracking/MASTER_PLAN.md` — the review master plan (G-rules, Track B).
 10. `.plan/pasted-content-id-43ed-ye-aur-melodic-puddle.md` — the architecture master plan
-    (3,175 lines).
+    (3,180 lines).
 11. `.plan/_archive/docs/THEOREM_CENDER.md` — the Cender theorems (draft proof, Gauntlet bar).
 12. `.plan/telemetry/TODO-TREE.md` — the grind queue (T1..T15).
 13. `.plan/RESEARCH-INDEX.md` — 18 research items with audit protocol.
