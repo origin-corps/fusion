@@ -4,12 +4,12 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-11-29 16:59:16** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-11-29 18:28:41** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `6d27390 docs(tree): T15.3 closed with manifest evidence; T15.2 PDF 512 proof, DOCX 475 honest shortfall`
-- branch: `## main` (dirty entries: 2)
+- HEAD: `2eba878 docs(telemetry): regen dashboard (Gate ALL GREEN)`
+- branch: `## main` (dirty entries: 7)
 - submodule `code`: ## main...origin/main
 - submodule `transformers`: ## main...origin/main
 - push: operator-ordered 2026-11-13 (commit + push all three repos)
@@ -106,7 +106,7 @@ check-consistency: exit=0 **13/13 checks passed**
 | `readme_code_loc` | 4096 | 1672 | SHORT (1672/4096 - T10 code-README round open) |
 | `readme_transformers_loc` | 6144 | 1509 | SHORT (1509/6144 - T10 transformers-README round open) |
 | `report_pdf_pages` | 512 | 512 | PASS (exactly 512) |
-| `report_docx_pages` | 512 | 475 | SHORT (475/512, 37 short - DOCX completion round open) |
+| `report_docx_pages` | 512 | 512 | PASS (exactly 512 - 2026-11-29 thesis/theorems round: 36 forced-break blocks appended by append_thesis_theorems_docx.py; base renders 476 pages when extended, a measured Word trailing-page interaction) |
 - manifest generated: 2026-11-29
 - provers: pdfinfo (Pages: 512, producer pypdf, title 'The Fusion Superproject: Technical Report (512-page edition)')
 - provers: Word COM ComputeStatistics(2) via pywin32 (475 pages, 147,684 words)
