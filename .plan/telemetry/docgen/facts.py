@@ -244,7 +244,7 @@ def parse_backends() -> list[str]:
 
 
 def parse_spec() -> dict:
-    p = os.path.join(TR, "SPEC-INFERNO.md")
+    p = os.path.join(TR, "INFERNO.md")
     txt = read(p)
     heads = re.findall(r"^(#{1,3})\s+(.*)$", txt, re.M)
     return {"lines": nlines(p), "headings": [h[1] for h in heads]}

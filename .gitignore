@@ -19,6 +19,10 @@ graphify-out/
 # Nested repos are submodules; their internals are not tracked from here.
 # (gitlinks for code/ and transformers/ ARE recorded - do not ignore them.)
 
+# Reference checkouts + scratch seats are NOT part of fusion history.
+_ref/
+_colab/
+
 # Backups are history, not knowledge. Git already carries history; these stay on disk.
 *.bak-*
 *.bak
