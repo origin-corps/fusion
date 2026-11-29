@@ -4,21 +4,21 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-11-29 18:28:41** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-11-29 20:07:45** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `2eba878 docs(telemetry): regen dashboard (Gate ALL GREEN)`
+- HEAD: `82e3906 docs(telemetry): T15 closed - both artefacts exactly 512 pages`
 - branch: `## main` (dirty entries: 7)
 - submodule `code`: ## main...origin/main
-- submodule `transformers`: ## main...origin/main
+- submodule `transformers`: ## main...origin/main [ahead 3]
 - push: operator-ordered 2026-11-13 (commit + push all three repos)
 
 ## 1. Plan verifiers (live run)
 
 | Verifier | Exit | Verdict |
 |---|---|---|
-| `verify_step1.py` | 0 | **PASS**   rows=130  headings=130  gaps=13 |
+| `verify_step1.py` | 0 | **PASS**   rows=147  headings=147  gaps=13 |
 | `step2_fix2_verify.py` | 0 | **PASS** STEP 2 ALL CHECKS PASSED |
 | `step3_verify.py` | 0 | **PASS** report     : C:\Users\thaku\Workspaces\fusion\.plan\.rea-tmp\step3_anc |
 | `step3_subanchors.py` | 0 | **PASS** wrote C:\Users\thaku\Workspaces\fusion\.plan\.rea-tmp\step3_subanchors |
@@ -37,7 +37,7 @@ check-consistency: exit=0 **13/13 checks passed**
 | Repo | Modified | Untracked | Remote |
 |---|---|---|---|
 | `code` | 0 | 0 | `origin-labs-ai/code.git` |
-| `transformers` | 9 | 2 | `origin-labs-ai/transformers.git` |
+| `transformers` | 0 | 0 | `origin-labs-ai/transformers.git` |
 
 > Working tree held peer-session work - **operator ordered commit + push on 2026-11-13.**
 >

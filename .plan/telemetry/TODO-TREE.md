@@ -57,6 +57,47 @@ Gate evidence: `ctest --test-dir build-gate -j 4` → **78/78 passed, 0 failed, 
 
 ---
 
+## SESSION STATUS — 2026-11-29 (QuantumFusion Design Session)
+
+> Full-day design session. Decisions recorded as **D-34…D-50** in DECISIONS.md;
+> master spec: `.plan/docs/operation-clean/DESIGN-KSHIFT.md`; research notes: `research/*.md`
+> (8 files). Research cluster COMPLETE (7 dispatched + NCM Appendix F). Naming cluster
+> COMPLETE. All A/R rulings COMPLETE. Documentation phase in progress.
+
+| # | Item | Status |
+|---|------|--------|
+| 1 | Naming: QuantumFusion / RCM / Grill / Mixture of Extensives (ARCH-MoE-V2) / suffix alphabet {_0, K_L, K_M, K_H} / Q_X reserved | **DECIDED (D-48, D-36, D-46)** |
+| 2 | ExoSpanFormats 5-bit family (6 formats, ids 105–110) | **DECIDED (D-34)** |
+| 3 | Gate-Lift lifecycle: MX in-place overhaul, batch rollout | **DECIDED (D-35)** |
+| 4 | MX full grid + Q_F8_E4M3/E5M2 + Q_MX_1_K_H (1.75) → COUNT 137, SLOTS 180, grid .75 | **DECIDED (D-37/D-38/D-39/D-40)** |
+| 5 | Hybrid Edge-Seeking Adaptive Allocator (MX-HA, 4-stage) | **DECIDED (D-43)** |
+| 6 | Staircase Contract + staircheck (content-hash cached) | **DECIDED (D-41)** |
+| 7 | Dominance bar: 5 device classes + zone baselines | **DECIDED (D-42)** |
+| 8 | .quant SHA256 tag + sparse-outlier design-note | **DECIDED (D-45, D-44)** |
+| 9 | Research cluster (7 tasks + NCM Appendix F) — notes in research/ | **DONE (D-47, D-49)** |
+| 10 | Implementation wave T-KS1…T-KS8 (below) | **PENDING — next grind** |
+| 11 | Grill Design Track (attention formula, Extensives router, theorems, ARCH-MoE-V2 paper) | **OPEN (D-50)** |
+| 12 | Research-open ledger (LittleBit/BitNet.cpp/INT+FP/MPS-TT/codebooks — permanent) | **OPEN (D-47)** |
+
+**Implementation wave (PENDING — one to-do to 100%, dashboard after every step):**
+- T-KS1: types.h — 54 suffix renames (K_M→K_L, K_H→K_M, MX _5→_K_M) + 62 new formats + SLOTS 180 + COUNT 137
+- T-KS2: format_registry — RegFormat::Q_5, mapping switches, find_closest_single (skip LOCKED)
+- T-KS3: codec — 5-bit packer (8w=5B), E4M3/E5M2 paths, MX region-dictionary + exact-budget writer
+- T-KS4: MX-HA allocator Stage 1 (calibration saliency + greedy budget-fill)
+- T-KS5: staircheck verifier (content-hash cached, adjacent pairs, significance) + gate integration
+- T-KS6: .quant SHA256 tag + legacy tag-less detect
+- T-KS7: bench infra — A6 device classes + zone baselines (llama.cpp/TensorRT/LittleBit paths)
+- T-KS8: LADDER.md amendment 69→137 (ONLY after T-KS1..7 land — docs = implemented reality)
+
+**Design-trace:** operator rulings with evidence live in DECISIONS.md D-34…D-50 (traces =
+operator's own words). Controversial-item resolutions: MX retire-vs-keep → in-place Gate-Lift
+(D-35); MoP → Mixture of Extensives (D-48); 1.75 → MX mixed target (D-40); FP8 both-variants
+(D-39); tier-rename → K-shift letters only, no numeric decimals (D-36); staircase runtime →
+content-hash incremental (D-41). Deferred (time will decide): 8/16/24 mixed-point sequence,
+_B_25 mixed targets, Metal/Vulkan device classes, Grilly mascot.
+
+---
+
 ## T1 · Loop Transformers (research close-out)
 
 - [x] T1.1 **G/S design note** (OPEN-RESEARCH #4) — deep-read §5 papers (2603.10123, 2603.15031,
