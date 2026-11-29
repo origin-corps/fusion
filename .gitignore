@@ -22,6 +22,8 @@ graphify-out/
 # Reference checkouts + scratch seats are NOT part of fusion history.
 _ref/
 _colab/
+# origin-site: parked reference checkout with its own git (origin remote) - not fusion history.
+origin-site/
 
 # Backups are history, not knowledge. Git already carries history; these stay on disk.
 *.bak-*
