@@ -6,7 +6,7 @@
 > Regen counts: `python .plan/.rea-tmp/census.py` . Gate: `python .plan/telemetry/gen_dashboard.py`.
 >
 > **2026-11-29 re-verification:** the Summary block is re-checked live this round —
-> checkbox source 117 = 44 (TODO-TREE) + 58 (DEFECTS.md) + 15 (onyx bundle-plugin
+> checkbox source 116 = 43 (TODO-TREE) + 58 (DEFECTS.md) + 15 (onyx bundle-plugin
 > reference checklists) ✓ · FIX_QUEUE 51 ✓ · `merged-session` 21 unchanged. Detail tables
 > below remain the 2026-11-18 categorisation snapshot (heuristic labels, adjust freely);
 > the GitHub issue counts (5/6/7) are external state, not re-verified this round.
