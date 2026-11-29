@@ -4,11 +4,11 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-11-29 16:39:10** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-11-29 16:59:16** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `7027f4c docs(repo): refresh README counts and decision range (2048 LOC preserved)`
+- HEAD: `6d27390 docs(tree): T15.3 closed with manifest evidence; T15.2 PDF 512 proof, DOCX 475 honest shortfall`
 - branch: `## main` (dirty entries: 2)
 - submodule `code`: ## main...origin/main
 - submodule `transformers`: ## main...origin/main
@@ -97,3 +97,17 @@ check-consistency: exit=0 **13/13 checks passed**
 18. **[OPEN-UNKNOWN]** **Add an OOD-stability gate, not just a loss gate** (§5d.4). The corpus reports looped models at **~
 19. **[OPEN-DECISION]** Decide **where the harness talks to the engine** — the C++ `quant::agi::WorldModel` is complete but
 20. **[OPEN-ACTION]** Deliverable: a design note in `transformers/` (which has no docs system — create one modelled on `co
+
+## 8. Doc manifest (D-31 verification)
+
+| Artefact | Target | Measured | Verdict |
+|---|---|---|---|
+| `readme_fusion_loc` | 2048 | 2048 | PASS (exactly 2048) |
+| `readme_code_loc` | 4096 | 1672 | SHORT (1672/4096 - T10 code-README round open) |
+| `readme_transformers_loc` | 6144 | 1509 | SHORT (1509/6144 - T10 transformers-README round open) |
+| `report_pdf_pages` | 512 | 512 | PASS (exactly 512) |
+| `report_docx_pages` | 512 | 475 | SHORT (475/512, 37 short - DOCX completion round open) |
+- manifest generated: 2026-11-29
+- provers: pdfinfo (Pages: 512, producer pypdf, title 'The Fusion Superproject: Technical Report (512-page edition)')
+- provers: Word COM ComputeStatistics(2) via pywin32 (475 pages, 147,684 words)
+- `docgen/manifest.json` is the recorded evidence; regen commands inside it.
