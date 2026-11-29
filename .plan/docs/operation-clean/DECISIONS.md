@@ -997,3 +997,8 @@ Every F-name carries a **formerly known as E#M#** chip. Bit encodings unchanged;
 only. Applies retroactively to all Fusion labels going forward (DESIGN-KSHIFT menus, LADDER
 at implementation, code labels, papers). Everything documented with this pattern — har ek
 cheej.
+
+**Amendment (same day):** the M→T part of this rule was REVERTED by the operator ("M hi
+rehne de, revert kar bas utna part, doosra koi kuchh revert mat karna") — the shipped naming
+is D-52's **F#M#** (E2M1→F2M1, E4M3→F4M3, UE8M0→F8M0). The rest of D-54 (formerly-known-as
+chips, retroactive documentation, D-52 amendment structure) stands.
