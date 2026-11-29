@@ -747,3 +747,203 @@ professional work, comments required, full discipline, document globally, `panda
 `origin-site`, `origin-router`, `_colab`, `triage`, `origin-site.git`, manual issues from
 TODO-TREE, no Code/Fusion issue repo, label colors fixed everywhere. Plan:
 `.plan/PLAN-FUSION-GOVERNANCE.md`; amendment D-33.
+
+---
+
+## D-34 · ExoSpanFormats: 5-bit completion family (operator, 2026-11-29)
+
+**Rule:** base 5 joins the ladder as the ExoSpanFormats family: `Q_5`/`Q_G_5` bases (5.00)
++ tier formats — 6 formats, ids 105–110, `FORMAT_ID_SLOTS` 112. Pack: 8 weights × 5 bits
+= 5 bytes exact (G-5; odd-bits g_min=8 matches the plain 8-weight span). 5-bit is the only
+demand-backed missing base (llama.cpp Q5_K zone); bases 7/9/10/11/13+ are demand-less and
+stay out. Full tier set per D-36 below.
+
+**Trace:** "bas 5 bit waala family hi jaroori hai?" / "5 GB waala to kahi nahi hota" (RAM-size
+analogy: industry sizes are conventional; 5-bit is the deliberate exo move) / "ExoSpanFormats
+banaye and uske neeche ye waala daale".
+
+## D-35 · Gate-Lift lifecycle: MX overhaul in-place (operator, 2026-11-29)
+
+**Rule:** the 14 MX ids (91–104) are KEPT valid (no retire) — semantics overhauled in place
+per D-43/D-38. Per-format lifecycle: **LOCKED** (valid id, writer-refuse, registry-skip in
+`find_closest_single`) → **GATED** (new implementation lands, benches run) → **LIVE** (benches
+pass, quarantine clears per-format, dominance eligible). Old-semantics MX payloads: orphaned
+(accepted, operator-ordered); broken 2-iteration-LS allocator + old codec paths deleted
+(Git preserves history). `format_is_quarantined` (91–104 only, existing) is the gate flag.
+FORMAT_COUNT counts valid ids throughout (gate controls emission, not validity).
+
+**Trace:** "MX waale ko poora change kar denge, change kya hai dono ke beech ye to bataa" /
+"orphan hota hai to hone do, clear to hoyega hi" / "dead code to ham delete hi karenge, Git me
+to chala hi jaayega".
+
+## D-36 · K-shift naming: suffix alphabet {_0, K_L, K_M, K_H} (operator, 2026-11-29)
+
+**Rule:** tier letters shift up one grid step, K_ prefix kept: base = `_0` tier (a.k.a.
+`Q_B_0`; the "formerly L" designation is dropped — base is "formerly _0"), `K_L` = +0.25
+(renamed from K_M), `K_M` = +0.50 (renamed from K_H), **`K_H` = +0.75 (new tier, grid
+amendment)**. NO numeric decimal suffixes anywhere (`_5/_25/_50/_75` banned) in any family
+(plain/GRP/MX/ExoSpan). Renames keep ids/wire (name-only): 20 K_M→K_L, 20 K_H→K_M,
+14 MX `_5`→`_K_M` = 54 renames; old names become "formerly known as" aliases (non-parseable).
+Applied to plain/GRP/ExoSpan/MX uniformly.
+
+**Trace:** "L waala ab +0.25 par rahega, M waala tier ab +0.50 and H waala +0.75" /
+"*_75 / *_50 / *_5 / *_25 nahi likha hona chahiye, GRP, MX; sab me bas 0 / K-Quant ke L/M/H
+tiers hi chahiye" / "Q_3 ko Q_3_0 bhi bolenge as formerly known as".
+
+## D-37 · Grid amendment: .75 joins the grid (operator, 2026-11-29)
+
+**Rule:** D-06 grid `.0/.25/.50` extends to **`.0/.25/.50/.75`**. The mixed family occupies
+all four points; uniform families occupy `.0/.25/.50` (K_H is the new uniform top tier).
+Amends D-06; every wire value stays on-grid.
+
+**Trace:** "H waala +0.75 rahega" / "har bit badhna quality me matter karega chahe wo +0.25
+ho, +0.50 ho ya fir +0.75 ho".
+
+## D-38 · MX full grid: Mixture of Extensives targets (operator, 2026-11-29)
+
+**Rule:** MX = full-grid mixed targets per base ∈ {3,4,6,8,12,16,24} × plain/GRP = 56 total:
+14 existing (renamed per D-36) + 42 new ids (111–152: `_0` ×14, `_K_L` ×14, `_K_H` ×14).
+Budget per 256w block = target BPW × 32 bytes, writer-enforced (G-5; kills the old
+3.78125-drift class). Region datatype menu: INT tiers + E2M1+E8M0(UE8M0)/32 + E2M1+E4M3/16 +
+ternary+scale (phase-2: E4M3 values, FP16 outliers). Plus `Q_MX_1_K_H` (1.75 mixed target,
+ternary/INT2 mix, 56 B/256w) per D-40. FORMAT_COUNT → 137, SLOTS → 180.
+
+**Trace:** "8 formats merged waale MX and 16 formats waale MX bhi banaa sakte hai, 24 formats
+merged waale bhi, time decide karega" / "kuchh INT values honge, kuchh E2M1, kuchh E4M3/E8M0
+yaar! Chahe OCP ho ya IEEE ho".
+
+## D-39 · Q_F8: FP8 native, both variants, ExoSpan (operator, 2026-11-29)
+
+**Rule:** FP8 enters the ladder natively: `Q_F8_E4M3` + `Q_F8_E5M2` (ids 173–174), both
+@ 8.00 BPW exact (1w = 1B), housed in ExoSpanFormats. Per-tensor FP32 scale = header-accounting
+exempt (G-5 holds). Three-way head-to-head at 8.0: `Q_8_0` (INT8) vs E4M3 vs E5M2.
+E5M2 native (operator override of the adapter-only ray) — extreme-range layers + Inferno
+training research. CPU har-device path = software INT-emulation (native CPU FP8 only from
+Diamond Rapids 2027; GB300 15 PF FP4 / 5 PF FP8). Research-open: BitNet.cpp added.
+
+**Trace:** "Dono ExoSpan me!" / "hamaare to sab ke sab INT hai jabki mujhe sab merged and sab
+kuchh me sab adaptive exact chahiye tha".
+
+## D-40 · 1.75 = Q_MX_1_K_H mixed target (operator, 2026-11-29)
+
+**Rule:** the 1.75 bridge is an MX mixed target (`Q_MX_1_K_H`, ternary/INT2 regions mixed to
+average 1.75, 56 B/256w), NOT a uniform tier. Uniform base-1 ladder ends at `Q_1_K_M`
+(1.50, pure ternary per G-2 — G-2 text updates its home name). Gate-Lift applies: LOCKED
+until the mixed machinery (D-35/D-43) is proven, then benches.
+
+**Trace:** "Option 2: 1.75 MX mixed target ... is par shift kar raha hu mai Option 1 ko".
+
+## D-41 · Staircase Contract (operator, 2026-11-29)
+
+**Rule:** every adjacent BPW pair in the 137-format ladder shows a measurable quality delta
+(within base `_0 < K_L < K_M < K_H`, across bases, and mixed ≥ uniform at the same point).
+Metrics: PPL (WikiText-2) primary + zero-shot average secondary; threshold = paired-bootstrap
+95% significance AND ≥ 0.5% relative PPL improvement; scope = adjacent pairs only;
+runtime = content-hash cached incremental staircheck (dirty nodes + adjacent neighbors at gate,
+full sweep before contract commits; stale/unverifiable = rerun, never claimed without data).
+A `staircheck` verifier joins the telemetry gate. Fail = honest gate block, never weakened
+(D-19).
+
+**Trace:** "0.25 bits ka fark bhi quality me matter karna chahiye!" / "Kar lo option C lock".
+
+## D-42 · Dominance bar: device classes + zone baselines (operator, 2026-11-29)
+
+**Rule:** quality claims require parity/beat vs zone baselines on 5 device classes (CPU scalar
+bit-exact, AVX2, AVX-512, NEON, CUDA; Metal/Vulkan phase-later). Zone baselines: sub-2-bit →
+LittleBit/STBLLM/BitNet b1.58; 2–3.75 → GGUF IQ-K/QuIP#/AQLM; 4–5.75 → NVFP4/MXFP4/GPTQ/AWQ;
+6–8.75 → FP8 E4M3/INT8; FP16 anchor everywhere. Same-harness methodology enforced (2048-ctx
+vs native-ctx harnesses are not comparable — codebooks research finding). Metrics per D-41;
+speed/memory reported secondary. Industrial points are off-grid — nearest-point comparison
+methodology documented in the bench protocol.
+
+**Trace:** "kam cost me maximum raw power, max quality kaise aayegi" / "head to head industrial
+liye to bhi dekha jaayega naa!"
+
+## D-43 · Hybrid Edge-Seeking Adaptive Allocator (MX-HA) (operator, 2026-11-29)
+
+**Rule:** replaces the 2-iteration-LS allocator (D-13 root cause). 4-stage parity-gated
+pipeline: **Stage 1** activation-aware saliency (calibration, AWQ lineage) + greedy
+budget-fill; **Stage 2** DP refinement — refine-until-no-gain on high-saliency regions
+(measured quality is the yardstick, compute-capped); **Stage 3** learned router / EAIN hooks
+(Grill stack). 4-level adaptivity: region / tensor / model / input (phase-3). Menus are
+versioned and frozen per spec; exact byte budget writer-enforced; region maps are
+self-describing → allocator evolution is wire-compatible (old files stay valid; re-encode
+optional). Every stage upgrade passes parity benches (D-13 lesson: no unproven complexity).
+
+**Trace:** "Sabka hybrid!" / "quality me on the edge chahiye, quality badhaane ke liye adaptive,
+jaise ho quality badhaayega and poora adaptive bhi!"
+
+## D-44 · Sparse-outlier channel: design note now, phase-2 implement (operator, 2026-11-29)
+
+**Rule:** an FP16 sparse-outlier region-type is spec'd in the design notes now (wire sketch +
+region-type definition) and implemented in phase-2, after mixed parity + stable staircase.
+`Q_1`-family + outlier channel = the 1.0-BPW combo roadmap (SpQR/SqueezeLLM lineage;
+BitNet-hybrid trend).
+
+**Trace:** "Option 1 🔒" (design note now, implement phase-2).
+
+## D-45 · .quant SHA256 tag (operator, 2026-11-29)
+
+**Rule:** the `.quant` header gains a SHA256 tag computed over (format-contract generation +
+payload bytes). Legacy tag-less files auto-detect → compat layer (clean reject/remap; the
+D-35 orphaning rides this boundary). Integrity check is free (payload corruption = hash
+mismatch). Supersedes silent id-raw-only orphaning for future semantic changes.
+
+**Trace:** "SHA256 Tags use kar lo".
+
+## D-46 · Q_X prefix reserved-unused (operator, 2026-11-29)
+
+**Rule:** the `Q_X_*` prefix is reserved and unused — the Extensives architecture is delivered
+by the in-place MX overhaul (D-35/D-38/D-43), not a new family. Future use: factored containers
+(A5 tensor-network track) if/when wire-ized.
+
+**Trace:** "Ham naya X waala banayenge hi nahi, MX waale ko poora change kar denge".
+
+## D-47 · Research-open ledger is permanent (operator, 2026-11-29)
+
+**Rule:** research never closes: LittleBit/LittleBit-2/NanoQuant, BitNet.cpp, INT+FP dual
+(D-27 note), tensor-network MPS/TT (A5), codebooks (AQLM/QuIP#/VPTQ), GGUF IQ-K, AWQ/GPTQ,
+MoR/routing, self-adapt cluster, NCM — all permanently open tracks with notes under `research/`
+(littlebit.md, bitnetcpp.md, codebooks.md, mor.md, selfadapt.md, tensornet.md, datatypes.md,
+ncm-appendix.md). Implementation follows notes; notes cite primary sources.
+
+**Trace:** "LittleBit, BitNet.cpp, INT + FP; sabka research open rakhna hai ... Jitne bhi
+researches hai wo continue karenge".
+
+## D-48 · Mixture of Extensives = ARCH-MoE-V2 (naming) (operator, 2026-11-29)
+
+**Rule:** the MoE-alternative paradigm is named **Mixture of Extensives**; paper tag
+**ARCH-MoE-V2** with published rationale (why Extensives; MoE-family/V2 relation). The MX
+family label is a NAME (mixed formats' wire label), not a brand. Concept-level names
+(QuantumFusion initiative, Recursive Cognition Models category, Grill transformer type) are
+separate layers from the MX wire label.
+
+**Trace:** "Mixture of Extensives kaisa hai? Maine lock kara!" / "MX yaani mixed but ye matlab
+bhi theek hai but ye brand nahi hai be, naam hai!" / "ARCH-MoE-V2 ke naam se publish karenge
+paper me".
+
+## D-49 · OPEN-RESEARCH resolved: NCM Appendix F read complete (agent-verified, 2026-11-29)
+
+**Rule:** arXiv 2610.14162 (Next-Concept Modeling, Stanford) Appendix F read in full:
+F.1.1 levels (more levels = better Gen PPL, diminishing returns), F.1.2 schedules,
+F.2.1 block-diagonal attention best (1.21–1.40× alternatives), F.2.2 VQ-VAE encoder over T5,
+F.2.3 loss weighting α ≤ 1, F.3 conditioning corruption (moderate improves, error-based =
+future work), F.4 MBR/CFG inference boosts. Notes: `research/ncm-appendix.md`. The DSpine×NCM
+merger spec (§3b.6) inherits: block-diagonal attention evidence, corruption-style training for
+Inferno, MBR/CFG inference, K-from-cost-curve.
+
+**Trace:** blueprint OPEN-RESEARCH item "NCM Appendix F.1.1/I read" — completed this session.
+
+## D-50 · Grill Design Track opens (operator, 2026-11-29)
+
+**Rule:** Grill transformer architecture design starts in parallel with documentation
+(Option B): attention formula, delta-trigger architecture (hybrid A+B+C candidates open),
+recursive KV strategy (MoR-informed: expert-choice routing + recursion-wise caching evidence),
+Extensives routing (expert-choice style, Q-exit sweep = unpublished-gap differentiator),
+drafts → tests → theorems (budget-exactness, staircase monotonicity, delta-patch
+bit-exactness, gate-lift convergence) → ARCH-MoE-V2 paper. MoP is NOT the paradigm name —
+the paradigm is Mixture of Extensives (D-48).
+
+**Trace:** "Grill Transformers ka attention formula kya hoyega ... THESIS and THEOREMS bhi
+likhenge, arXiv waala kaam bhi baaki hai!" / "maine to MoP architecture select hi nahi kiya
+tha, maine Extensives waala MoE banaya tha" / "Option B: Abhi design".
