@@ -664,3 +664,86 @@ invalid with `format_bpw == 0`, and `format_is_half` is false for every id.
 - **Full technical record:** [L2-CLOSEOUT.md](L2-CLOSEOUT.md) — scope, wire contract, both
   bugs with before/after evidence, every test assertion, files touched, and the explicit
   pending queue.
+
+---
+
+## D-33 · Fusion Discipline v1: PR-required professional work, comments, global docs, collaborations, colored labels (operator, 2026-11-29)
+
+**Rule.** Every task in every repo and every collaboration follows **Fusion Discipline v1**. No
+work is “done” unless it is documented, checked, and submitted through a PR; no silent drops,
+fake evidence, hidden failures, secret leaks, dead code, stubs, `.git` tampering, history rewrite,
+or bypassing review.
+
+**PRs required.** No direct commit to `main`, no untracked hidden work, and no “just do it”
+bypass. Every change, including docs, labels, generated files, governance changes, issue-template
+changes, and collaboration-repo changes, starts on a new branch from clean `main`, links an issue
+or explicit task record, lands via PR, and merges only after checks + review. Conventional Commits.
+No commit, push, PR, merge, label change, issue change, remote change, destructive cleanup, or
+external write without explicit user authority.
+
+**Professional standard.** Clear scope + non-goals, evidence, exact commands + real output, no
+secrets, no fabricated metrics, no silent skipped checks, no test weakening to go green, no
+stale/generated drift, no silently failing checks, no dead code, no stubs, append-only
+`DECISIONS.md`, honest reporting of run vs not-run / passed / failed / skipped / leftovers, and
+small verified diffs. One task to 100% before the next; DoD + evidence. If blocked, say which
+limit, leave checks honestly failing, and name what is left.
+
+**Comments required.**
+- **PR conversation comments:** summary, motivation, scope, tests, evidence, risk, rollback,
+  unresolved questions; every reviewer comment is fixed, answered, or explicitly deferred with a
+  linked issue; no silent resolve/dismiss.
+- **Code comments:** required for non-obvious invariants, safety constraints, wire/persistence
+  contracts, measured-quality tradeoffs, or public API constraints; no noise comments.
+- **Issue comments:** required for status changes, evidence updates, blockers, scope changes,
+  duplicate/stale reconciliation, operator rulings, and closure evidence; no silent state changes.
+
+**Global documentation.** This rule is global for Fusion, `transformers`, `code`, `origin-site`,
+`origin-router`, `pandacode`, `_colab`, and named collaborations. Reference once; do not fork
+divergent policy. `DECISIONS.md` remains append-only. `origin-site` canonical repo:
+`https://github.com/origin-labs-ai/origin-site.git`. `origin-router` external visual reference:
+`origin-router/README.md`, currently stale on this machine. `pandacode` canonical repo/provenance
+is not verified; `PandaCode` is also only observed as a supported harness name in vendored
+third-party docs. `_colab` was not found; do not invent `_colab` contents. No secrets in docs,
+labels, issues, PRs, comments, commits, logs, or generated artifacts.
+
+**Collaboration names.** `pandacode`, `origin-site`, `origin-router`, `PandaCode`, `OriginRouter`,
+`origin-labs-ai/origin-site`, `origin-labs-ai/origin-labs-ai.github.io`, `origin-labs-ai/transformers`,
+`origin-labs-ai/fusion`, `origin-labs-ai/code`, `origin-labs-ai/transformers-fusion`,
+`origin-labs-ai/code-fusion`, `transformers-fusion`, `code-fusion`, `Transformers-Fusion`,
+`CodeFusion`, `Origin`, `origin-labs-ai`, `TransCenderIDX`, `Transformers-FusionIDX`, `SolIDX`
+handling follows existing provenance/naming rules. Carry collaboration names through docs, issues,
+PRs, `collaboration:*` labels, and notices; only canonical repo/pin after verification; never
+invent roles; never normalize unknown provenance silently. Do not touch `.git`.
+
+**Labels.** Every label has explicit non-default hex color; no `#BFD4F2`, no `BFD4F2`, no empty
+color, no missing template label. Defaults have professional colors; custom `area:*`, `kind:*`,
+`severity:*`, `source:*`, `verdict:*`, `repo:*`, `collaboration:*`, `merged-from-*`, `triage`,
+`critical`, `hard`, `medium`, `light`, `research`, `tests`, etc. match templates. `triage` exists.
+Stale `origin-labs-ai/transformers-fusion` issue-template URLs are invalid; use
+`origin-labs-ai/transformers`. Label source-of-truth is documented; `gh label edit` /
+`gh label create` changes live labels only with explicit authority; no silent skip.
+
+**Templates.** PR + issue templates are professional and reference this rule. PR template includes
+comments/addressed-review, tests, evidence, docs, risk, rollback, no-secret, discipline. Inbuilt
+templates keep valid labels; `triage` is valid. Existing `origin-site` templates are preserved /
+extended, not overwritten blindly. No template label may reference a nonexistent label.
+
+**To-dos.** `.plan/telemetry/TODO-TREE.md`, `DEFECTS.md`, `FIX_QUEUE.json`, `findings_verified.json`,
+`FULL-TODO-CENSUS.md`, `CATEGORIZED-TODOS.md`, `_colab`, and GitHub issues are reconciled;
+no silent drop; stale/closed/already-fixed/duplicate/operator-ruling rows are explicit; generated
+and vendored trees excluded unless regenerating correctly; source to-dos are not auto-closed by
+issue creation. Issues are created manually, not by a hidden script, with source, evidence,
+acceptance, labels, owner, PR-required, comments-required, discipline.
+
+**Transformers-Fusion issue batch.** First issue batch targets `origin-labs-ai/transformers`,
+sourced from `.plan/telemetry/TODO-TREE.md`; do **not** create issues on `origin-labs-ai/code`
+or `origin-labs-ai/fusion`, do not include Code repo or Fusion repo work in that batch, no
+duplicate already-open issue, no auto-close, no auto-merge. Label colors are fixed separately in
+**all** in-scope repos including `origin-labs-ai/transformers`, `origin-labs-ai/fusion`,
+`origin-labs-ai/code`, `origin-labs-ai/origin-site`, and verified collaboration repos.
+
+**Trace.** User request in current thread (2026-11-29): global rule, PRs for every task,
+professional work, comments required, full discipline, document globally, `pandacode`,
+`origin-site`, `origin-router`, `_colab`, `triage`, `origin-site.git`, manual issues from
+TODO-TREE, no Code/Fusion issue repo, label colors fixed everywhere. Plan:
+`.plan/PLAN-FUSION-GOVERNANCE.md`; amendment D-33.
