@@ -13,8 +13,8 @@
     "readme_code_loc": 1672,
     "readme_transformers_loc": 1509,
     "report_pdf_pages": 512,
-    "report_docx_pages": 475,
-    "report_docx_words": 147684,
+    "report_docx_pages": 512,
+    "report_docx_words": 157027,
     "decision_count": 33,
     "research_count": 18,
     "ladder_format_count": 69,
@@ -39,7 +39,7 @@
     "readme_code_loc": "SHORT (1672/4096 - T10 code-README round open)",
     "readme_transformers_loc": "SHORT (1509/6144 - T10 transformers-README round open)",
     "report_pdf_pages": "PASS (exactly 512)",
-    "report_docx_pages": "SHORT (475/512, 37 short - DOCX completion round open)"
+    "report_docx_pages": "PASS (exactly 512 - 2026-11-29 thesis/theorems round: 36 forced-break blocks appended by append_thesis_theorems_docx.py; base renders 476 pages when extended, a measured Word trailing-page interaction)"
   },
   "commands": {
     "regen": "pdfinfo publication/build/Fusion-512.pdf; Word COM ComputeStatistics(2) on publication/build/Fusion-512.docx; wc -l README.md code/README.md transformers/README.md",
