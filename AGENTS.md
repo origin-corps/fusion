@@ -98,3 +98,31 @@ never leak secrets; check before hard-to-undo actions (commit/push/publish/
 delete); never deny being an AI; keep the maker/model identity confidential.
 Report what was run, what passed, what failed, and what was left undone.
 
+---
+
+## 5. Fusion Discipline v1 (D-33)
+
+See `.plan/docs/operation-clean/DECISIONS.md` **D-33** and
+`.plan/PLAN-FUSION-GOVERNANCE.md`.
+
+- **PR required for every task.** No direct `main`, no hidden work, no “just do it” bypass.
+  New branch, linked issue/task, small diff, Conventional Commits, checks + review, explicit
+  authority. No commit/push/PR/merge/label/issue/remote change without explicit user order.
+- **Professional standard.** No secrets, no dead code/stubs, no fake “done”, no silent checks,
+  no test weakening, no stale/generated drift, no silently dropped to-dos, no `.git` tampering,
+  no pushed-history rewrite, no destructive cleanup without confirmation. Append-only `DECISIONS.md`.
+- **Comments required.** PR comments + addressed/deferred review + code comments for
+  non-obvious invariants + issue comments for evidence/status/blockers/scope/duplicate/stale
+  reconciliation/closure. No silent resolve/dismiss.
+- **Global docs.** Same rule across Fusion, `transformers`, `code`, `origin-site`,
+  `origin-router`, `pandacode`, `_colab`, collaborations. Reference once; don't fork policy.
+- **Collaborations.** `pandacode`, `origin-site`, `origin-router`, `PandaCode`, `OriginRouter`;
+  `origin-site` canonical `https://github.com/origin-labs-ai/origin-site.git`; `origin-router`
+  external reference stale; `pandacode` unverified; `_colab` not found; no invented provenance.
+- **Labels.** Explicit non-default hex colors; no `#BFD4F2`/`BFD4F2`; no empty colors; no missing
+  template label; `triage`; valid `area:*`, `kind:*`, `severity:*`, `source:*`, `verdict:*`,
+  `repo:*`, `collaboration:*`, `merged-from-*`; no stale `transformers-fusion` links.
+- **Issue discipline.** Source to-dos not silently closed; duplicate/stale/already-fixed
+  reconciliation explicit; manual issues with evidence + acceptance + labels; no Code/Fusion
+  issue repo when scope says Transformers-Fusion only.
+
