@@ -4,11 +4,11 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-11-29 15:54:54** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-11-29 16:39:10** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `fd5cfe9 docs(governance): land D-33 Fusion Discipline v1 (operator-ordered direct-main, 2026-11-29)`
+- HEAD: `7027f4c docs(repo): refresh README counts and decision range (2048 LOC preserved)`
 - branch: `## main` (dirty entries: 2)
 - submodule `code`: ## main...origin/main
 - submodule `transformers`: ## main...origin/main
@@ -37,7 +37,7 @@ check-consistency: exit=0 **13/13 checks passed**
 | Repo | Modified | Untracked | Remote |
 |---|---|---|---|
 | `code` | 0 | 0 | `origin-labs-ai/code.git` |
-| `transformers` | 8 | 2 | `origin-labs-ai/transformers.git` |
+| `transformers` | 9 | 2 | `origin-labs-ai/transformers.git` |
 
 > Working tree held peer-session work - **operator ordered commit + push on 2026-11-13.**
 >
