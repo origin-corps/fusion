@@ -25,7 +25,7 @@
   </p>
 
   [![Docs](https://img.shields.io/badge/docs-2048%20LOC-2B7FFF?style=flat-square)](README.md)
-  [![Decisions](https://img.shields.io/badge/decisions-33-8b5cf6?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
+  [![Decisions](https://img.shields.io/badge/decisions-53-8b5cf6?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
   [![Ladder](https://img.shields.io/badge/ladder-69%20formats-f59e0b?style=flat-square)](.plan/docs/operation-clean/LADDER.md)
   [![Research](https://img.shields.io/badge/research-18%20items-22c55e?style=flat-square)](.plan/RESEARCH-INDEX.md)
   [![Goal](https://img.shields.io/badge/side%20goal-exact%201.0%20BPW-16a34a?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)

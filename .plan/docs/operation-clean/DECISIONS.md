@@ -947,3 +947,44 @@ the paradigm is Mixture of Extensives (D-48).
 **Trace:** "Grill Transformers ka attention formula kya hoyega ... THESIS and THEOREMS bhi
 likhenge, arXiv waala kaam bhi baaki hai!" / "maine to MoP architecture select hi nahi kiya
 tha, maine Extensives waala MoE banaya tha" / "Option B: Abhi design".
+
+## D-51 · Hybrid-by-default principle (operator, 2026-11-29)
+
+**Rule:** wherever multiple viable approaches exist, the default is the HYBRID of all of them;
+single-option selection only where benches prove a single option is best. Applies to:
+delta-trigger (loss-driven TTT + importance-driven EAIN + router-driven Extensives — all
+three in one pipeline, stages parity-gated per D-43), attention precision (per-head mixed),
+KV-cache strategy (recursion-wise + sharing + quantised-latent — hybrid), self-cooking
+trigger, cost-budget accounting, har-device kernels, the MoE/MoP/MoR space itself, AND the
+research methodology (dispatched subagents + direct reads + PDF extraction + web — hybrid
+research for max quality gain).
+
+**Trace:** "MoE, MoP, MoR bhi hybrid kar de" / "un sabka hybrid rakhenge to sabse best
+hoyega" / "maximum jagah hybrid se quality achieve hoti hai and us jagah par ham wahi hybrid
+way hi use kara karenge and jahaa single option selection best hota hai wahaa single" /
+"apne saare ke saare research ke hybrid banaa sakte hai for max quality gain".
+
+## D-52 · F-prefix datatype naming pattern (operator, 2026-11-29)
+
+**Rule:** Fusion's datatype labels use the F#M# pattern — industrial E#M# names get E→F:
+E2M1→F2M1, E4M3→F4M3, UE8M0→F8M0; future datatypes follow the same pattern (E2M9→F2M9,
+E3M8→F3M8 style). Every F-named format carries a **formerly known as E#M#** chip (docs,
+wire comments, papers) so industry searchability is preserved. The bit encodings are
+UNCHANGED (alphabet is public); only the label layer is ours. Applies to DESIGN-KSHIFT,
+LADDER (at implementation), code labels, and papers.
+
+**Trace:** "jaise numbering hai har format ka industrials me, jaise ki E2M9, E3M8, aur bhi
+jitne hai, ham E ko F se replace kar denge and har ek ka formerly known as har format par
+chipka denge! Isse hamaara bhi ek new pattern banega format naming ka".
+
+## D-53 · Universal dominance mandate (operator, 2026-11-29)
+
+**Rule:** EVERY Fusion format must beat EVERY industrial competitor at its BPW point —
+regardless of who built it, what type/format it is, or where it sits. D-42's zone-baseline
+list is the MINIMUM set, not the ceiling: any known industrial format at any point joins the
+comparison set. And the mandate is exact implementation of everything decided — har ek BPW
+par, koi decision chhoot nahi.
+
+**Trace:** "maximum quality har ek format me achieve karna hi hai and har ek format me har ek
+industril ko haraana hi hai, kisi ne banaaya ho, kisi bhi BPW par ho, koi bhi type ya format
+ho ya kuchh bhi ho" / "mujhe maine jo bola wo hi exact implemented chahiye, har ek BPW par".
