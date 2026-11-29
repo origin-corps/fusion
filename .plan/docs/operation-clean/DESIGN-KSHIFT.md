@@ -132,3 +132,22 @@ self-adapt cluster, NCM. Nothing closes.
 - MoE-alternative paradigm: **Mixture of Extensives** → paper tag **ARCH-MoE-V2**.
 - Wire family label: **MX** (naam, not brand). `Q_X_*` prefix: reserved-unused (D-46).
 - No model family/products — category/type names only.
+
+## 14. Hybrid-by-default principle (D-51)
+
+Wherever multiple viable approaches exist, the default is the HYBRID; single-option only
+where benches prove single is best. Applied to: delta-trigger (TTT + EAIN + Extensives-router
+pipeline), attention precision (per-head mixed), KV strategy (hybrid), self-cooking trigger,
+cost accounting, kernels, MoE/MoP/MoR space, and the research methodology itself.
+
+## 15. F-prefix datatype naming (D-52)
+
+Fusion datatype labels: E#M# → **F#M#** (E2M1→F2M1, E4M3→F4M3, UE8M0→F8M0; future
+E2M9→F2M9, E3M8→F3M8 style). Every F-name carries a **formerly known as E#M#** chip.
+Bit encodings unchanged — label layer only. Used in this doc's region menus going forward.
+
+## 16. Universal dominance mandate (D-53, amends §8)
+
+Every Fusion format beats EVERY industrial competitor at its BPW point — the zone-baseline
+list is the minimum set, not the ceiling. Exact implementation of everything decided, har ek
+BPW par.
