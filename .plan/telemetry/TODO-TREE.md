@@ -449,15 +449,16 @@ push").** Per the Git protocol (component first, then pin, then superproject):
       skills = 954 dirs / 6,959 files (the 79/659 story is stale); payloads/bundled seat gone;
       windows/onyx = real folder (windows.json junction note stale); arch/README + BRAND counts
       need the code-README round's refresh.
-- [ ] T15.2 `pdfinfo` proof for both 512-page artifacts — measured 2026-11-29: PDF 512 ✓
-      (`publication/build/Fusion-512.pdf`, pdfinfo, producer pypdf, title "512-page edition");
-      DOCX 475 pages (Word COM ComputeStatistics(2), 147,684 words) — **37 short**, DOCX
-      completion round open. Proof recorded in `docgen/manifest.json` + dashboard §8.
+- [x] T15.2 `pdfinfo` proof for both 512-page artifacts — **closed 2026-11-29**: PDF 512 exact
+      (pdfinfo, producer pypdf, "512-page edition") + DOCX 512 exact (Word COM
+      ComputeStatistics(2), 157,027 words) after the 36-block **Theses and Theorems** round
+      (builder `append_thesis_theorems_docx.py`; measured fact: the base renders 476 pages when
+      extended). Proof recorded in `docgen/manifest.json` + dashboard §8.
 - [x] T15.3 Manifest (`docgen/manifest.json`) + dashboard section + TODO checkboxes updated —
       manifest written 2026-11-29 (targets vs measured + provers + regen commands);
       `gen_dashboard.py` section 8 renders it (fusion README 2048 PASS, PDF 512 PASS,
-      code/transformers README + DOCX SHORT, honestly reported); this checkbox update is the
-      third deliverable. DOCX shortfall stays open on T15.2.
+      DOCX 512 PASS, code/transformers README SHORT, honestly reported); this checkbox update is the
+      third deliverable.
 - [x] T15.4 All 7 plan verifiers green after the docs build; regenerate dashboard - 7/7 PASS,
       `rows=125 headings=125 gaps=13`, code gate 13/13, dashboard regenerated.
 

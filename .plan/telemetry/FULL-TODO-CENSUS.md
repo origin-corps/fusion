@@ -11,7 +11,7 @@
 
 | Ledger | Open | Total | Source |
 |---|---|---|---|
-| Grind tree (`TODO-TREE.md`) | **43** | 78 (35 done) | `.plan/telemetry/TODO-TREE.md` |
+| Grind tree (`TODO-TREE.md`) | **42** | 78 (36 done) | `.plan/telemetry/TODO-TREE.md` |
 | Defect ledger (`DEFECTS.md`) | **58 pending** (55 top-level + 3 indented sub-items) | 64 rows (3 fixed · 3 verified-not-a-bug) | `.plan/review-tracking/DEFECTS.md` |
 | Master plan Phase-0 OPEN bullets | **20** (bold-tagged `**[OPEN-…**` queue items — unified rule, 2026-11-29) | — | master plan §11 Phase-0; the two prose `[OPEN-…]` mentions at L1061/L1065 are cross-references, not items |
 | Operation Clean task register | **9 open** | 24 | `.plan/docs/operation-clean/PLAN.md` |
@@ -21,7 +21,7 @@
 | Verified findings (`findings_verified.json`) | 44 confirmed · 59 incomplete · 21 unverified · 23 refuted | 147 | same |
 | **Source `TODO`/`FIXME`/`HACK` markers** | **0** | — | `transformers/` + `code/` (both clean, 2026-11-29 re-run) |
 
-**Plan-side open checkboxes: 101.** (43 tree + 58 defects; every other `.md` in the tree is
+**Plan-side open checkboxes: 100.** (42 tree + 58 defects; every other `.md` in the tree is
 either prose or a closed ledger — `code/payloads/skills/**` checklists are third-party
 artefacts, not project to-dos, and are excluded.)
 
@@ -40,7 +40,7 @@ artefacts, not project to-dos, and are excluded.)
 
 ---
 
-## 1. Grind tree — 43 open (`.plan/telemetry/TODO-TREE.md`, regen 2026-11-29)
+## 1. Grind tree — 42 open (`.plan/telemetry/TODO-TREE.md`, regen 2026-11-29)
 
 ### T1 · Loop Transformers (5)
 - [ ] **T1.2** Loop-exit policy decision (OPEN-DECISION #6) — evidence note → operator ruling
@@ -110,8 +110,9 @@ artefacts, not project to-dos, and are excluded.)
 - [ ] **T13.2d** Verify with `pdfinfo` (PDF) and Word COM → `pdfinfo` (DOCX); both must read 512
 - [ ] **T13.2e** **PENDING (2026-11-14)** — publication build round in flight, uncommitted
 
-### T15 · Docs proof round (1)
-- [ ] **T15.2** `pdfinfo` proof for both 512-page artefacts — PDF 512 ✓ recorded 2026-11-29; DOCX 475 (37 short) — completion round open
+### T15 · Docs proof round (0 open — complete)
+- [x] **T15.2** closed 2026-11-29: PDF 512 exact + DOCX 512 exact (thesis/theorems round)
+- [x] **T15.3** closed 2026-11-29: manifest + dashboard §8 + checkbox updates
 
 ---
 
