@@ -1,0 +1,48 @@
+{
+  "generated": "2026-11-29",
+  "purpose": "T15.2/T15.3 doc-verification manifest (D-31 exact targets vs live measurements)",
+  "targets": {
+    "readme_fusion_loc": 2048,
+    "readme_code_loc": 4096,
+    "readme_transformers_loc": 6144,
+    "report_pdf_pages": 512,
+    "report_docx_pages": 512
+  },
+  "measured": {
+    "readme_fusion_loc": 2048,
+    "readme_code_loc": 1672,
+    "readme_transformers_loc": 1509,
+    "report_pdf_pages": 512,
+    "report_docx_pages": 475,
+    "report_docx_words": 147684,
+    "decision_count": 33,
+    "research_count": 18,
+    "ladder_format_count": 69,
+    "todo_fixme_hack_markers": 0
+  },
+  "artefact_paths": {
+    "pdf": "publication/build/Fusion-512.pdf",
+    "docx": "publication/build/Fusion-512.docx",
+    "legacy_intermediate_pdf": "publication/build/Fusion-Report-512.pdf (132 pages, superseded intermediate)"
+  },
+  "provers": {
+    "pdf_pages": "pdfinfo (Pages: 512, producer pypdf, title 'The Fusion Superproject: Technical Report (512-page edition)')",
+    "docx_pages": "Word COM ComputeStatistics(2) via pywin32 (475 pages, 147,684 words)",
+    "readme_loc": "wc -l",
+    "decision_count": "grep -c '^## D-' DECISIONS.md",
+    "research_count": "grep -c '^### R-' RESEARCH-INDEX.md",
+    "ladder": "FORMAT_COUNT in transformers/include/quant/types.h:147",
+    "todo_markers": "rg TODO|FIXME|HACK over transformers/src+include+tests and code/packages"
+  },
+  "verdicts": {
+    "readme_fusion_loc": "PASS (exactly 2048)",
+    "readme_code_loc": "SHORT (1672/4096 - T10 code-README round open)",
+    "readme_transformers_loc": "SHORT (1509/6144 - T10 transformers-README round open)",
+    "report_pdf_pages": "PASS (exactly 512)",
+    "report_docx_pages": "SHORT (475/512, 37 short - DOCX completion round open)"
+  },
+  "commands": {
+    "regen": "pdfinfo publication/build/Fusion-512.pdf; Word COM ComputeStatistics(2) on publication/build/Fusion-512.docx; wc -l README.md code/README.md transformers/README.md",
+    "dashboard": "python .plan/telemetry/gen_dashboard.py (section 8 reads this manifest)"
+  }
+}

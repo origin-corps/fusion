@@ -139,6 +139,26 @@ def main():
         L.append("(unreadable)")
     L.append("")
 
+    # 8. doc manifest (D-31 verification, T15.2/T15.3)
+    L += ["## 8. Doc manifest (D-31 verification)", "",
+          "| Artefact | Target | Measured | Verdict |", "|---|---|---|---|"]
+    try:
+        import json as _json
+        man_path = os.path.join(WS, ".plan", "telemetry", "docgen", "manifest.json")
+        with open(man_path, encoding="utf-8") as f:
+            man = _json.load(f)
+        tgt, mea, ver = man["targets"], man["measured"], man["verdicts"]
+        for key in ["readme_fusion_loc", "readme_code_loc", "readme_transformers_loc",
+                    "report_pdf_pages", "report_docx_pages"]:
+            L.append("| `%s` | %s | %s | %s |" % (key, tgt.get(key), mea.get(key), ver.get(key, "?")))
+        L.append("- manifest generated: %s" % man.get("generated", "?"))
+        L.append("- provers: %s" % man["provers"]["pdf_pages"])
+        L.append("- provers: %s" % man["provers"]["docx_pages"])
+        L.append("- `docgen/manifest.json` is the recorded evidence; regen commands inside it.")
+    except (OSError, KeyError, ValueError) as e:
+        L.append("(manifest unreadable: %s)" % e)
+    L.append("")
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(L))
