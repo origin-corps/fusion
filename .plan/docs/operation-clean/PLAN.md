@@ -182,3 +182,88 @@ Append one line per task completion: `<ISO date> | <ID> | <result> | <evidence (
 | 8 | T11.1–T11.3 `_archive` mining | **PENDING — not started** |
 | 9 | T12.1–T12.4 PDF audit | **PENDING — not started** |
 | 10 | T9.1 dashboard after every step | **DONE this session**, standing rule continues |
+2026-11-29 | **S3** | DONE — the documented "+1 container-alignment byte" tail allowance is
+killed. Measured proof: 0/1794 format x size x distribution combinations over the strict
+budget (probe across all live formats), so the allowance only masked regressions.
+test_fuzz_codec now FAILS on any overrun. | tests/test_fuzz_codec.cpp; include/quant/block_codec.h;
+commit 0fa8acd; 81/81 ctest.
+
+2026-11-29 | **T1** | DONE — tests/test_wire_budgets.cpp lands: every one of the 69 live
+formats x 15 sizes x 4 distributions (4140 combinations) with strict payload budgets,
+name == nominal == wire BPW, retired-ids-claim-nothing, Q_32 lossless, and evidence-based
+PSNR floors at the canonical block size (measured minus 3 dB). Tiny sizes check structural
+invariants per the documented degradation contract. | tests/test_wire_budgets.cpp;
+tests/CMakeLists.txt; commit be6ef15; 230 tests, 0 failures, 4140 combinations.
+
+2026-11-29 | **L5** | DONE — cfg.target_bpw is honoured end-to-end. write_quant_mixed now
+picks the best single format whose wire BPW fits under the target (mix contract still wins
+when compound names a live mix; target disabled returns cfg.format verbatim). The guard's
+legacy GRP bucket remap (1.5 -> Q_G_2@2.0, 4.5 -> Q_G_8@8.0, 8.5 -> Q_G_16@16.0) violated
+the target and is now BPW-preserving (exact-BPW GRP match). quant_import reports actual
+per-tensor bytes. New adapter test pins stored-format wire BPW <= target at 1.5/4.5/8.5 via
+QUANTReader readback. | src/adapters/{include/adapters/adapter_core.h,src/adapter_core.cpp,
+tools/quant_import.cpp,tests/test_adapter_bridges.cpp}; commit 3e82259; 81/81 ctest.
+
+2026-11-29 | **L3** | DONE — parse_format_name now throws quant::Error on an unknown name
+(the silent default-FormatDescriptor miss let a typo'd name quantize in Q_32); bench callers
+updated to canonical ladder names; quant_import's hand-maintained whitelist is replaced by
+registry delegation (every live format + legacy spellings, cannot drift). inferno.h:
+Q_G_MX_3_5 still carried the pre-L7 3.78125 value -> 3.50; INFERNO_NUM_FORMATS/NUM_MIXES
+derived from the tables; new tests/test_inferno_pin.cpp pins every Inferno row against
+format_name/format_bpw of the live wire ladder. | src/codec/format_registry.cpp;
+include/quant/inferno.h; tests/test_inferno_pin.cpp; commit 628856c; 82/82 ctest.
+
+2026-11-29 | **Q1** | DONE — fit_scale_true_mse (LS seed -> candidate grid -> golden-section
+on TRUE reconstruction error -> FP16-snap sweep) was dead code; quant_fixed_codebook (Q3/Q6/
+Q12 + GRP twins) now calls it. Measured (test_format_audit, sigma 0.1): Q_3 12.57 -> 13.11,
+Q_6 30.06 -> 32.66, Q_12 46.36 -> 68.14 dB (the 46 dB LS clipping-oscillation failure mode
+is gone); Q_12_K_M 68.45 / Q_12_K_H 68.59 keep strict tier ordering. Lattice (Q2/Q4/Q8)
+already fit via comp8_fit_scale_fp16 (same recipe). | src/codec/block_codec.cpp; commit
+26ce631; 82/82 ctest.
+
+2026-11-29 | **Q2** | DONE — bench honesty. bench_industry_real tier-band pick() read 7
+entries from a 6-entry array (OOB) -> fixed. bench_quant_loss hardcoded "Expected inference
+loss: negligible" prose -> measured registry name + nominal BPW + measured avg SNR.
+bench_compare hardcoded "95% QUANT, 4% Q4, 1% Q8" -> measured per-format composition (block
+counts read back from the written files) + payload-only byte basis vs GGUF + honours its
+1.50 target (single RegFormat named; default compound Q_G_2 mix would have won) + builds
+clean again (NOMINMAX; the tool had never compiled under EXCLUDE_FROM_ALL). bench_poc "No
+external schemes" verified TRUE (0 external references) and left. | src/adapters/tools/
+bench_{industry_real,quant_loss,compare}.cpp; commit 1e178a0.
+
+2026-11-29 | **Z1** | DONE — zero dead code. Deleted (grep-verified zero callers):
+grp16_pad_fits; format_codebook_size, format_to_dtype, format_family_bits, format_wire_bpw
+(dead chain); regformat_nominal_bpw/regformat_wire_bpw (L3 verdict: deleted);
+QuantWriter::data_start_ (write-only member); QUANT_FORMAT_COUNT=15 (stale relic).
+Alive after audit: blob_index_ dedup, TWI mix paths, pinned one-truth Inferno tables, and
+the documented-exception unavailable GPU backends. | commits 25ddccc parents; commit acf813d;
+82/82 ctest.
+
+2026-11-29 | **Z2** | DONE — every ALL-CAPS QUANT token is now macro or env var only.
+Type renames: QuantReader/QuantWriter/QuantHeader/QuantTrainer/QuantMoEModel/QuantBlock/
+QuantWeight/QuantFormat/QuantMoE + prefixed NativeQuant*/MoEQuant* + ExternalFormat::Quant.
+Prose/printf/log labels to "Quant". 80 files, 386 insertions / 386 deletions. Documented
+exceptions: SCREAMING_SNAKE enum values (GradCompression::FP8_QUANT,
+KernelType::QUANTIZE_DEQUANTIZE, MoEVariant::QUANTIZED_INT8_MOE) in the project's
+established enumerator style, and install_test/ snapshot copies. | commit 25ddccc;
+82/82 ctest + adapters ALL TESTS PASSED.
+
+2026-11-29 | **V1** | PARTIAL — honest disposition. Synthetic-corpus ladder evidence is
+green: T1 wire budgets (4140 combinations), test_format_audit per-format PSNR rows (now
+with the Q1 lift), test_inferno_pin (one truth). The real-weights dominance bench
+(bench_industry_real vs GGUF/industry on cached DeepSeek V4.1 Flash) is NOT run: no model
+weights exist in the workspace (verified: no *.safetensors anywhere), so any real-weights
+number today would be fabricated. Blocked on the operator providing/placing the cached
+weights; the bench tool is ready and rebuilt.
+
+2026-11-29 | **R1-R3** | DONE (no open findings) — the actionable review queue
+(.plan/review-tracking/FIX_QUEUE.json, 51 items) contains zero transformers findings: all
+are code-fusion paths, and every one of the 51 paths is absent from the shipped tree
+(verified programmatically: 0/51 exist). The TF-side findings were fixed with regression
+tests in the T3.5 audit wave (writer assert-validity, MoE format-table label,
+QuantIDXReader truncated-header overread). | .plan/review-tracking/{FIX_QUEUE.json,
+findings_verified.json, DEFECTS.md}.
+
+2026-11-29 | **R4-R6** | CLOSED (verified-not-a-bug, re-verified) — all 51 code-fusion
+finding paths absent from the shipped distribution; disposition per DEFECTS.md section H
+stands. | .plan/review-tracking/FIX_QUEUE.json (0/51 paths exist).

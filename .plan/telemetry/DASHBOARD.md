@@ -4,12 +4,12 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-11-29 20:34:42** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-11-29 20:37:31** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `27ff372 docs(plan): D-54 - F#T# naming (amends D-52, operator correction)`
-- branch: `## main` (dirty entries: 5)
+- HEAD: `674f2d4 docs(plan): D-54 correction - M retained in F#M# (operator revert of the M->T part only)`
+- branch: `## main` (dirty entries: 4)
 - submodule `code`: ## main...origin/main
 - submodule `transformers`: ## main...origin/main
 - push: operator-ordered 2026-11-13 (commit + push all three repos)
