@@ -12,7 +12,7 @@
 | Ledger | Open | Total | Source |
 |---|---|---|---|
 | Grind tree (`TODO-TREE.md`) | **44** | 78 (34 done) | `.plan/telemetry/TODO-TREE.md` |
-| Defect ledger (`DEFECTS.md`) | **55 pending** | 61 rows (3 fixed · 3 verified-not-a-bug) | `.plan/review-tracking/DEFECTS.md` |
+| Defect ledger (`DEFECTS.md`) | **58 pending** (55 top-level + 3 indented sub-items) | 64 rows (3 fixed · 3 verified-not-a-bug) | `.plan/review-tracking/DEFECTS.md` |
 | Master plan Phase-0 OPEN bullets | **22** (`[OPEN-` occurrences, census.py rule) · **20** (bold-tagged queue, gen_dashboard.py rule) | — | master plan; two script counting rules differ — unification queued |
 | Operation Clean task register | **9 open** | 24 | `.plan/docs/operation-clean/PLAN.md` |
 | Verification gates (V1–V33) | 33 gates | 33 | master plan §14 |
@@ -21,9 +21,16 @@
 | Verified findings (`findings_verified.json`) | 44 confirmed · 59 incomplete · 21 unverified · 23 refuted | 147 | same |
 | **Source `TODO`/`FIXME`/`HACK` markers** | **0** | — | `transformers/` + `code/` (both clean, 2026-11-29 re-run) |
 
-**Plan-side open checkboxes: 99.** (44 tree + 55 defects; every other `.md` in the tree is
+**Plan-side open checkboxes: 102.** (44 tree + 58 defects; every other `.md` in the tree is
 either prose or a closed ledger — `code/payloads/skills/**` checklists are third-party
 artefacts, not project to-dos, and are excluded.)
+
+> **Correction (2026-11-29, same round):** the first zero-drift refresh wrote the defect
+> pending count as 55 — that was a top-level-only checkbox grep. The correct count is **58**
+> pending (3 indented E1a/E1b/E1c sub-items included; 64 rows total). `census.py`'s defect
+> counter was also fixed this round: it matched prose words (OPEN/unfixed/PENDING/TODO), not
+> ledger rows — it now counts `- [ ]` / `- [x]` / `- [~]` checkbox rows and reports
+> 58 / 3 / 3. Own-error, own-correction — recorded per D-19.
 
 > **2026-11-29 refresh note:** §0 is the live-verified snapshot. Sections 1+ below remain the
 > 2026-11-18 detailed snapshot pending their own regen — do not cite their per-item counts
