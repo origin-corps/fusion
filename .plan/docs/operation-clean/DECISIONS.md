@@ -988,3 +988,12 @@ par, koi decision chhoot nahi.
 **Trace:** "maximum quality har ek format me achieve karna hi hai and har ek format me har ek
 industril ko haraana hi hai, kisi ne banaaya ho, kisi bhi BPW par ho, koi bhi type ya format
 ho ya kuchh bhi ho" / "mujhe maine jo bola wo hi exact implemented chahiye, har ek BPW par".
+
+## D-54 · F#T# naming (amends D-52) (operator, 2026-11-29)
+
+**Rule:** D-52's pattern is **F#T#**, not F#M#: industrial E#M# names map E→F and M→T —
+E2M1→F2T1, E4M3→F4T3, UE8M0→F8T0; future datatypes follow (E2M9→F2T9, E3M8→F3T8 style).
+Every F-name carries a **formerly known as E#M#** chip. Bit encodings unchanged; label layer
+only. Applies retroactively to all Fusion labels going forward (DESIGN-KSHIFT menus, LADDER
+at implementation, code labels, papers). Everything documented with this pattern — har ek
+cheej.

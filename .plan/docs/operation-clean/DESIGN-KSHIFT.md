@@ -89,6 +89,8 @@ comparable). Industrial points off-grid → nearest-point methodology documented
   0xFF = NaN; no zero/Inf). E2M1 = ±{0, .5, 1, 1.5, 2, 3, 4, 6}, no Inf/NaN. k = 32.
 - FP8: E4M3 bias 7, max ±448, SAT/NONSAT modes (Q_F8 wire ruling needed); E5M2 bias 15,
   ±57344, IEEE Inf/NaN.
+- Fusion labels (D-54): E2M1→F2T1, E4M3→F4T3, UE8M0→F8T0 (industry E#M# names kept as
+  formerly-known-as chips).
 - Hardware: GB300 Ultra 15 PF dense FP4, FP8 5 PF; H100 FP8 per-tensor only; CPU FP8 absent
   until Diamond Rapids 2027 → Q_F8 CPU path = INT-emulation (bit-exact).
 - Grid match: MXFP4 4.25 / FP6 6.25 / FP8 8.25 — industry mixed-points on our grid.
@@ -96,7 +98,8 @@ comparable). Industrial points off-grid → nearest-point methodology documented
 ## 10. Interop policy (D-39)
 
 MXFP4/NVFP4/E5M2/FP8 are reachable via the ADAPTER layer (import/export/transcode) — never
-native ids. Native layouts are Fusion-invented; standard datatypes (E2M1/E4M3/UE8M0) are the
+native ids. Native layouts are Fusion-invented; standard datatypes (E2M1/E4M3/UE8M0 —
+Fusion labels F2T1/F4T3/F8T0 per D-54) are the
 alphabet, our spans/blocks/scales/allocator are the sentence. Paper framing: "standard scalar
 datatypes, original mixing architecture."
 
@@ -142,9 +145,10 @@ cost accounting, kernels, MoE/MoP/MoR space, and the research methodology itself
 
 ## 15. F-prefix datatype naming (D-52)
 
-Fusion datatype labels: E#M# → **F#M#** (E2M1→F2M1, E4M3→F4M3, UE8M0→F8M0; future
-E2M9→F2M9, E3M8→F3M8 style). Every F-name carries a **formerly known as E#M#** chip.
-Bit encodings unchanged — label layer only. Used in this doc's region menus going forward.
+Fusion datatype labels: E#M# → **F#T#** (E2M1→F2T1, E4M3→F4T3, UE8M0→F8T0; future
+E2M9→F2T9, E3M8→F3T8 style). Every F-name carries a **formerly known as E#M#** chip.
+Bit encodings unchanged — label layer only. Amended from F#M# by D-54. Used in this doc's
+region menus going forward.
 
 ## 16. Universal dominance mandate (D-53, amends §8)
 
