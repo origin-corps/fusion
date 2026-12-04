@@ -8,7 +8,7 @@
 
 ## 1. FP8 fundamentals — OCP OFP8: E4M3 and E5M2
 
-The MX spec adopts FP8 wholesale from the OCP 8-bit Floating Point Specification (OFP8) and reproduces its Tables 2–3 verbatim [S: MX v1.1.0 §5.3.1]. OFP8 v1.0 was approved 2023-06-20 (document revision 2023-12-01); an OFP8 Revision 1.1 dated June 2026 is referenced as [5] in MX v1.1.0 [S].
+The MX spec adopts FP8 wholesale from the OCP 8-bit Floating Point Specification (OFP8) and reproduces its Tables 2–3 verbatim [S: MX v1.1.0 §5.3.1, re-fetched this session; MX reference [5] reads verbatim "OCP 8-bit Floating Point Specification (OFP8) Revision 1.1", June 2026]. OFP8 v1.0 was approved 2023-06-20 (document revision 2023-12-01). **OFP8 Revision 1.1 (effective 2026-06-22) was fetched and verified against this section this session** [S: official OCP GitHub PDF, see Sources]; its Version Table lists one change (entry dated 2026-01-29: "Adjusts the conversion description in Section 5.2 and adds Appendix A") — Tables 1–2 encodings are unchanged from rev 1.0, which was also fetched and matches. Contributors rev 1.1: AMD, Arm, AWS, Google, Intel, Meta, NVIDIA.
 
 ### 1.1 Field layout
 
@@ -21,21 +21,21 @@ Value inference (MX spec §5.3, identical to OFP8) [S]:
 - Normal (`E > 0`): `v = (−1)^S × 2^(E−bias) × (1 + 2^(−m)·M)`
 - Subnormal (`E = 0`): `v = (−1)^S × 2^(1−bias) × (0 + 2^(−m)·M)`
 
-### 1.2 Special values and ranges (MX v1.1.0 Table 2, reproduced from OFP8 Table 2) [S]
+### 1.2 Special values and ranges (verified directly against OFP8 rev 1.1 Table 2; identical to MX v1.1.0 Table 2) [S]
 
 | Property | E4M3 (bias 7) | E5M2 (bias 15) |
 |---|---|---|
 | Infinities | **N/A** (no Inf encoding) | `S 11111 00` (0x7C / 0xFC) |
-| NaN | **`S 1111 111`** (0x7F / 0xFF) — the only NaN | `S 11111 {01,10,11}` (0x7D, 0x7E / 0xFD, 0xFE) |
+| NaN | **`S 1111 111`** (0x7F / 0xFF) — the only NaN | `S 11111 {01,10,11}` (0x7D, 0x7E, 0x7F / 0xFD, 0xFE, 0xFF) |
 | Zeros | `S 0000 000` | `S 00000 00` |
 | Max normal | `S 1111 110` = ±2^8 × 1.75 = **±448** (0x7E / 0xFE) | `S 11110 11` = ±2^15 × 1.75 = **±57,344** (0x7B / 0xFB) |
 | Min normal | ±2^−6 = 0.0625 (0x10 / 0x90) | ±2^−14 ≈ 6.1e−5 (0x04 / 0x84) |
-| Max subnormal | ±2^−6 × 0.875 = 0.0546875 (0x07) | ±2^−14 × 0.75 ≈ 4.58e−5 (0x03) |
+| Max subnormal | ±0.875 × 2^−6 = 0.013671875 (0x07) | ±0.75 × 2^−14 ≈ 4.58e−5 (0x03) |
 | Min subnormal | ±2^−9 = 0.001953125 (0x01) | ±2^−16 ≈ 1.53e−5 (0x01) |
 
 Hex column values are mechanical derivations from the spec field patterns [D].
 
-### 1.3 Overflow conversion modes (OFP8 Table 3, reproduced as MX Table 3) [S]
+### 1.3 Overflow conversion modes (verified directly against OFP8 rev 1.1 Table 3; identical to MX Table 3) [S]
 
 | Source value | E4M3 SAT | E4M3 NONSAT | E5M2 SAT | E5M2 NONSAT |
 |---|---|---|---|---|
@@ -44,6 +44,8 @@ Hex column values are mechanical derivations from the spec field patterns [D].
 | > max after rounding | ±448 | NaN | ±57,344 | ±Inf |
 
 Both SAT and NONSAT **must** be supported by compliant implementations; the saturate attribute is configurable [S: MX §5.3.1]. Practical reading for Fusion: E4M3 NONSAT turns overflow into NaN (like IEEE Inf→NaN promotion would not) — overflow policy must be explicit in any codec that targets E4M3.
+
+**OFP8 rev 1.1 Appendix A (new in v1.1) — the exact conversion overflow boundary differs by format under the required Round-to-Nearest-Ties-to-Even [S]:** E4M3's max (448) has an even mantissa LSB (S.1111.110), so magnitudes up to half an ULP above — 448 < x ≤ 464 — round **down** to 448; E5M2's max (57,344) has an odd LSB (S.11110.11), so the half-ULP tie value 61,440 rounds **up** into overflow (NONSAT → ±Inf; SAT → ±57,344). Fusion codec consequence: E4M3 overflow threshold is >464; E5M2 overflow threshold is ≥61,440.
 
 Secondary cross-check: fprox "Partial Taxonomy of 8-bit Floating-Point Formats" confirms E5M2 carries Inf+NaN while E4M3 does not [T: https://fprox.substack.com/p/partial-taxonomy-of-8-bit-floating].
 
@@ -76,6 +78,8 @@ Consortium: AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm (v1.0); Google jo
 | NaN | **`11111111₂` (0xFF)** — the single NaN encoding |
 
 The spec states UE8M0's exponent range is a superset of the Float32 exponent range (MX paper §2.2) [S: arXiv 2310.10537]. Because the scale multiply is by an exact power of two, scaling introduces **no rounding error** — all quantization error comes from element rounding.
+
+UE8M0 is **not** defined in OFP8 rev 1.1 — the document contains no UE8M0/E8M0/MX mention, and its §4 Scope excludes "scaling factor selection, representation, or maintenance" [S, fetched this session]. UE8M0's primary source remains MX v1.1.0 §5.4.1 Table 7 above (bias 127, NaN = `11111111₂`, no Inf/Zero encodings), re-fetched verbatim this session.
 
 ### 2.3 E2M1 element encoding (v1.1.0 Table 5) [S]
 
@@ -204,7 +208,8 @@ Default recipes: Hopper → `DelayedScaling`; Blackwell DC → `MXFP8BlockScalin
 **Primary specs [S]**
 - OCP MicroXcaling (MX) Specification v1.1.0, 2026-10-09 — fetched verbatim (Tables 1–7, §5–6): https://www.opencompute.org/wp-content/uploads/2026/10/OCP_MicroXcaling_Spec_v1.1.0-1.pdf
 - OCP Microscaling Formats (MX) v1.0, 2023-09: https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf
-- OCP 8-bit Floating Point Specification (OFP8) rev 1.0 (2023-12-01 doc): https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1 (OFP8 Revision 1.1, June 2026, cited as [5] inside MX v1.1.0; FP8 tables above are the verbatim OFP8 reproduction in MX §5.3.1)
+- OCP 8-bit Floating Point Specification (OFP8) **Revision 1.1** (effective 2026-06-22) — fetched this session: OCP document page https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-1-final-pdf; PDF downloaded from the official OCP GitHub https://github.com/opencomputeproject/FP8 (`OCP 8-bit Floating Point Specification (OFP8) Revision 1.1 FINAL.pdf`, 527 KB, 16 pp; local text extract `.ztmp/OFP8_Rev1.1.txt`). Verified: Tables 1–3, §4.2, §5.1–5.2, Appendix A.
+- OCP OFP8 rev 1.0 (2023-12-01 doc) — fetched this session; Tables 1–2 identical to rev 1.1: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1 (FP8 tables above are also the verbatim OFP8 reproduction in MX v1.1.0 §5.3.1, whose reference [5] = OFP8 Revision 1.1)
 - Microscaling Data Formats for Deep Learning (Rouhani et al., NeurIPS-adjacent 2023), arXiv 2310.10537 — dequant rules, Algorithm 1: https://arxiv.org/abs/2310.10537 (full text via ar5iv)
 
 **Vendor primary [P]**
@@ -224,6 +229,6 @@ Default recipes: Hopper → `DelayedScaling`; Blackwell DC → `MXFP8BlockScalin
 - aiweekly (Diamond Rapids 2027 slip): https://aiweekly.co/alerts/intel-bumps-xeon-7-diamond-rapids-to-256-cores-slips-to-2027
 
 **Known gaps / unverified [U]**
-- OFP8 Revision 1.1 (June 2026) PDF itself was not fetched; FP8 content here rests on its verbatim reproduction in MX v1.1.0 §5.3.1. If Fusion pins OFP8 semantics, fetch the V1.1.0 document from opencompute.org and diff against the 2023-12-01 revision.
+- RESOLVED 2026-11-29: OFP8 Revision 1.1 fetched and verified against §1 (see Sources). Two mechanical [D] annotations in §1.2 were wrong and are fixed: E5M2's NaN hex set includes 0x7F/0xFF (previous list omitted them), and E4M3 max-subnormal decimal is 0.013671875 (was misprinted 0.0546875). UE8M0 (bias 127, 0xFF = NaN) is outside OFP8's scope and remains verified against the MX v1.1.0 primary PDF (§5.4.1 Table 7, re-fetched this session).
 - Exact Blackwell MXFP4/MXFP8 TMEM/dual-CTA mechanics and GB300 FP8 *tensor-core* vs dense-PF distinctions beyond NVIDIA's published table were not independently verified.
 - AMD MI355X native MX scale-format details (UE8M0 per 32) are inferred from "MXFP4" naming + ROCm blog titles, not read from an AMD ISA doc.
