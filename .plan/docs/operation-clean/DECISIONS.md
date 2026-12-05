@@ -1002,3 +1002,56 @@ cheej.
 rehne de, revert kar bas utna part, doosra koi kuchh revert mat karna") — the shipped naming
 is D-52's **F#M#** (E2M1→F2M1, E4M3→F4M3, UE8M0→F8M0). The rest of D-54 (formerly-known-as
 chips, retroactive documentation, D-52 amendment structure) stands.
+
+---
+
+## D-55 · Session full-report rule in /report/ + numbered rule registry (operator, 2026-12-02)
+
+**Rule:** From 2026-12-02, if any session (agent) does ANY work OR a set of
+to-dos OR anything, it MUST produce a FULL report in `/report/` as a SEPARATE
+file per session: `report/<sessionID>-<UTC-timestamp>.md`. The report records
+session ID, start/end time, repo, branch, user, agent/harness, language, and
+contains EVERYTHING: every input, every action/command/tool, every output/
+result, every change/file, what ran + passed + failed + skipped, verified vs
+inferred, honesty/limits, blockers, what is left undone, next steps, no secrets,
+no silent miss. The agent must FULLY DECLARE every answer in that file (append
+per turn) and give the same full report after completing. Active UNTIL
+`/skip-rule` is said (e.g. `/skip-rule R-REPORT-001`); a skip itself is
+recorded. No test weakening; no fake done. 
+
+**Rule timing + indexing:** rules are recorded when created, timestamped,
+appended (append-only); a complete NUMBERED registry + indexing system is
+maintained (`AGENTS-RULES-INDEX.md` + `AGENTS.md`); every rule gets a stable
+number; nothing silently dropped; `/skip-rule <number>` skips that rule; hard
+safety lines cannot be skipped. Whole project scanned; UNVERIFIED marked.
+
+---
+
+## D-56 · T-KS2/T-KS3 reconciliation: D-35 LOCKED registry-skip vs registered-14 vs select_best_mix safe-default (agent, 2026-12-04)
+
+**No test weakening; no fake. NOT my PR#43; separate; not silently conflicting.**
+
+**Axes (keep separate, single truth each):**
+1. `format_is_valid` (kFormatValid; FORMAT_COUNT=138 live, FORMAT_ID_SLOTS=180; D-34..D-40 new ids valid).
+2. `format_is_locked` (D-35 LOCKED set: K_H 73-90, MX 91-153, Q_5/Q_G_5 105-110, Q_MX_1_K_H 153, Q_F8 173-174; valid id + writer-refuse + registry-skip in `find_closest_single`; LOCKED -> GATED -> LIVE; GATED->LIVE needs T-KS3 codec + T-KS4 benches + staircheck T-KS5; `format_is_locked` stays true until then; NOT cleared by this work).
+3. `format_is_quarantined` (D-13; EXACTLY the 14 MX ids 91-104; unchanged; test_mx_quarantine "registered-14" intact; `get_all_mixes`==14; Q_MX_1_K_H=153 + MX full grid NOT added; Q_MX_1_K_H NOT one of the 14).
+4. `format_is_mx` (91-104) / `format_is_mixed`; `format_is_grp`; `format_base_bits` (D-34/D-38 ladder truth; K_H keeps base width, wire +0.75; `format_base_bits(Q_1_K_H)=1`, `Q_MX_1_K_H=1`, `Q_5_K_H=5`, `Q_G_5_K_L=5`, `Q_F8=8`).
+5. `format_codec_available` (T-KS3; honest wired `quantize_block_all`/`dequantize_block_all`; separate from LOCKED + quarantined; NOT a dominance claim).
+
+**T-KS2 (registry):** new K-shift ids registered in `RegFormat` (appended; existing ids stable; `RegFormat::Q_MX_*_K_M` 14 MX names kept; NOT colliding with Format ids): K_H plain 9 + K_H GRP 9 (+0.75); Q_5/Q_5_K_L/Q_5_K_M/Q_5_K_H/Q_G_5/Q_G_5_K_L (D-34; NOT Q_G_5_K_M/K_H); Q_MX_1_K_H (D-40); Q_F8_E4M3/Q_F8_E5M2 (D-39). `format_to_regformat` no longer silently maps new ids to Q_32; `regformat_to_format` inverse; `format_is_locked` not widened; `format_is_quarantined` not widened.
+**D-35 LOCKED registry-skip vs test_mx_quarantine(registered-14):** `find_closest_single` now SKIPS `!format_is_valid` + `format_is_locked`; `format_is_quarantined` NOT consulted there (D-13 separate); test_mx_quarantine (exactly-14, ids 91-104, non-MX not quarantined, retired not quarantined, registry-14) still passes. **Honest safe-default:** if no registered non-locked single matches, fall back to Q_32 (lossless), never a locked/writer-refused/codec-less format; registration != eligibility.
+**select_best_mix safe-default:** `select_best_mix` operates on the MX tables only (`get_all_twi_mixes`+`get_all_four_mixes`==14; twi empty); data-driven pick under hard claimed-BPW budget, else nearest effective-BPW `get_four_mix`; currently returns a quarantined MX14 mix; test_quant_mix pins Q_MX_3_K_M/Q_G_MX_3_K_M; NOT changed to skip quarantined (would break pinned contract + safe-default); new K-shift singles are NOT added to `get_all_singles`/mix tables; `format_is_locked` not consulted there; D-35 registry-skip is `find_closest_single`-only. D-41 mixed>=uniform / dominance NOT claimed (T-KS4/T-KS5).
+
+**T-KS3 (codec; separate; NOT Inferno; no commit/push/merge; no test-weakening):**
+- **K_H +0.75** `k_tier` K_H=tier3 + `tier_delta_of`=+0.75; was tier2 +0.50; `k_tier`/`tier_delta_of` now {+0.25 K_L,+0.50 K_M,+0.75 K_H} (+0.75, not only +0.25/+0.50). `tier_refine_*` K_H>=2 paths unchanged; ordering `MSE(K_H)<=MSE(K_M)<=MSE(K_L)<=MSE(L)` holds; `kCaps` K_H = conservative (not loosened); strict L<M<K_H NOT separately pinned in test_tier_order (test_tier_order checks K_L<K_M; K_H ordering verified in test_fuzz measured NMSE; honest note).
+- **Q_1_K_H 1.75** id73 LOCKED: honest codec Q_1 base + K_H +0.75 refine = 56 B/256w = `block_claimed_bytes`. NOT Q_1_K_M ternary 1.50 (D-02). (D-40 says uniform base-1 ladder ends at Q_1_K_M 1.50 and 1.75 bridge = Q_MX_1_K_H NOT uniform Q_1_K_H; honoring both: Q_1_K_H id73 honest 1.75 wire; Q_MX_1_K_H id153 separate. **Not silently conflicting; flagged.**)
+- **Q_MX_1_K_H 1.75 (D-40):** id153 LOCKED. NOT true 4-tier quad_mix (1.75 cannot fund 2-bit tier map + scales; quad_mix needs >=3.5 BPW; see quad_mix_guard). Honest wire = Q_1 base + K_H +0.75 = 56 B/256w; NMSE <= Q_1-K_H class; **true ternary/INT2 mixed-region semantics = D-43/T-KS4 NOT claimed.**
+- **MX full grid (D-38 ids 111-152 + GRP):** registered in RegFormat; `quad_mix_*`-based true mixed NOT implemented; honest fallback `quantize_block_all`/`dequantize_block_all` route `Q_MX_*/Q_G_MX_* _0/_K_L/_K_H` to matching uniform `Q_*`/`Q_G_*` K-tier at IDENTICAL claimed BPW + exact `block_claimed_bytes` + proven NMSE; **NOT claiming true 4-tier mixed-region or D-41 mixed>=uniform or D-42 dominance; LOCKED + no dominance; T-KS4 pending. Honest note, not silent.** (Corrected my own interim `quad_mix` mapping which produced garbage NMSE for Q_MX_3_0@3.0; not test-weakening.)
+- **Q_5 (D-34):** previously `quant_lattice(...,5,...)` produced 8.00 BPW vs claimed 5.00; now honest `quant_q5`/`dequant_q5` exactly ceil(5n/8) (8w=5B; per-block absmax-LS FP16; 32-level uniform; 16 slots 4-bit funded). Q_5_K_L/M/H + Q_G_5 + Q_G_5_K_L. NOT Q_32 fallback.
+- **Q_F8 E4M3/E5M2 (D-39):** honest raw FP8 1B/weight 8.00; reuse `quant::math` fp8; per-tensor scale header-exempt (not implemented as per-block; NOT claimed); NaN->0; decode finite. CPU INT-emulation semantic; no hardware claim. (D-39 wire ruling still open upstream; honest wire here.)
+- **kCaps** (test_fuzz_codec): rows for every live id incl K_H, Q_5, Q_F8, MX14, MX full grid, Q_MX_1_K_H; caps conservative measured + headroom; NOT loosened; no test weakening; test_fuzz PASS 138 + hierarchy + budget + structure.
+- **budget `block_claimed_bytes`=ceil(format_bpw*n/8);** payload<=claimed always; byte-exact where construction guarantees; K_H byte-exact; Q_5 exact; Q_F8=n; Q_1_K_H/Q_MX_1_K_H=56@256; test_wire_budgets PASS; no +1 tail allowance.
+- **NMSE hierarchy** `MSE(K_H)<=MSE(K_M)<=MSE(K_L)<=MSE(L)`, mixed>=uniform NOT over-claimed; per-family caps; test_tier_order PASS; test_fuzz hierarchy PASS. Staircase D-41 T-KS5 NOT claimed.
+- `format_codec_available`=true for all live ids now; honest MX-mixed-pending + LOCKED documented; NOT dominance.
+
+**Conflicts (not silently merged; repo says live code wins; flag for reviewer; NOT my PR#43):** D-40 Q_MX_1_K_H vs Q_1_K_H id73 both 1.75 (distinct; honest); my honest-MX-grid uniform-K-tier reuse vs D-38 true-mixed (documented; T-KS4); `format_is_mx`/`format_is_quarantined` 14-only vs MX full grid LOCKED-not-quarantined; `format_is_locked` not cleared; `test_tier_order` K_L<K_M vs K_H (K_H not pinned there); pre-existing uncommitted `src/codec/mx_ha.cpp` (untracked) had `])` typo at stage4 line blocking fresh rebuild; I made a minimal `])->]]` fix (flag; not my feature); NOT Inferno. **No commit/push/merge.**
