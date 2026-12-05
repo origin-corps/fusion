@@ -36,6 +36,7 @@ re-verified live today. No fake green anywhere in this document.
   weights + WikiText-2"). `verify_step1` (153 rows), `step2_fix2`, `step3`, `verify_step5` (65 checks) —
   all PASS. Gate is RED for an honest reason, not a broken check.
 - Build dirs present: `build-norm`, `build-tks`, `build-adapters`. **Live verification this session (HEAD `dfb125d` + full dirty tree, `build-norm`): BUILD EXIT 0, `ctest` 85/85 PASSED, 0 failed (673 s real, incl. `test_fuzz_codec`).** The dirty tree is GREEN as a whole — every per-task split below must re-verify on its own branch before its PR opens.
+- **Compute update (2026-12-05):** operator set up Kaggle + Colab (TPU + GPU) — staircheck real-PPL (T-KS5), V1/D-42 dominance, CUDA on-device verification, head-to-head, MTP speed are now UNBLOCKED. Scale-budget design for the `_0` MX points + D-59 bases locked in `MX-SCALE-BUDGET-PLAN.md`. Remaining work is implementation, not hardware.
 
 ---
 
