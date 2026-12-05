@@ -12,7 +12,10 @@ PLAN = os.path.join(WS, ".plan", "pasted-content-id-43ed-ye-aur-melodic-puddle.m
 OUT = os.path.join(WS, ".plan", "telemetry", "DASHBOARD.md")
 
 VERIFIERS = ["verify_step1.py", "step2_fix2_verify.py", "step3_verify.py",
-             "step3_subanchors.py", "verify_step5.py", "step6_audit.py", "arxiv_recheck.py"]
+             "step3_subanchors.py", "verify_step5.py", "step6_audit.py", "arxiv_recheck.py",
+             # T-KS5 D-41 staircheck: honest-partial; NOT a green staircase without
+             # real WikiText-2 + real weights + measured data (never fabricated).
+             "staircheck.py"]
 
 DOMAINS = [
     ("Loop Transformers", "DONE", "5d taxonomy/attention/training + 5e attention-residuals + papers (Loopback/LoopQuant/OASIS/ASTRA/2603.10123) verified 2026-11-10"),
