@@ -182,3 +182,14 @@ failed/skipped; verified vs inferred; honesty/limits; blockers; left-undone;
 next; no secrets; **full per-answer declaration** in that file + same full
 report as the answer; active UNTIL `/skip-rule`; skip recorded; no fake; no
 silent. Separate hard non-negotiable lines unaffected.
+
+**D-57 = R-COMPLETE-001..004 (NEW, 2026-12-05):** an operator "complete" order means
+honestly complete — finish and verify, never partial-as-done; stopping is allowed ONLY for
+genuine hard blockers at high/critical priority (named with evidence, e.g. CUDA without an
+NVIDIA GPU); work resumes to completion when the blocker clears; honesty lines never waived.
+
+**D-58 = R-LOC-001..005 (NEW, 2026-12-05):** LOC growth is expected when it buys real
+quality/completeness — build every feature to its best version, skip nothing that belongs;
+every added line must earn its place (no stubs/filler/dead weight/unrelated junk to inflate
+counts); per-feature LOC expansion stops only when nothing remains that would improve it;
+applies to every task in every repo.
