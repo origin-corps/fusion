@@ -37,7 +37,33 @@ quality% = 100 − NMSE%        (cap 3.00 → 97.0%, cap 6.00 → 94.0%, cap 1e-
 - `test_tier_order` already pins per-family ordering (`MSE(K_H) ≤ MSE(K_M) ≤ MSE(K_L) ≤ MSE(L)`);
   D-61 **extends this to a whole-ladder strict ordering**.
 
-## 3. Toolbox to hit the 94% floor at 1 BPW (measured, never claimed)
+## 3. Toolbox to hit the 94% floor — HARD at every format including 1.00 BPW
+
+**Operator ruling (2026-12-05, firm):** the ~94% floor holds at EVERY format — including exactly
+1.00 BPW. The earlier "floor at 1.25 instead" fallback is **REJECTED**. No renegotiated floor,
+no silently weakened caps (R-HARD-008).
+
+**Physics fact stated openly (no fake):** for STRAIGHT post-training reconstruction, the
+rate-distortion bound applies: Gaussian-like sources need ≈ 2.03 bits/weight for 94% quality
+(NMSE 6%); 1-bit scalar coding tops out near ~75% quality. **No algorithm — Hadamard, imatrix,
+trellis — can beat this bound**; they only approach it. So sub-2-BPW floors are NOT delivered by
+codec magic.
+
+**Delivery mechanism that genuinely works: QAT (quantization-aware training) through the
+INFERNO training engine.** Train/adapt the model WITH the low-bit format in the loop → weights
+become format-friendly → model-level quality ≥ 94% becomes achievable (precedent: BitNet b1.58
+— trained-at-1.58-bit models match FP task quality). This engine IS a training engine
+("every modality trainable" is in the spec), and the operator has now provided TPU/GPU compute
+(Kaggle/Colab) — so the mechanism is in-repo and the compute is available.
+
+**Dual-track measurement (honest, both reported):**
+- **Track PT (post-training reconstruction):** per-format NMSE caps reported honestly; sub-2-BPW
+  PT caps carry the physics bound — stated, never hidden.
+- **Track QAT (model-level floor):** 94%+ floor measured at model level (staircheck
+  PPL/task-retention) with the format trained-in — this is where the D-61 floor is judged for
+  sub-2-BPW formats.
+
+Other mechanisms (apply at every BPW level):
 
 1. **fusion-imatrix** saliency allocation — important weights get precision first (the user's
    stated mechanism: imatrix decides quality per format and mix composition).
@@ -45,10 +71,7 @@ quality% = 100 − NMSE%        (cap 3.00 → 97.0%, cap 6.00 → 94.0%, cap 1e-
    codebook research; rotations spread outliers → low-bit NMSE drops drastically.
 3. **Optimal per-group scale search** (fit_scale_true_mse already wired — L5/Q1 heritage).
 4. **Mixed tiers** (D-40 precedent) — saliency-guided bit allocation inside blocks.
-
-**Honest risk:** 94% at exactly 1.00 BPW is aggressive. It is a **measured target, not a
-claim** — if a point cannot reach the floor honestly, it returns to the operator with measured
-options (e.g. floor at 1.25 instead). Silent weakening of caps = forbidden (R-HARD-008).
+5. **QAT via INFERNO** (see above) — the floor mechanism for sub-2-BPW formats.
 
 ## 4. Interaction with MX scale budgets (MX-SCALE-BUDGET-PLAN.md §4)
 
@@ -59,8 +82,11 @@ a design bug caught by the extended `test_tier_order`, not something to loosen.
 
 ## 5. Acceptance criteria (wave done = all true)
 
-- [ ] `kCaps` rows for all 153 formats, every cap ≤ 6.00 (floor) — no cap loosened vs measured
-      values (R-HARD-008).
+- [ ] `kCaps` rows for all 153 formats, every cap ≤ 6.00 (floor) where physics allows (≥ ~2.25
+      BPW straight-reconstruction); sub-2-BPW PT caps reported honestly with the bound stated
+      — no cap loosened vs measured values (R-HARD-008).
+- [ ] **QAT path demonstrated:** 1-BPW format trained/adapted via INFERNO → model quality
+      ≥ 94% measured (staircheck PPL/task retention) — the floor verdict for sub-2-BPW formats.
 - [ ] Strictly decreasing caps across every +0.25 step, whole ladder (extended
       `test_tier_order`), zero flat spots.
 - [ ] High-BPW formats at 99.99%+ (1e-3..1e-5 caps) — no regression vs current caps.
@@ -72,5 +98,6 @@ a design bug caught by the extended `test_tier_order`, not something to loosen.
 
 Runs **after/with** the T-KS3 codec wave (caps derivation needs codecs for 153 formats) and
 **with** staircheck (end-to-end PPL). imatrix saliency feeds both the `_0` mixed designs
-(scale-budget doc §4) and the floor push. Parallelizable with MX-SCALE-BUDGET implementation
-once codecs exist.
+(scale-budget doc §4) and the floor push. **QAT track (sub-2-BPW floor) runs on the operator's
+TPU/GPU compute (Kaggle/Colab) once codecs + the INFERNO training loop are wired.**
+Parallelizable with MX-SCALE-BUDGET implementation once codecs exist.

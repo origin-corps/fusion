@@ -1154,3 +1154,10 @@ tasks per R-KSHIFT conventions. Until then they remain open items in the plan re
   e.g. `Q_MX_2_0` (2.00, mixed) must still measure strictly better than `Q_MX_1_K_H` (1.75).
 - **Status:** PLANNED wave (no premature implementation); acceptance criteria fixed in
   `QUALITY-ITERATION-PLAN.md`; runs after/with the T-KS3 codec wave and staircheck.
+- **Amendment (operator, same session 2026-12-05, firm):** the earlier "floor at 1.25 instead"
+  fallback is **REJECTED** — the ~94% floor is HARD at EVERY format including exactly 1.00 BPW.
+  Physics stated openly: straight PT reconstruction is bound by rate-distortion (≈2.03 bits for
+  94% Gaussian-like; 1-bit scalar ≈ 75% max) — so the sub-2-BPW floor is delivered via **QAT
+  through the INFERNO training engine** (BitNet b1.58 precedent) and measured at MODEL level
+  (staircheck PPL/task retention), with PT reconstruction caps reported honestly alongside.
+  Dual-track measurement locked in the plan doc; no silent weakening, no fake.

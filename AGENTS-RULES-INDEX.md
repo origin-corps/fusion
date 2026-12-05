@@ -389,6 +389,11 @@ rules; live code wins; conflicts noted separately):
   search + mixed tiers; measured, never claimed; honest shortfall returns to operator with
   measured options.
 - **R-QUAL-005:** mixed `_0` designs must be saliency-guided so the global ordering holds.
+- **R-QUAL-006 (operator firm ruling):** the ~94% floor is HARD at every format INCLUDING
+  exactly 1.00 BPW (the 1.25 fallback is rejected). Sub-2-BPW delivery = QAT via the INFERNO
+  training engine (BitNet b1.58 precedent), measured at model level (staircheck); PT
+  reconstruction caps reported honestly alongside with the rate-distortion bound stated —
+  no silent weakening, no fake.
 
 ## R-UNKNOWN — honestly NOT fully scanned (must verify; not claimed no-miss)
 
