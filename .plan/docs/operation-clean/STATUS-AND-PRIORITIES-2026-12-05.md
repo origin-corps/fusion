@@ -51,7 +51,7 @@ Legend: ✅ done/verified · 🟡 partial (state given) · 🔴 blocked (externa
 | 3 | **T-KS3 codec (K_H +0.75, k_tier, Q_5, caps)** | **~75%** | 🟡 Current dirty tree **verified green this session: build EXIT 0 + ctest 85/85 incl. `test_fuzz_codec` (673 s)**; codec changes live in `block_codec.cpp` + `test_fuzz_codec.cpp` (uncommitted) | split-commit onto PR #43 branch, keep green, merge |
 | 4 | **T-KS2 registry (LOCKED reconcile)** | **~60%** | 🟡 `format_is_locked`/`format_codec_available` + writer-rejection committed (dfb125d); full registry wave (RegFormat/find_closest_single for all new ids) in dirty tree | verify + commit |
 | 5 | **T-KS4 MX-HA allocator** | **~50%** | 🟡 `mx_ha.{h,cpp}` + `test_mx_ha.cpp` exist untracked; never merged/CI-verified | verify + own PR |
-| 6 | **T-KS5 staircheck** | **~55%** | 🟡 `staircheck.{h,cpp}` + `test_staircheck.cpp` + gate wiring exist; **real-PPL sweep honestly blocked** (needs real weights + WikiText-2 measured PPL — this is why Gate is RED) | weights + dataset + full adjacent-pair sweep |
+| 6 | **T-KS5 staircheck** | **~70%** | 🟡 `staircheck.{h,cpp}` + `test_staircheck.cpp` + gate wiring exist; **dataset blocker FIXED (2026-12-05): real WikiText-2 on disk** (`transformers/models/wikitext2/wiki.{test,valid,train}.raw`, verifier sees it); remaining = measured full-sweep artifact (compute job — execution plan in §4-note; Colab/Kaggle unblocked) | full-sweep measured artifact (137+ adjacent pairs × real model; per-sample PPL) |
 | 7 | **T-KS6 `.quant` SHA256 (D-45)** | **~55%** | 🟡 `test_quant_sha256_tag.cpp` exists untracked | verify + own PR |
 | 8 | **T-KS7 bench infra** | **~50%** | 🟡 `bench/bench_kshift.cpp` exists untracked | verify + own PR |
 | 9 | **T-KS8 LADDER regen** | **~70%** | 🟡 `scripts/gen_ladder.cpp` + superproject `LADDER.md` modified; 137-vs-138 unresolved | ruling + regen + PR |
@@ -72,6 +72,12 @@ Legend: ✅ done/verified · 🟡 partial (state given) · 🔴 blocked (externa
 | 24 | **Quality Iteration (D-61)** | **0%** | ⚪ planned wave — spec + acceptance criteria locked (`QUALITY-ITERATION-PLAN.md`): every format ≥ ~94% floor, ≤ ~99.99%+, strictly monotonic per +0.25 BPW | caps for 153 formats + fusion-imatrix saliency + staircheck monotonicity (Colab-unblocked) |
 
 ### Open rulings needed from user (block T-KS8/Gate/PR-merge completeness)
+0. **D-41 bar tension (discovered 2026-12-05 during staircheck diagnosis):** the ≥0.5% relative-PPL
+   bar applies to EVERY adjacent pair — at the top of the ladder (e.g. 23.75→24.00 BPW) a 0.5%
+   PPL improvement is likely unsatisfiable even with perfect data → the staircase could never go
+   green at high BPW. Needs an operator ruling: keep 0.5% everywhere, scope the bar per-family,
+   or define a smaller bar for high-BPW pairs. NOT weakened silently; verifier stays honest-RED
+   until ruled + data.
 1. **137 vs 138** `FORMAT_COUNT` (D-34/D-38 vs live code+`ladder.json`).
 2. **D-40 vs `Q_1_K_H` id=73** (uniform 1.75 LOCKED vs D-40's `Q_MX_1_K_H`-only 1.75).
 3. **D-35 quarantine set** (14-MX only vs LOCKED set) + registry-skip contract.
@@ -115,7 +121,7 @@ Legend: ✅ done/verified · 🟡 partial (state given) · 🔴 blocked (externa
   1. PR #43 ko origin/main ke 13 commits ke saath merge/rebase karke green karna (T-KS3 codec verify ke saath) → merge (order chahiye).
   2. Transformers dirty tree ko upar wale branches mein split-commit karna (kaam loss-proof ho jaayega, PR-per-task possible).
   3. Superproject main docs commits + push (aaj ho raha hai).
-- **P1 (core ladder):** T-KS4 MX-HA → T-KS6 SHA256 → T-KS7 bench → T-KS8 LADDER (ruling ke baad) → T-KS5 staircheck **real-PPL sweep** (weights+WikiText-2 chahiye — user input).
+- **P1 (core ladder):** T-KS4 MX-HA → T-KS6 SHA256 → T-KS7 bench → T-KS8 LADDER (ruling ke baad) → T-KS5 staircheck **full-sweep execution** (dataset ✓ on disk; remaining = measured artifact — run plan: llama.cpp baseline per-sample PPL + our `.quant` ladder conversions + per-sample NLL runs, incremental content-hash accumulation per D-41 until 100%; Colab/Kaggle compute now available; NOTE: verifier stays honestly RED until the FULL sweep — no partial-pass claim, no D-41 weakening).
 - **P2 (engine/model):** converters real-model conversion (1.75 BPW) → Qwen35Engine correctness → MTP batched verify + speed → my-engine real-PPL + head-to-head → **Quality Iteration caps + 94% floor (D-61, `QUALITY-ITERATION-PLAN.md`)**.
 - **P3 (infra/brand):** `.github`/`.devops` parity → release 48-artifact pipeline + packages → CLI installers → fusion-imatrix quality targets → V1 full D-42.
 - **P4 (research):** ATTENTION-ARCH-07 spec → QuantumFusion C++ → Vulkan VIRTGPU/WEBGPU/32x (hardware-dependent, honestly UNMEASURABLE abhi).
