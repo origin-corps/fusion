@@ -264,6 +264,22 @@ tests in the T3.5 audit wave (writer assert-validity, MoE format-table label,
 QuantIDXReader truncated-header overread). | .plan/review-tracking/{FIX_QUEUE.json,
 findings_verified.json, DEFECTS.md}.
 
-2026-11-29 | **R4-R6** | CLOSED (verified-not-a-bug, re-verified) — all 51 code-fusion
+2026-11-29 | **R4-R6** | CLOSED (verified-not-a-bug, re-verified) - all 51 code-fusion
 finding paths absent from the shipped distribution; disposition per DEFECTS.md section H
 stands. | .plan/review-tracking/FIX_QUEUE.json (0/51 paths exist).
+
+2026-12-04 | **format_master_table + docs no-drift + Gate** | `transformers/scripts/format_master_table.py`
+rewritten: NO hardcoded count; live `FORMAT_COUNT=138` / `FORMAT_ID_SLOTS=180` / `kFormatValid`
+validity parse; `sum(kFormatValid)==FORMAT_COUNT==emitted`; retired holes not dropped; CSV honest
+(`unmatched_csv` industry-ref + `unbenchmarked` live not fabricated); English only; no `assert==105`;
+no test weakening. Generated `transformers/FORMAT_MASTER_TABLE.md` + `FORMAT_MASTER_TABLE.xlsx`.
+T1 `format_master_table.py:22-24` 105-assert -> validity parse satisfied. NOT Inferno. no commit.
+verify_step1 §10X OC-DECISIONS row added for D-56 (agent, 2026-12-04); verify_step1 ALL CHECKS PASSED
+(rows=153 headings=153 gaps=13). step2_fix2_verify backend count corrected: `src/backend` has 20 `.cpp`
++ 2 non-source (vulkan_gemm.comp/.h) = 22 disk entries; check NOT weakened; STEP 2 ALL CHECKS PASSED.
+No drift on `FORMAT_COUNT`/`FORMAT_ID_SLOTS` in generated table. Gate honestly NOT ALL GREEN:
+`staircheck.py` (D-41 T-KS5) honestly NOT_VERIFIED/NO_DATA (no real WikiText-2 measured-PPL sweep on
+real weights; NOT Inferno; never fabricated; honest block D-19); `test_staircheck` C++ math/honesty
+core PASS 20/0. 7/8 verifiers PASS. | `transformers/scripts/format_master_table.py`;
+`transformers/FORMAT_MASTER_TABLE.{md,xlsx}`; `.plan/.rea-tmp/verify_step1.py`;
+`.plan/.rea-tmp/step2_fix2_verify.py`; `.plan/.rea-tmp/staircheck.py`; `.plan/telemetry/DASHBOARD.md`.
