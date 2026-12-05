@@ -4,29 +4,30 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-11-29 20:37:31** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-12-05 10:59:43** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `674f2d4 docs(plan): D-54 correction - M retained in F#M# (operator revert of the M->T part only)`
-- branch: `## main` (dirty entries: 4)
+- HEAD: `eae6269 docs(research): T3+OFP8 verification complete - codebooks [T3] resolved, OFP8 primary-verified, reconciliation note`
+- branch: `## main` (dirty entries: 18)
 - submodule `code`: ## main...origin/main
-- submodule `transformers`: ## main...origin/main
+- submodule `transformers`: ## feat/inferno-kernel-backends
 - push: operator-ordered 2026-11-13 (commit + push all three repos)
 
 ## 1. Plan verifiers (live run)
 
 | Verifier | Exit | Verdict |
 |---|---|---|
-| `verify_step1.py` | 0 | **PASS**   rows=151  headings=151  gaps=13 |
+| `verify_step1.py` | 0 | **PASS**   rows=153  headings=153  gaps=13 |
 | `step2_fix2_verify.py` | 0 | **PASS** STEP 2 ALL CHECKS PASSED |
 | `step3_verify.py` | 0 | **PASS** report     : C:\Users\thaku\Workspaces\fusion\.plan\.rea-tmp\step3_anc |
 | `step3_subanchors.py` | 0 | **PASS** wrote C:\Users\thaku\Workspaces\fusion\.plan\.rea-tmp\step3_subanchors |
 | `verify_step5.py` | 0 | **PASS** STEP 5 ALL CHECKS PASSED  (65 checks) |
 | `step6_audit.py` | 0 | **PASS** STEP 6 AUDIT PASSED |
 | `arxiv_recheck.py` | 0 | **PASS** report: .plan/.rea-tmp/arxiv_recheck.json |
+| `staircheck.py` | 1 | **FAIL**   (no fake PPL; no claim; run full sweep on real weights + WikiText-2  |
 
-**Gate: ALL GREEN**
+**Gate: RED**
 
 ## 2. Code repo gate
 
@@ -36,8 +37,8 @@ check-consistency: exit=0 **13/13 checks passed**
 
 | Repo | Modified | Untracked | Remote |
 |---|---|---|---|
-| `code` | 0 | 0 | `origin-labs-ai/code.git` |
-| `transformers` | 0 | 0 | `origin-labs-ai/transformers.git` |
+| `code` | 0 | 1 | `origin-labs-ai/code.git` |
+| `transformers` | 29 | 57 | `origin-labs-ai/transformers.git` |
 
 > Working tree held peer-session work - **operator ordered commit + push on 2026-11-13.**
 >
