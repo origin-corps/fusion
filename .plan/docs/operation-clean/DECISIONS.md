@@ -1083,3 +1083,38 @@ line with no benefit is not added — instead add what improves the result. LOC 
 one feature stops only when nothing remains that would make it better. Unrelated features
 never justify LOC growth. Applies to every task in every repo (Fusion, transformers, code,
 collaborations). Cross-ref: R-HARD-008 (no fake), cleanliness goal (AGENTS §2).
+
+---
+
+## D-59 · Operator ladder-completeness spec: MX on every base 1/2/3/4/6/8/12/16/24, plain + GRP, mixed + plain (operator, 2026-12-05)
+
+**Operator spec (AutoClaw session, 2026-12-05):** the K-shift ladder must give EVERY base in
+{1, 2, 3, 4, 6, 8, 12, 16, 24} the complete family set — plain/normal `Q_*` (already live for
+all bases with GRP twins) AND MX variants in plain/normal and mixed flavors, each with its
+GRP/G twin. Live-ladder gaps verified against `.ztmp/ladder.json` (source types.h):
+- **no `Q_MX_2_*` anywhere** (base-2 MX entirely missing);
+- base-1 MX exists only as the mixed `Q_MX_1_K_H` (id 153) — no `_0`/`_K_L`/`_K_M` points, no GRP twin;
+- the K_M family (91–104) and full grid (111–152) cover bases {3,4,6,8,12,16,24} only.
+
+**Adopted delta (amends D-38 base set; resolves D-40 direction):** append a fresh family-major
+id block AFTER 175 (no renumbering of existing raw ids — D-45):
+- base 1: `Q_MX_1_0` 1.00, `Q_MX_1_K_L` 1.25, `Q_G_MX_1_0` 1.00, `Q_G_MX_1_K_L` 1.25,
+  `Q_G_MX_1_K_H` 1.75 (GRP twin of the mixed 153, which doubles as the base-1 K_H MX slot);
+- base 2: `Q_MX_2_0` 2.00, `Q_MX_2_K_L` 2.25, `Q_MX_2_K_H` 2.75 + GRP twins (same BPWs);
+- K_M family: `Q_MX_1_K_M` 1.50, `Q_MX_2_K_M` 2.50 + GRP twins.
+**= +15 formats → target FORMAT_COUNT 153, FORMAT_ID_SLOTS 195.**
+Open alternative noted (operator may override): a separate uniform `Q_MX_1_K_H` distinct from
+the mixed 153 (+1 → 154).
+
+**Wire-budget honesty (implementation constraint):** at 256w, 1.00 BPW = 32B and 2.00 BPW =
+64B with ZERO bytes left for per-group scales — so the `_0` points at bases 1/2 need either
+shared/global exponent storage or the D-40 mixed ternary/INT2 machinery with exact per-format
+byte budgets (1.75 = 56B/256w precedent). Every new format gets a D-40-style exact budget; a
+genuinely un-implementable on-grid point is returned to the operator with options — never
+silently dropped or silently off-grid.
+
+**Implementation = next T-KS wave items** (types.h tables → ladder regen → registry → codec
+incl. 1-bit/2-bit MX mixed machinery → kCaps/tests → docs). This ruling also resolves the
+137-vs-138 jhol direction: the reconciliation report regenerates against the new total, and
+D-40's "uniform base-1 ends at 1.50" is superseded by the mixed-153-doubles-as-K_H-slot
+resolution above. Conflicts noted, not silently merged.

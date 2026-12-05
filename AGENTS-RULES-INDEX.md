@@ -353,6 +353,20 @@ rules; live code wins; conflicts noted separately):
 - **R-LOC-005:** applies to every task in every repo (Fusion, transformers, code,
   collaborations); cross-ref R-HARD-008 + cleanliness goal.
 
+## R-LADDER — D-59 operator MX/normal completeness spec (NEW, 2026-12-05)
+
+- **R-LADDER-001 (D-59):** every base {1,2,3,4,6,8,12,16,24} gets the complete family set:
+  plain `Q_*` + MX in plain and mixed flavors, each with its GRP/G twin.
+- **R-LADDER-002:** adopted delta +15 formats (base-1/2 MX grid points, GRP twins incl.
+  `Q_G_MX_1_K_H`, K_M family bases 1/2) → target FORMAT_COUNT 153, ID_SLOTS 195; new ids
+  appended after 175, no renumbering (D-45 raw ids preserved).
+- **R-LADDER-003:** 1.00/2.00 wire points have zero scale-byte headroom at 256w — mixed
+  ternary/INT2 machinery (D-40-style exact budgets) or shared exponents required; an
+  un-implementable point returns to the operator with options, never silent.
+- **R-LADDER-004:** this ruling supersedes the D-38 MX base set and resolves the D-40 1.75
+  direction (mixed 153 doubles as the base-1 K_H MX slot); reconciliation report regenerates
+  against the new total.
+
 ## R-UNKNOWN — honestly NOT fully scanned (must verify; not claimed no-miss)
 
 - `.plan/_archive/` (reference-only; not rescanned for rules), 
