@@ -89,3 +89,9 @@ User (Hinglish): read three OpenCode sessions completely so that the full contex
 ## 8. No secrets check
 
 - No secrets, tokens, or keys are reproduced in this report. One leaked HF token reference noted in §6 with rotate advice only.
+
+## 9. Addendum (same session, post-report verification + commits)
+- Live verification: superproject main @ eae6269 (1 unpushed); transformers HEAD dfb125d == PR #43 head (OPEN, not merged); origin/main 13 commits ahead of PR #43 base (merge-base 7f7018d); Gate RED only at staircheck.py (honest, needs real weights + WikiText-2); gh unauthenticated in this shell (PR states derived from git refs/ls-remote).
+- Build+ctest on HEAD+dirty (build-norm): BUILD EXIT 0; ctest 85/85 PASSED, 0 failed, 673.10 s real (incl. test_fuzz_codec).
+- Commits (user-ordered direct main, docs only): d50422f status master, b3c2de7 rules, c69f567 plan docs, eb4d532 telemetry, 4dde1b4 reports; pushed afab670..4dde1b4 origin/main (exit 0; remote redirects to origin-corps/fusion). Deliberately NOT committed: transformers pin diff (unmerged PR commit), models.lnk, repro.quant, test_adapter.quant, test_adapter_raw.fp32, code/models.lnk.
+- Deliverable: .plan/docs/operation-clean/STATUS-AND-PRIORITIES-2026-12-05.md (per-task %, priorities P0-P4, per-task commit/branch division).

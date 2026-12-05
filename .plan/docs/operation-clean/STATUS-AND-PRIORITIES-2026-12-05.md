@@ -35,8 +35,7 @@ re-verified live today. No fake green anywhere in this document.
 - Telemetry **Gate: RED — one verifier only: `staircheck.py` FAIL** ("no fake PPL; run full sweep on real
   weights + WikiText-2"). `verify_step1` (153 rows), `step2_fix2`, `step3`, `verify_step5` (65 checks) —
   all PASS. Gate is RED for an honest reason, not a broken check.
-- Build dirs present: `build-norm`, `build-tks`, `build-adapters`. Full build+ctest verification of the
-  current HEAD+dirty tree was launched this session (results reported in the reply + D-55 report).
+- Build dirs present: `build-norm`, `build-tks`, `build-adapters`. **Live verification this session (HEAD `dfb125d` + full dirty tree, `build-norm`): BUILD EXIT 0, `ctest` 85/85 PASSED, 0 failed (673 s real, incl. `test_fuzz_codec`).** The dirty tree is GREEN as a whole — every per-task split below must re-verify on its own branch before its PR opens.
 
 ---
 
@@ -48,7 +47,7 @@ Legend: ✅ done/verified · 🟡 partial (state given) · 🔴 blocked (externa
 |---|------|---|-------------------|--------------|
 | 1 | **CI track / Issue #12** | **100%** | ✅ PR #39 merged (empty-prompt fix); PR #40 merged 14/14 (P1 AVX512, P2 Clang, ASAN/UBSAN no-skip, math_avx2 OOB+beta*C, null-model, BOS, CodeRabbit); docker/CI repair wave merged (`f5736b5` tip) | Nothing (watch CI on future PRs) |
 | 2 | **T-KS1 (format ladder 138 + format_base_bits)** | **~85%** | 🟡 `3027106`+`dfb125d` pushed as PR #43; test_mx_quarantine 100%, test_format/test_all fixed; **test_fuzz_codec still RED on the PR branch**; 12/12 review threads resolved (4 deferred) | main-merge + T-KS3 codec (below) + merge order |
-| 3 | **T-KS3 codec (K_H +0.75, k_tier, Q_5, caps)** | **~65%** | 🟡 One subagent reached `test_fuzz_codec` GREEN (1,387,176 roundtrips) + ctest 84/84 in its tree; current dirty tree contains codec changes (`block_codec.cpp`, `test_fuzz_codec.cpp` modified) but **not independently re-verified on HEAD+dirty yet** | verify on HEAD, commit, keep PR #43 green |
+| 3 | **T-KS3 codec (K_H +0.75, k_tier, Q_5, caps)** | **~75%** | 🟡 Current dirty tree **verified green this session: build EXIT 0 + ctest 85/85 incl. `test_fuzz_codec` (673 s)**; codec changes live in `block_codec.cpp` + `test_fuzz_codec.cpp` (uncommitted) | split-commit onto PR #43 branch, keep green, merge |
 | 4 | **T-KS2 registry (LOCKED reconcile)** | **~60%** | 🟡 `format_is_locked`/`format_codec_available` + writer-rejection committed (dfb125d); full registry wave (RegFormat/find_closest_single for all new ids) in dirty tree | verify + commit |
 | 5 | **T-KS4 MX-HA allocator** | **~50%** | 🟡 `mx_ha.{h,cpp}` + `test_mx_ha.cpp` exist untracked; never merged/CI-verified | verify + own PR |
 | 6 | **T-KS5 staircheck** | **~55%** | 🟡 `staircheck.{h,cpp}` + `test_staircheck.cpp` + gate wiring exist; **real-PPL sweep honestly blocked** (needs real weights + WikiText-2 measured PPL — this is why Gate is RED) | weights + dataset + full adjacent-pair sweep |
