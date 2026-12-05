@@ -69,6 +69,7 @@ Legend: ✅ done/verified · 🟡 partial (state given) · 🔴 blocked (externa
 | 21 | **ATTENTION-ARCH-07** | **~5%** | 🟡 user-designed; `research/ARCH07.md` captured; no concrete spec/C++; needs MoE model (current model is dense) | spec → prototype → 3-arm benchmark |
 | 22 | **QuantumFusion (C++)** | **~10%** | 🟡 D-48 brand/design in `.plan`; no C++ implementation | design → implement |
 | 23 | **Docs/dash/telemetry regen** | **~90%** | 🟡 dashboard regens clean except staircheck; DECISIONS/INDEX/LADDER/PLAN updates uncommitted (this turn commits them) | keep regen after every change |
+| 24 | **Quality Iteration (D-61)** | **0%** | ⚪ planned wave — spec + acceptance criteria locked (`QUALITY-ITERATION-PLAN.md`): every format ≥ ~94% floor, ≤ ~99.99%+, strictly monotonic per +0.25 BPW | caps for 153 formats + fusion-imatrix saliency + staircheck monotonicity (Colab-unblocked) |
 
 ### Open rulings needed from user (block T-KS8/Gate/PR-merge completeness)
 1. **137 vs 138** `FORMAT_COUNT` (D-34/D-38 vs live code+`ladder.json`).
@@ -115,7 +116,7 @@ Legend: ✅ done/verified · 🟡 partial (state given) · 🔴 blocked (externa
   2. Transformers dirty tree ko upar wale branches mein split-commit karna (kaam loss-proof ho jaayega, PR-per-task possible).
   3. Superproject main docs commits + push (aaj ho raha hai).
 - **P1 (core ladder):** T-KS4 MX-HA → T-KS6 SHA256 → T-KS7 bench → T-KS8 LADDER (ruling ke baad) → T-KS5 staircheck **real-PPL sweep** (weights+WikiText-2 chahiye — user input).
-- **P2 (engine/model):** converters real-model conversion (1.75 BPW) → Qwen35Engine correctness → MTP batched verify + speed → my-engine real-PPL + head-to-head.
+- **P2 (engine/model):** converters real-model conversion (1.75 BPW) → Qwen35Engine correctness → MTP batched verify + speed → my-engine real-PPL + head-to-head → **Quality Iteration caps + 94% floor (D-61, `QUALITY-ITERATION-PLAN.md`)**.
 - **P3 (infra/brand):** `.github`/`.devops` parity → release 48-artifact pipeline + packages → CLI installers → fusion-imatrix quality targets → V1 full D-42.
 - **P4 (research):** ATTENTION-ARCH-07 spec → QuantumFusion C++ → Vulkan VIRTGPU/WEBGPU/32x (hardware-dependent, honestly UNMEASURABLE abhi).
 - **Har P0/P1 step ke baad:** telemetry regen (Gate honest state) + D-55 report.

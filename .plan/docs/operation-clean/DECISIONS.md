@@ -1131,3 +1131,26 @@ as PLANNED, not designed: no invented spec, no premature implementation, no sile
 When the operator opens a wave, it gets its full decision entry + DESIGN doc + T-KS-style
 tasks per R-KSHIFT conventions. Until then they remain open items in the plan registry
 (also tracked in AGENTS-RULES-INDEX R-FUTURE).
+
+---
+
+## D-61 · Quality Iteration wave - universal quality floor + monotonic ladder (operator, 2026-12-05)
+
+**Rule (operator, AutoClaw session, 2026-12-05):** a dedicated **Quality Iteration** wave
+(still pending) covers EVERY format in the ladder (target 153 after D-59):
+- **Floor:** every format - including the worst (1 BPW family) - must deliver **~94%+ quality**
+  (working metric: quality% = 100 − NMSE% under the established per-format cap metric; floor
+  ⇒ NMSE cap ≤ ~6). Operator may redefine the metric (e.g. PPL-retention) at wave start.
+- **Ceiling:** up to **~99.99%+** for high-BPW formats (existing caps already reach 1e-5 range).
+- **Monotonic ladder:** EVERY single format step - every +0.25 BPW increment - must show a
+  measurable quality difference (strict improvement); no flat spots, no regressions anywhere.
+  Extends the existing per-family MSE hierarchy pin (test_tier_order) to a whole-ladder ordering.
+- **Toolbox to hit the floor at 1 BPW:** fusion-imatrix saliency allocation, Hadamard rotations
+  (PrismML machinery + QTIP §6b research), optimal per-group scale search, mixed tiers. Floor is
+  aggressive; it is **measured, never claimed** - if a point cannot reach 94% honestly, it
+  returns to the operator with measured options.
+- **Interaction with scale budgets (MX-SCALE-BUDGET-PLAN.md):** mixed `_0` designs (group
+  downgrades) must be saliency-guided (imatrix) so global monotonic ordering still holds -
+  e.g. `Q_MX_2_0` (2.00, mixed) must still measure strictly better than `Q_MX_1_K_H` (1.75).
+- **Status:** PLANNED wave (no premature implementation); acceptance criteria fixed in
+  `QUALITY-ITERATION-PLAN.md`; runs after/with the T-KS3 codec wave and staircheck.
