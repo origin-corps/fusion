@@ -207,4 +207,6 @@ at wave start; no invented spec, no silent drop.
 **D-61 = R-QUAL-001..005 (NEW, 2026-12-05):** Quality Iteration wave — every format ~94%+ floor
 (even 1 BPW), ~99.99%+ ceiling, strictly monotonic quality on every +0.25 BPW step; metric =
 100 − NMSE% (overrideable); floor hit via imatrix + Hadamard + scale search; PLANNED wave,
-measured never claimed; acceptance criteria in QUALITY-ITERATION-PLAN.md.
+measured never claimed; acceptance criteria in QUALITY-ITERATION-PLAN.md. **Operator firm
+ruling: floor HARD at 1.00 BPW too (1.25 fallback rejected); sub-2-BPW delivery = QAT via
+INFERNO, measured at model level; PT caps honest with the physics bound stated.**
