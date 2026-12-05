@@ -367,6 +367,15 @@ rules; live code wins; conflicts noted separately):
   direction (mixed 153 doubles as the base-1 K_H MX slot); reconciliation report regenerates
   against the new total.
 
+## R-FUTURE — D-60 planned waves: G-SHIFT, MX-SHIFT (NEW, 2026-12-05)
+
+- **R-FUTURE-001 (D-60):** G-SHIFT and MX-SHIFT are declared future implementation waves
+  (operator, 2026-12-05); they run AFTER the current wave completes; recorded now so nothing
+  is silently dropped.
+- **R-FUTURE-002:** scope/spec is operator-defined at wave start; recorded PLANNED — no
+  invented spec, no premature implementation; when opened, each wave gets a full decision
+  entry + DESIGN doc + T-KS-style tasks per R-KSHIFT conventions.
+
 ## R-UNKNOWN — honestly NOT fully scanned (must verify; not claimed no-miss)
 
 - `.plan/_archive/` (reference-only; not rescanned for rules), 

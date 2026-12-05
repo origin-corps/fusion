@@ -199,3 +199,7 @@ applies to every task in every repo.
 FORMAT_COUNT 153 / ID_SLOTS 195 (new ids appended after 175, no renumbering); 1.00/2.00 wire
 points need mixed machinery (D-40-style exact budgets); supersedes D-38 MX base set and
 resolves D-40 1.75 direction; implementation = next T-KS wave.
+
+**D-60 = R-FUTURE-001..002 (NEW, 2026-12-05):** G-SHIFT + MX-SHIFT declared as future
+implementation waves (after the current wave); recorded PLANNED with operator-defined scope
+at wave start; no invented spec, no silent drop.

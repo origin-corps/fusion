@@ -1118,3 +1118,16 @@ incl. 1-bit/2-bit MX mixed machinery → kCaps/tests → docs). This ruling also
 137-vs-138 jhol direction: the reconciliation report regenerates against the new total, and
 D-40's "uniform base-1 ends at 1.50" is superseded by the mixed-153-doubles-as-K_H-slot
 resolution above. Conflicts noted, not silently merged.
+
+---
+
+## D-60 · G-SHIFT + MX-SHIFT planned implementation waves (operator, 2026-12-05)
+
+**Rule (operator, AutoClaw session, 2026-12-05):** two additional format-shift waves are
+declared and recorded NOW so nothing is silently dropped: **G-SHIFT** and **MX-SHIFT**, to be
+implemented **after the current wave completes** (operator timing: "after sometime").
+Operator-defined names; the exact scope/spec is the operator's call at wave start — recorded
+as PLANNED, not designed: no invented spec, no premature implementation, no silent drop.
+When the operator opens a wave, it gets its full decision entry + DESIGN doc + T-KS-style
+tasks per R-KSHIFT conventions. Until then they remain open items in the plan registry
+(also tracked in AGENTS-RULES-INDEX R-FUTURE).
