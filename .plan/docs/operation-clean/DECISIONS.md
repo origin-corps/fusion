@@ -1055,3 +1055,31 @@ safety lines cannot be skipped. Whole project scanned; UNVERIFIED marked.
 - `format_codec_available`=true for all live ids now; honest MX-mixed-pending + LOCKED documented; NOT dominance.
 
 **Conflicts (not silently merged; repo says live code wins; flag for reviewer; NOT my PR#43):** D-40 Q_MX_1_K_H vs Q_1_K_H id73 both 1.75 (distinct; honest); my honest-MX-grid uniform-K-tier reuse vs D-38 true-mixed (documented; T-KS4); `format_is_mx`/`format_is_quarantined` 14-only vs MX full grid LOCKED-not-quarantined; `format_is_locked` not cleared; `test_tier_order` K_L<K_M vs K_H (K_H not pinned there); pre-existing uncommitted `src/codec/mx_ha.cpp` (untracked) had `])` typo at stage4 line blocking fresh rebuild; I made a minimal `])->]]` fix (flag; not my feature); NOT Inferno. **No commit/push/merge.**
+
+---
+
+## D-57 · Honestly-complete completion order semantics (operator, 2026-12-05)
+
+**Rule (operator, AutoClaw session, 2026-12-05):** when the operator orders work to be
+"complete(d)", the order means HONESTLY COMPLETE: the finished, verified thing is delivered —
+never a partial state dressed as done, and never "honestly blocked" used as a substitute for
+finishing what is finishable. Stopping short is allowed ONLY for genuine hard blockers at
+high/critical priority — e.g. CUDA verification without an NVIDIA GPU, staircheck's real-PPL
+sweep without real weights + WikiText-2 — and the blocker must be named with evidence; the
+moment it clears, work resumes to completion (no new order needed). Honesty is never waived:
+no fake green, no test weakening, no silent drops — completion is achieved BY real
+verification, not claimed around it. Strengthens R-ACT/R-REPORT; consistent with R-HARD-008.
+Cross-repo: Fusion, transformers, code.
+
+---
+
+## D-58 · LOC-expansion quality rule (operator, 2026-12-05)
+
+**Rule (operator, AutoClaw session, 2026-12-05):** LOC counts may and should grow when the
+growth buys real quality/completeness: build every feature to the best possible version, add
+everything that improves it, and skip nothing that belongs. Every added line must earn its
+place: no stubs, no filler, no dead weight, and no unrelated junk added to inflate counts; a
+line with no benefit is not added — instead add what improves the result. LOC expansion on
+one feature stops only when nothing remains that would make it better. Unrelated features
+never justify LOC growth. Applies to every task in every repo (Fusion, transformers, code,
+collaborations). Cross-ref: R-HARD-008 (no fake), cleanliness goal (AGENTS §2).
