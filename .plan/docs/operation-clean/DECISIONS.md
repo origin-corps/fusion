@@ -1161,3 +1161,60 @@ tasks per R-KSHIFT conventions. Until then they remain open items in the plan re
   through the INFERNO training engine** (BitNet b1.58 precedent) and measured at MODEL level
   (staircheck PPL/task retention), with PT reconstruction caps reported honestly alongside.
   Dual-track measurement locked in the plan doc; no silent weakening, no fake.
+
+---
+
+## D-62 · Sunforge — Genuine Native Low-Bit Pre-training (operator, 2026-12-05)
+
+**Rule (operator, pasted methodology artifact, AutoClaw session 2026-12-05):** the model trains
+**natively at ~1.75 / ~2.00 BPW from initialization** — this is **NOT QAT and NOT PTQ**:
+- **No FP16/FP32 master-weight copy** — no hidden shadow copy; the trainable parameter
+  representation stays native low-bit end-to-end.
+- **No fake-quantization QAT stage** ("we are always honest" — no simulated low-bit pretending).
+- **No FP pre-training followed by compression** — no conventional PTQ pipeline; the standard
+  train-FP-then-quantize flow is REVERSED (train native low-bit directly).
+- Forward pass consumes the actual encoded low-bit weights; updates operate on the native
+  representation; **persistence preserves the native representation** (→ D-63 `.qckpt`).
+- Gradients/optimizer calculations MAY use higher numerical precision — that does not make the
+  parameter representation FP; a hidden full-precision master copy WOULD violate the methodology.
+- **Amends D-61 / R-QUAL-006:** the sub-2-BPW quality-floor mechanism is **Native Low-Bit
+  Pre-training (Sunforge)**, NOT fake-quant QAT. BitNet (JMLR 2025) is precedent for from-scratch
+  low-bit training but NOT proof of this stricter no-master-weight methodology (its documented
+  implementation uses FP trainable weights + STE) — honest distinction per the artifact.
+- Hard research problem: an optimizer that learns while directly updating discrete low-bit
+  parameters — **demonstrated experimentally, never assumed**. TRC (TPU Research Cloud) proposal
+  description recorded verbatim-intent: "Sunforge investigates genuine native low-bit
+  pre-training, where model parameters are initialized, represented, optimized and maintained
+  directly in low-bit form, without conventional fake-quantization simulation or full-precision
+  master-weight copies." Describes the proposed methodology, NOT a demonstrated result.
+- Status: methodology DECLARED + recorded; discrete-optimization research = open (measured, not
+  assumed). Also corrects the earlier "beta post-training" framing: the ladder/quality evaluation
+  runs against the natively-trained model — the pipeline is the reverse of the standard flow.
+
+---
+
+## D-63 · Checkpoint file format = `.qckpt` (operator, 2026-12-05)
+
+**Rule (operator):** training checkpoints save as **`.qckpt`** (operator-chosen extension).
+- Per D-62 persistence principle: a `.qckpt` checkpoint **preserves the native low-bit
+  representation** — no FP master-weight copies inside.
+- Family: sibling of `.quant` (QUA1) + the `.idx` integrity-index magics
+  (`Transformers-FusionIDX` / `TransCenderIDX`); `.qckpt` gets its own magic + D-45-style SHA256
+  integrity treatment at implementation.
+- Detailed wire spec (header, state layout: native-representation weights + optimizer state +
+  training metadata + resume semantics) = **TBD at implementation** — decision recorded now so
+  nothing is silently dropped; no invented spec beyond the operator's ruling + the D-62
+  persistence principle.
+
+---
+
+## D-64 · OPEN RULING: D-41 adjacent-pair ≥0.5% bar at high BPW (operator, 2026-12-05 — unresolved)
+
+**Recorded OPEN (operator: "isko fix karenge baad me; document kar do"):** the D-41 staircase
+requires ≥0.5% relative-PPL improvement on EVERY adjacent pair; at the ladder's top
+(e.g. 23.75→24.00 BPW) a 0.5% PPL improvement is likely unsatisfiable even with perfect data —
+the staircase can never go green at high BPW under the bar as written. Options on the table:
+keep 0.5% everywhere / scope the bar per-family / define a smaller bar for high-BPW pairs.
+**Status: OPEN — operator will rule later; the verifier stays honestly RED until ruled + real
+data; NOT weakened silently (R-HARD-008).** Also: `FORMAT_LADDER=137` in staircheck.py is
+D-38-era; when D-59 lands (target 153) the constant + sweep scope get reconciled with it.

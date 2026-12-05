@@ -49,12 +49,14 @@ rate-distortion bound applies: Gaussian-like sources need ≈ 2.03 bits/weight f
 trellis — can beat this bound**; they only approach it. So sub-2-BPW floors are NOT delivered by
 codec magic.
 
-**Delivery mechanism that genuinely works: QAT (quantization-aware training) through the
-INFERNO training engine.** Train/adapt the model WITH the low-bit format in the loop → weights
-become format-friendly → model-level quality ≥ 94% becomes achievable (precedent: BitNet b1.58
-— trained-at-1.58-bit models match FP task quality). This engine IS a training engine
-("every modality trainable" is in the spec), and the operator has now provided TPU/GPU compute
-(Kaggle/Colab) — so the mechanism is in-repo and the compute is available.
+**Delivery mechanism that genuinely works — Native Low-Bit Pre-training (Sunforge, D-62) — NOT
+fake-quant QAT.** The model pre-trains natively at ~1.75/~2.00 BPW from initialization: no
+fake-quantization simulation, no FP master-weight copy, no FP pre-train-then-compress pipeline
+(the standard flow is REVERSED — operator: "jo sab karte hai uska ulta"). BitNet (JMLR 2025) is
+precedent for from-scratch low-bit training but NOT proof of this stricter no-master-weight
+methodology (its documented implementation uses FP trainable weights + STE) — honest distinction
+per the operator's artifact. Gradients/optimizer may use higher precision; the parameter
+representation stays native low-bit; checkpoints preserve it (`.qckpt`, D-63).
 
 **Dual-track measurement (honest, both reported):**
 - **Track PT (post-training reconstruction):** per-format NMSE caps reported honestly; sub-2-BPW
@@ -71,7 +73,8 @@ Other mechanisms (apply at every BPW level):
    codebook research; rotations spread outliers → low-bit NMSE drops drastically.
 3. **Optimal per-group scale search** (fit_scale_true_mse already wired — L5/Q1 heritage).
 4. **Mixed tiers** (D-40 precedent) — saliency-guided bit allocation inside blocks.
-5. **QAT via INFERNO** (see above) — the floor mechanism for sub-2-BPW formats.
+5. **Native low-bit pre-training via Sunforge/INFERNO (D-62)** — the floor mechanism for
+   sub-2-BPW formats (no fake quant, no FP master weights; measured, not assumed).
 
 ## 4. Interaction with MX scale budgets (MX-SCALE-BUDGET-PLAN.md §4)
 
@@ -85,8 +88,9 @@ a design bug caught by the extended `test_tier_order`, not something to loosen.
 - [ ] `kCaps` rows for all 153 formats, every cap ≤ 6.00 (floor) where physics allows (≥ ~2.25
       BPW straight-reconstruction); sub-2-BPW PT caps reported honestly with the bound stated
       — no cap loosened vs measured values (R-HARD-008).
-- [ ] **QAT path demonstrated:** 1-BPW format trained/adapted via INFERNO → model quality
-      ≥ 94% measured (staircheck PPL/task retention) — the floor verdict for sub-2-BPW formats.
+- [ ] **Sunforge native-training path demonstrated (D-62):** model pre-trained natively at
+      ~1.75/~2.00 BPW (no fake-quant, no FP master weights) → model quality ≥ 94% measured
+      (staircheck/task).
 - [ ] Strictly decreasing caps across every +0.25 step, whole ladder (extended
       `test_tier_order`), zero flat spots.
 - [ ] High-BPW formats at 99.99%+ (1e-3..1e-5 caps) — no regression vs current caps.
@@ -98,6 +102,7 @@ a design bug caught by the extended `test_tier_order`, not something to loosen.
 
 Runs **after/with** the T-KS3 codec wave (caps derivation needs codecs for 153 formats) and
 **with** staircheck (end-to-end PPL). imatrix saliency feeds both the `_0` mixed designs
-(scale-budget doc §4) and the floor push. **QAT track (sub-2-BPW floor) runs on the operator's
-TPU/GPU compute (Kaggle/Colab) once codecs + the INFERNO training loop are wired.**
+(scale-budget doc §4) and the floor push. **Native-training track (sub-2-BPW floor, D-62
+Sunforge) runs on the operator's TPU/GPU compute (Kaggle/Colab; TRC proposal) once codecs + the
+native low-bit training loop are wired.**
 Parallelizable with MX-SCALE-BUDGET implementation once codecs exist.

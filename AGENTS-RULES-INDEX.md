@@ -390,10 +390,42 @@ rules; live code wins; conflicts noted separately):
   measured options.
 - **R-QUAL-005:** mixed `_0` designs must be saliency-guided so the global ordering holds.
 - **R-QUAL-006 (operator firm ruling):** the ~94% floor is HARD at every format INCLUDING
-  exactly 1.00 BPW (the 1.25 fallback is rejected). Sub-2-BPW delivery = QAT via the INFERNO
-  training engine (BitNet b1.58 precedent), measured at model level (staircheck); PT
-  reconstruction caps reported honestly alongside with the rate-distortion bound stated —
-  no silent weakening, no fake.
+  exactly 1.00 BPW (the 1.25 fallback is rejected). Sub-2-BPW delivery mechanism **amended by
+  D-62: Native Low-Bit Pre-training (Sunforge), NOT fake-quant QAT** — measured at model level
+  (staircheck); PT reconstruction caps reported honestly alongside with the rate-distortion bound
+  stated — no silent weakening, no fake.
+
+## R-SUNFORGE — D-62 genuine native low-bit pre-training (NEW, 2026-12-05)
+
+- **R-SUNFORGE-001 (D-62):** model trains natively at ~1.75/~2.00 BPW from initialization — NOT
+  QAT, NOT PTQ; the trainable parameter representation stays native low-bit end-to-end.
+- **R-SUNFORGE-002:** no FP16/FP32 master-weight copy (hidden shadow copy violates the
+  methodology); gradients/optimizer may use higher precision without changing the representation.
+- **R-SUNFORGE-003:** no fake-quantization simulation; no FP pre-train-then-compress pipeline
+  (the standard flow is reversed).
+- **R-SUNFORGE-004:** persistence preserves the native representation (→ D-63 `.qckpt`).
+- **R-SUNFORGE-005:** amends D-61/R-QUAL-006 — sub-2-BPW floor mechanism = Sunforge native
+  pre-training, NOT fake-quant QAT; BitNet = precedent for from-scratch low-bit training, NOT
+  proof of the stricter no-master-weight methodology (its impl uses FP weights + STE).
+- **R-SUNFORGE-006:** discrete low-bit optimization = hard open research problem — demonstrated
+  experimentally, never assumed; honest "research target" status (TRC proposal description
+  recorded in DECISIONS).
+
+## R-QCKPT — D-63 checkpoint format (NEW, 2026-12-05)
+
+- **R-QCKPT-001 (D-63):** training checkpoints save as `.qckpt` (operator-chosen extension).
+- **R-QCKPT-002:** `.qckpt` preserves the native low-bit representation (D-62 persistence
+  principle); no FP master-weight copies inside.
+- **R-QCKPT-003:** own magic + D-45-style SHA256 integrity at implementation; detailed wire spec
+  TBD at implementation (decision recorded now; no invented spec).
+
+## R-OPEN41 — D-64 open ruling: D-41 high-BPW bar (NEW, 2026-12-05)
+
+- **R-OPEN41-001 (D-64):** the D-41 ≥0.5% relative-PPL bar on every adjacent pair is likely
+  unsatisfiable at the ladder's top (e.g. 23.75→24.00 BPW) — OPEN ruling, operator decides
+  later; the verifier stays honestly RED until ruled + real data; not weakened silently.
+- **R-OPEN41-002:** `FORMAT_LADDER=137` in staircheck.py reconciles with the D-59 target (153)
+  when D-59 lands.
 
 ## R-UNKNOWN — honestly NOT fully scanned (must verify; not claimed no-miss)
 
