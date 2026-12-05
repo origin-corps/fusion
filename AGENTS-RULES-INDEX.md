@@ -376,6 +376,20 @@ rules; live code wins; conflicts noted separately):
   invented spec, no premature implementation; when opened, each wave gets a full decision
   entry + DESIGN doc + T-KS-style tasks per R-KSHIFT conventions.
 
+## R-QUAL — D-61 Quality Iteration wave (NEW, 2026-12-05)
+
+- **R-QUAL-001 (D-61):** every format (target 153) delivers ~94%+ to ~99.99%+ quality; the
+  worst (1 BPW family) sits at the ~94% floor.
+- **R-QUAL-002:** working metric quality% = 100 − NMSE% (established cap metric); operator may
+  redefine at wave start.
+- **R-QUAL-003:** strictly monotonic ladder — every +0.25 BPW / every format step must
+  measurably improve quality; extends test_tier_order family pin to whole-ladder ordering;
+  zero flat spots, zero regressions.
+- **R-QUAL-004:** floor is hit via fusion-imatrix saliency + Hadamard rotations + optimal scale
+  search + mixed tiers; measured, never claimed; honest shortfall returns to operator with
+  measured options.
+- **R-QUAL-005:** mixed `_0` designs must be saliency-guided so the global ordering holds.
+
 ## R-UNKNOWN — honestly NOT fully scanned (must verify; not claimed no-miss)
 
 - `.plan/_archive/` (reference-only; not rescanned for rules), 

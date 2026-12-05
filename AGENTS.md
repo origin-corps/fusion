@@ -203,3 +203,8 @@ resolves D-40 1.75 direction; implementation = next T-KS wave.
 **D-60 = R-FUTURE-001..002 (NEW, 2026-12-05):** G-SHIFT + MX-SHIFT declared as future
 implementation waves (after the current wave); recorded PLANNED with operator-defined scope
 at wave start; no invented spec, no silent drop.
+
+**D-61 = R-QUAL-001..005 (NEW, 2026-12-05):** Quality Iteration wave — every format ~94%+ floor
+(even 1 BPW), ~99.99%+ ceiling, strictly monotonic quality on every +0.25 BPW step; metric =
+100 − NMSE% (overrideable); floor hit via imatrix + Hadamard + scale search; PLANNED wave,
+measured never claimed; acceptance criteria in QUALITY-ITERATION-PLAN.md.
