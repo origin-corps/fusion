@@ -4,12 +4,12 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-12-05 17:45:46** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-12-05 18:12:01** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `dcc6638 docs(plan): MX scale-budget design - per-format byte plans for _0 points + D-59 bases, fix toolbox (entropy/mixed/wider-groups/shared), verification protocol, compute unblock note`
-- branch: `## main` (dirty entries: 8)
+- HEAD: `36fdf63 docs(plan): staircheck diagnosis + fix state - real WikiText-2 on disk (dataset blocker fixed, verifier sees it), remaining = full-sweep measured artifact (compute job); D-41 0.5%-bar tension at high-BPW pairs flagged as open ruling; P1 execution plan updated`
+- branch: `## main` (dirty entries: 9)
 - submodule `code`: ## main...origin/main
 - submodule `transformers`: ## feat/inferno-kernel-backends
 - push: operator-ordered 2026-11-13 (commit + push all three repos)
@@ -18,7 +18,7 @@
 
 | Verifier | Exit | Verdict |
 |---|---|---|
-| `verify_step1.py` | 0 | **PASS**   rows=158  headings=158  gaps=13 |
+| `verify_step1.py` | 0 | **PASS**   rows=161  headings=161  gaps=13 |
 | `step2_fix2_verify.py` | 0 | **PASS** STEP 2 ALL CHECKS PASSED |
 | `step3_verify.py` | 0 | **PASS** report     : C:\Users\thaku\Workspaces\fusion\.plan\.rea-tmp\step3_anc |
 | `step3_subanchors.py` | 0 | **PASS** wrote C:\Users\thaku\Workspaces\fusion\.plan\.rea-tmp\step3_subanchors |

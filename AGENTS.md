@@ -209,4 +209,19 @@ at wave start; no invented spec, no silent drop.
 100 − NMSE% (overrideable); floor hit via imatrix + Hadamard + scale search; PLANNED wave,
 measured never claimed; acceptance criteria in QUALITY-ITERATION-PLAN.md. **Operator firm
 ruling: floor HARD at 1.00 BPW too (1.25 fallback rejected); sub-2-BPW delivery = QAT via
-INFERNO, measured at model level; PT caps honest with the physics bound stated.**
+INFERNO, measured at model level; PT caps honest with the physics bound stated.** *(Mechanism
+amended by D-62: Native Low-Bit Pre-training (Sunforge), NOT fake-quant QAT.)*
+
+**D-62 = R-SUNFORGE-001..006 (NEW, 2026-12-05):** Sunforge — genuine native low-bit pre-training
+at ~1.75/~2.00 BPW from initialization; no PTQ, no fake-quant QAT, no FP master-weight copies;
+gradients/optimizer may use higher precision; amends D-61 (sub-2-BPW floor mechanism = Sunforge,
+NOT fake-quant QAT); BitNet precedent distinction recorded; discrete-optimization = open
+research, measured not assumed (TRC proposal description recorded).
+
+**D-63 = R-QCKPT-001..003 (NEW, 2026-12-05):** training checkpoint format = `.qckpt`
+(operator-chosen); preserves native low-bit representation (D-62 persistence); own magic +
+D-45-style SHA256 at implementation; wire spec TBD.
+
+**D-64 = R-OPEN41-001..002 (NEW, 2026-12-05):** OPEN ruling — D-41 ≥0.5% adjacent-pair bar at
+high BPW likely unsatisfiable; operator rules later; verifier stays honestly RED until then;
+FORMAT_LADDER reconciles with D-59 (153) when it lands.
