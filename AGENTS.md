@@ -193,3 +193,9 @@ quality/completeness — build every feature to its best version, skip nothing t
 every added line must earn its place (no stubs/filler/dead weight/unrelated junk to inflate
 counts); per-feature LOC expansion stops only when nothing remains that would improve it;
 applies to every task in every repo.
+
+**D-59 = R-LADDER-001..004 (NEW, 2026-12-05):** ladder completeness — MX on every base
+{1,2,3,4,6,8,12,16,24} in plain + GRP + mixed flavors; adopted delta +15 formats → target
+FORMAT_COUNT 153 / ID_SLOTS 195 (new ids appended after 175, no renumbering); 1.00/2.00 wire
+points need mixed machinery (D-40-style exact budgets); supersedes D-38 MX base set and
+resolves D-40 1.75 direction; implementation = next T-KS wave.
