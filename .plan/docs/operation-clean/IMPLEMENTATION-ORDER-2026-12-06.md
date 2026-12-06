@@ -82,6 +82,9 @@ Access path: Colab notebook run by the operator, or Kaggle after `kaggle auth lo
   strictly monotonic per +0.25 step; metric 100 − NMSE% (overrideable).
 - D-62 Sunforge native low-bit pre-training (~1.75/~2.00 BPW from initialization, no PTQ,
   no fake-quant QAT, no FP master weights) + D-63 `.qckpt` checkpoint wire spec.
+- D-65 Sunforge flagship scope DECLARED (provisional planning target, not implemented):
+  Haiku 5 public-safe / Luna 5 enterprise-internal, ~3T sparse MoE target, provisional
+  128T/192T/256T tokens, stealth until eval gates — full text in `SUNFORGE-EXECUTIVE-SUMMARY.md`.
 - D-64 OPEN ruling: D-41 ≥0.5% adjacent-pair bar at high BPW — verifier stays honestly
   RED until the operator rules; never weakened silently.
 

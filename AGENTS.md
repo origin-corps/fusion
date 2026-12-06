@@ -225,3 +225,11 @@ D-45-style SHA256 at implementation; wire spec TBD.
 **D-64 = R-OPEN41-001..002 (NEW, 2026-12-05):** OPEN ruling — D-41 ≥0.5% adjacent-pair bar at
 high BPW likely unsatisfiable; operator rules later; verifier stays honestly RED until then;
 FORMAT_LADDER reconciles with D-59 (153) when it lands.
+
+**D-65 = R-SUNFORGE-FLAG-001..003 (NEW, 2026-12-06):** Sunforge flagship scope DECLARED
+(provisional planning target, not implemented): Claude Haiku 5 (public-safe) + Claude Luna 5
+(enterprise/internal) as project names (no Anthropic endorsement/trademark use); ~3T sparse MoE
+target (48 layers x 64 experts = 3072, Top-1-4 avg Top-2); token budget PROVISIONAL
+128T/192T/256T; stealth until eval gates; human-data-first + heavy RLHF; D-62 stays binding
+(artifact surrogates = hypotheses); sol-4-flash ruler precedes scale-up. Full text:
+`.plan/docs/operation-clean/SUNFORGE-EXECUTIVE-SUMMARY.md`.
