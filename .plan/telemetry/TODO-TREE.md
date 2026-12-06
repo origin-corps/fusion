@@ -130,7 +130,7 @@ _B_25 mixed targets, Metal/Vulkan device classes, Grilly mascot.
       — **VERIFIED 2026-11-13**: the KAT-layer inventory §2.1b.1 GPU-backends row carries the
       corrected entry (5th attention implementation in `src/backend/`; 4 fused + 1 composed + 15
       primitive-only), post-loop audit row 2965 documents the fix.
-- [ ] T3.4 install_test duplicate header ruling (magic_size_=15 deliberate stale fixture vs fix)
+- [x] T3.4 install_test duplicate header ruling (magic_size_=15 deliberate stale fixture vs fix) — **RULING (B) 2026-12-06 (#176)**: `install_test/` is an untracked `cmake --install` build output, not a deliberate stale test fixture; `include/quant/quant_format.h` is the single source of truth (D-30 already retired `SolIDX` and raised reader minimum size to 23 B). Regenerate or delete `install_test/` from build rather than hand-editing. (Confirmed in `transformers/include/quant/quant_format.h:205-207`; `install_test/` is absent in clean checkout.)
 - [x] T3.5 **Security audit 1/10** — quant wire path: memcmp NUL bug (SolIDX 6-vs-7), legacy
       alias parser backcompat, writer assert-validity (L4 sub-step) — **AUDIT DONE 2026-11-13**:
       SolIDX 6-vs-7 = CORRECT at the time (no bug); **D-30 (2026-11-13) then retired `SolIDX`
