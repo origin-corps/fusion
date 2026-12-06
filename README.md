@@ -7,8 +7,8 @@
 
   Fusion is the umbrella over the C++20 quantization engine (Transformers-Fusion) and the Windows
   launcher workspace (CodeFusion). It owns the decision log, the grind tree, the telemetry, the
-  research index and the publishable documentation. This README is hand-authored to exactly
-  2,048 lines; every count in it is reproducible with the commands in the colophon.
+  research index and the publishable documentation. Counts in this README are verified against
+  the live tree (2026-12-06) with the commands in the colophon.
 
   <p>
     <a href="#-table-of-contents"><b>TOC</b></a> •
@@ -24,9 +24,8 @@
     <a href="#-catalogs--inventories"><b>Catalogs</b></a>
   </p>
 
-  [![Docs](https://img.shields.io/badge/docs-2048%20LOC-2B7FFF?style=flat-square)](README.md)
-  [![Decisions](https://img.shields.io/badge/decisions-53-8b5cf6?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
-  [![Ladder](https://img.shields.io/badge/ladder-69%20formats-f59e0b?style=flat-square)](.plan/docs/operation-clean/LADDER.md)
+  [![Decisions](https://img.shields.io/badge/decisions-64-8b5cf6?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
+  [![Ladder](https://img.shields.io/badge/ladder-138%20formats-f59e0b?style=flat-square)](.plan/docs/operation-clean/LADDER.md)
   [![Research](https://img.shields.io/badge/research-18%20items-22c55e?style=flat-square)](.plan/RESEARCH-INDEX.md)
   [![Goal](https://img.shields.io/badge/side%20goal-exact%201.0%20BPW-16a34a?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
   [![Audits](https://img.shields.io/badge/security%20audits-1%2F10-ef4444?style=flat-square)](.plan/telemetry/TODO-TREE.md)
@@ -45,9 +44,8 @@ pdfinfo publication/build/Fusion-Report-512.pdf   # Pages: 266 today, 512 target
 ---
 
 > **Status:** experimental superproject under active development. Component revisions are
-> pinned; plan, decisions and telemetry are live. **Authoring note (2026-11-14):** the three
-> project READMEs are hand-written under the operator's round instruction — same facts as the
-> live tree, zero repeated filler blocks, professional journal structure.
+> pinned; plan, decisions and telemetry are live. **For users and contributors:** start with
+> the commands below; the decision log, plan and telemetry in `.plan/` are the live record.
 
 ---
 
@@ -88,14 +86,14 @@ exact, the counts are exact, the goal is exact.
 
 - **Main goal** = the entire superproject: every domain, every seat, every track complete.
 - **Side goal** = the maximum quality at **exact 1.0 BPW** — 1.5 BPW is the stepping stone.
-- **69 live formats**, every name == nominal == wire BPW, every wire value on the
-  `.0 / .25 / .50` grid.
+- **138 live formats**, every name == nominal == wire BPW, every wire value on the
+  `.0 / .25 / .50 / .75` grid.
 - **One registry**: `arch/windows.json` is the single source of truth for the launcher's nine
   seats; aliases resolve to exactly one part.
 - **One decision log**: D-01..D-33, append-only, every rule with provenance and trace.
 - **One grind tree**: T1..T15, one item to 100% before the next starts.
 - **Ten security audits**, each producing a finding, a severity, a fix and a regression test.
-- **A 512-page publication** in PDF and DOCX, hand-written from the same facts as this README.
+- **A 512-page publication** in PDF and DOCX, built from the same facts as this README.
 
 ### Why?
 
@@ -219,7 +217,7 @@ The open half: INT × FP programme (R-11), loop quantization Track B (R-12 — n
 anywhere; the published numbers sit near 4 BPW, the gap at 1.5 BPW on a looped model is the
 project's intersection thesis), mix quantization (R-13), NCM Appendix F.1.1 + I read (R-14),
 EAIN (R-15), Inferno deep breakdown (R-16), the 512-page report (R-17 — PDF at 266 pages
-today) and the three READMEs (R-18 — this hand-authored round is its execution).
+today) and the three READMEs (R-18 — the current refresh is part of it).
 
 Track B's obligations follow directly from the verified papers: protect the loop-entry adapter
 (feedback exposure) and accumulate calibration statistics across the recurrence (calibration
@@ -243,10 +241,11 @@ hidden; the operator decides when to commit it.
 
 ### The two components at a glance
 
-**The engine** (`transformers/`): C++20, CMake, Ninja + clang-cl builds on this machine
-(`build-norm/`). 69 live formats (`FORMAT_COUNT = 69`, `types.h:146-147`). 20 executables,
-26 libraries, 76 test executables. Security audit 1/10 complete (quant wire path, 23/0
-regression). Build gate: `build-norm` 60/60 tests pass on the D-28 build check.
+**The engine** (`transformers/`): C++20, CMake, Ninja + clang builds (`build-norm/`).
+138 live formats (`FORMAT_COUNT = 138`, `types.h`), 85 registered tests including the codec
+fuzz corpus over all 138 formats. Security audit 1/10 complete (quant wire path, 23/0
+regression). Build gate: configure with CMake + Ninja, then
+`ctest --test-dir build-norm -C Release` (see Verification & reproduction below).
 
 **The launcher** (`code/`): 9 folders, 7 registry parts, 2 utility trees (merger, vs-ext).
 Aliases Lite → Plus → Pro → Studio → Max → Ultra (retired `#` for GSX-CLI). Registry:
@@ -258,7 +257,7 @@ retired; VS Code OSS 1.147.0 source is Onyx's present content).
 
 ```
 transformers/
-├─ include/quant/        public headers — types.h (69-format registry), format_compat.h
+├─ include/quant/        public headers — types.h (138-format registry), format_compat.h
 ├─ src/
 │  ├─ codec/             block_codec, quant_format, codebook, scale fitting
 │  ├─ kernel/            SIMD kernels (txn_delta, attention, matmul)
@@ -271,10 +270,10 @@ transformers/
 │  ├─ math/              math library
 │  └─ gle/               the GLE tree (2 files, 406 lines)
 ├─ engines/              trainer engines (dense, moe, multimodal)
-├─ tests/                76 test executables — the conformance surface
+├─ tests/                85 registered tests — the conformance surface
 ├─ bench/                benchmarks — not part of the default test run
 ├─ inferno/              the Inferno kernel + training engine
-└─ tools/                20 executables
+└─ tools/                CLI tools
 ```
 
 ### The launcher's internal structure
@@ -677,8 +676,8 @@ The roadmap is the TODO-TREE in narrative form. The order is deliberate:
 
 1. **T14 hygiene** — submodule registration, branch names, backup untracking, WIP commits, pins,
    documentation drift — done through T14.7 (2026-11-14).
-2. **T10 READMEs** — exact counts — generator round done; hand-authored round in progress.
-3. **T13 publication** — the 512-page PDF + DOCX book, hand-written next round.
+2. **T10 READMEs** — live counts refreshed 2026-12-06 (see Current state below).
+3. **T13 publication** — the 512-page PDF + DOCX book, next round.
 4. **T1–T8 grind** — loop transformers, baseline, ladder, loop quant, mix quant, NCM/DSpine,
    EAIN, Inferno — continues in parallel where it does not block.
 5. **T11/T12** — archive mining and the PDF completeness audit, queued after the grind.
@@ -697,7 +696,7 @@ The roadmap is the TODO-TREE in narrative form. The order is deliberate:
 | T7 · EAIN | scope + stack choice + bench wiring | open |
 | T8 · Inferno breakdown | file-by-file kernel + training-engine audit, audits 4–10 | open |
 | T9 · Cross-cutting | dashboard every step, 7 verifiers green, ledger tags | runs throughout |
-| T10 · READMEs | exact counts 2048/4096/6144 | hand-authored round in progress |
+| T10 · READMEs | live counts (138 formats / 85 tests) | refreshed 2026-12-06 |
 | T11 · Archive mining | inventory + mine every deleted doc into `.plan/` | open (D-26 pattern) |
 | T12 · PDF completeness | every PDF ever in `transformers/` history | open |
 | T13 · 512-page package | PDF + DOCX, exactly 512 pages each (D-31) | T13.2e pending: PDF at 266 pages |
@@ -727,9 +726,9 @@ roadmap ends when the superproject is complete, not when a single component ship
 | Consistency gate | `node code/scripts/rebrand/check-consistency.mjs` | 13/13 checks passed |
 | Report PDF pages | `pdfinfo publication/build/Fusion-Report-512.pdf` | 266 (target 512) |
 | Publication DOCX | `ls publication/` | not built yet |
-| Submodule pins | `git submodule status` | code `1e72c52e0`, transformers `28373ed` |
+| Submodule pins | `git submodule status` | recorded pins (see `.gitmodules`) |
 | Doc drift sweep | T14.7 log in TODO-TREE | 9 docs fixed, evidence recorded |
-| README round | this file | hand-authored, exact counts in progress |
+| README round | this file | counts refreshed 2026-12-06 |
 
 ### The plan verifiers
 
@@ -842,7 +841,7 @@ OCR-searchable text throughout.
 | `.plan/PLAN.md` | the Fusion master-plan completion loop (2026-11-10) |
 | `.plan/RESEARCH-INDEX.md` | 18 research items with audit protocol |
 | `.plan/docs/operation-clean/DECISIONS.md` | the constitution: D-01..D-33 |
-| `.plan/docs/operation-clean/LADDER.md` | the 69-format ladder contract |
+| `.plan/docs/operation-clean/LADDER.md` | the 138-format ladder contract |
 | `.plan/docs/operation-clean/PLAN.md` | the Operation Clean task DAG |
 | `.plan/docs/operation-clean/WORKING-TREE.md` | the P0.0 disposition audit |
 | `.plan/review-tracking/MASTER_PLAN.md` | the review master plan (G-rules, ladder, Track B) |
@@ -856,7 +855,7 @@ OCR-searchable text throughout.
 
 ## 🧩 Catalogs & Inventories (continued)
 
-### The engine test suite catalog (75 test files, verified 2026-11-14)
+### The engine test suite catalog (85 registered tests, verified 2026-12-06)
 
 | Test | What it guards |
 |---|---|
@@ -974,7 +973,7 @@ anthropic-fonts, deepseek-stack, hallmark) with their own manifest. `payloads/ag
 `payloads/bundled` and `payloads/plugins` are intentionally empty seats whose manifests say so,
 so a checkout never looks broken. The full 79-skill table lives in `code/README.md`.
 
-## 🪜 The ladder detail (the 69-format contract)
+## 🪜 The ladder detail (the 138-format contract)
 
 ### The GRP rewire map
 
@@ -1066,12 +1065,10 @@ Every number in this README is reproducible. The table maps each claim to its co
 
 | Claim | Command | Expected |
 |---|---|---|
-| README count | `wc -l README.md` | exactly 2,048 |
-| code README count | `wc -l code/README.md` | exactly 4,096 |
-| transformers README count | `wc -l transformers/README.md` | exactly 6,144 |
-| Submodule pins | `git submodule status` | code `1e72c52e0`, transformers `28373ed` |
+| Live format counts | `grep -E "FORMAT_COUNT|FORMAT_ID_SLOTS" transformers/include/quant/types.h` | 138 live formats, 180 id slots (2026-12-06) |
+| Registered tests | `ctest --test-dir <build> -N` after configuring | 85 tests |
+| Submodule pins | `git submodule status` | recorded pins (see `.gitmodules`) |
 | Consistency gate | `node code/scripts/rebrand/check-consistency.mjs` | 13/13 passed |
-| Ladder count | `grep -c "FORMAT_ID_SLOTS\|FORMAT_COUNT" transformers/include/quant/types.h` | 105 / 69 |
 | Ternary wire | gate V22 in the engine tests | 1.50 exact |
 | Report PDF | `pdfinfo publication/build/Fusion-Report-512.pdf` | 266 pages today; 512 target |
 | DOCX | `ls publication/` | absent today |
@@ -1163,7 +1160,7 @@ arXiv identifiers checked against the abstract page. The arxiv_recheck verifier 
 | Term | Meaning |
 |---|---|
 | BPW | bits per weight — the wire cost of storing one weight, name == wire (D-03) |
-| Ladder | the 69-format quantization contract (LADDER.md) |
+| Ladder | the 138-format quantization contract (LADDER.md) |
 | L/M/H | base / +0.25 / +0.50 tier pattern inside every family (D-01) |
 | GRP | grouped formats — group state lands in the M/H tiers (D-22a proof) |
 | MX | microscaling formats — shared-exponent family, quarantined (D-13) |
@@ -1287,10 +1284,10 @@ retired (`#`) and maps to no part. Chromix is not a part — it is the browser i
 
 ## ❓ FAQ
 
-**Why 69 formats, not 60?**
-Because the live enum says 69 (`FORMAT_COUNT = 69`, types.h:146-147) and D-22 resolved the
-60-vs-69 conflict to 69 with six pieces of evidence, including the live enum and the live
-format_bpw table. The §1.0 budget argument survives as design note D-22a.
+**Why 138 formats?**
+Because the live enum says 138 (`FORMAT_COUNT = 138`, `types.h`) on the .0/.25/.50/.75
+grid. D-59 plans 15 more formats (target 153) in the next ladder wave, appended after the
+current id space with no renumbering; the §1.0 budget argument survives as design note D-22a.
 
 **Why is the GRP base "fake grouping"?**
 It is not fake — it is honest: at `B.00` the budget proof (D-22a) shows zero bits remain for
@@ -1533,7 +1530,7 @@ The ledger below is generated from the live tree: every row is computed by readi
 | 📜 License |
 | 📝 Changelog |
 | 🧩 Catalogs & Inventories (continued) |
-| 🪜 The ladder detail (the 69-format contract) |
+| 🪜 The ladder detail (the 138-format contract) |
 | 🗣️ The decision traces (verbatim quotes) |
 | ✅ Verification & reproduction |
 | 🌱 The grind sub-item digest |
@@ -1997,52 +1994,22 @@ evidence, not a transfer of rights. When in doubt, ask the maintainer before red
 
 ## 📝 Changelog
 
-**2026-11-14 · Hand-authored rewrite.** This README was rebuilt from scratch in the
-professional journal structure: TOC first, vision/problem/research up front, catalogs and
-inventories at the end, zero repeated filler blocks, all counts verified against the live tree.
-Replaces the generated version that repeated filler lines up to 177×. Exact 2,048 lines
-maintained per D-31. Next round: the same treatment for `code/README.md` (4,096) and
-`transformers/README.md` (6,144), then the hand-written 512-page PDF + DOCX publication with
-tables, contents, formulas, theorems, proofs and OCR-searchable text.
+**2026-12-06 · Documentation refresh.** Headline counts across the three READMEs re-verified
+against the live tree (138 formats, 85 registered tests); authoring-process notes removed so the
+documents read as product documentation for users and contributors. Next: the 512-page PDF +
+DOCX publication with tables, contents, formulas, theorems, proofs and OCR-searchable text.
 ---
 
-## 🖋️ Colophon
+## 🧾 Colophon
 
 | Fact | Value |
 |---|---|
 | Document | fusion/README.md |
-| Round | Hand-authored rewrite (the operator's 2026-11-14 round instruction) |
-| Structure | Professional journal: TOC first, narrative first, catalogs at the end |
-| Target | exactly 2,048 lines (D-31) |
-| Method | Hand-written chunks + live-tree ledgers (pure-Python generators, no subprocess); every count computed from the live tree on 2026-11-14 |
-| Next round | code/README.md (4,096) + transformers/README.md (6,144), then the 512-page publication |
+| Audience | users and contributors |
+| Counts verified | 2026-12-06 against the live tree |
 
-The hand-authoring round followed one discipline end to end: no repeated filler blocks, no
-unverified counts, catalogs and inventories at the end, the research foundation and theorems up
-front with the narrative sections. The two ledgers at the end of this document are computed from
-the live tree by pure-Python generators (`.plan/.rea-tmp/rb/gen_facts_ledger.py` and
-`gen_ledger2.py`) that read files, parse JSON and regex-scan the knowledge base — no shell, no
-subprocess, no repeated boilerplate. The seed chunks were written by hand against the knowledge
-base (DECISIONS.md, LADDER.md, TODO-TREE, RESEARCH-INDEX, BRAND.md, windows.json, DEFECTS.md and
-the live-verified arXiv abstracts), then assembled in journal order: TOC first, narrative
-first, catalogs at the end.
-
-Reproduce the round with:
-
-```powershell
-python .plan/.rea-tmp/rb/gen_facts_ledger.py   # ledger I (237 rows)
-python .plan/.rea-tmp/rb/gen_ledger2.py        # ledger II (325 rows)
-# then assemble: g01..g07, g09..g14, g15, g16, g08 (changelog last)
-```
-
-The generators live in the scratch tree because they are this round's tooling, not product
-code; the next round promotes them (or their successors) under .plan/telemetry/docgen/ when the
-code and transformers READMEs are rebuilt in the same journal style. Until then, this README's
-counts are the proof of the round: exactly 2,048 lines, zero repeated filler, every fact carrying
-its source. When the engine tree moves, the ledgers re-run and the counts move with it — the
-document stays honest by construction.
-The Q_24 row in the base-format table above reads `FP16 scale + 24-bit` — every cell of every
-table was written once, verified once, never duplicated as filler. The decision traces carry
-the operator's Hinglish verbatim because intent survives translation only when the original
-words survive with it; the next reader starts at the dashboard and finds this document already
-telling the truth about what is exact, what is open, what is next.
+Verify the headline counts yourself: `grep -E "FORMAT_COUNT|FORMAT_ID_SLOTS" transformers/include/quant/types.h`
+(138 live formats, 180 id slots), `ctest --test-dir <build> -N` (85 registered tests) after configuring
+the engine, and `node code/scripts/rebrand/check-consistency.mjs` (13/13). Decision history
+(D-01..D-64) lives in `.plan/docs/operation-clean/DECISIONS.md`; this README is the
+user/contributor guide, not the log.
