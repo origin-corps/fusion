@@ -871,7 +871,7 @@ OCR-searchable text throughout.
 | test_data_trust | data trust scoring |
 | test_debug | debug surface |
 | test_expert_parallel / expert_prefetch | MoE expert parallelism and prefetch |
-| test_fine_tuning | native fine-tuning in QUANT format |
+| test_fine_tuning | native fine-tuning in Quant format |
 | test_format / format_audit | format parsing + audit |
 | test_format_registry_complete | registry completeness (singles floor; D-20) |
 | test_fp32_gather_quality | FP32 gather quality proofs |
@@ -914,9 +914,9 @@ OCR-searchable text throughout.
 | Tool | Job |
 |---|---|
 | bench.cpp / bench_speed.cpp | benchmark entry points (D-14: measured, never hardcoded) |
-| convert.cpp | HuggingFace → QUANT conversion |
+| convert.cpp | HuggingFace → Quant conversion |
 | evaluate.cpp | evaluation harness |
-| finetune.cpp | native fine-tuning in QUANT format |
+| finetune.cpp | native fine-tuning in Quant format |
 | format_list.cpp | format registry listing |
 | generate_comparison_visuals.cpp | comparison visuals |
 | gle_report.cpp | GLE reporting |

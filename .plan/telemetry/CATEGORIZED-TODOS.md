@@ -171,7 +171,7 @@
 | 47 | L5 consumers (adapter/import/benches) | `fusion` | `merged-session` | `.plan/telemetry/MERGED-SESSION-TODOS.md` | `area:l5` `repo:fusion` `source:merged-session` |
 | 48 | L5 consumers (write_quant_mixed, import whitelist) | `fusion` | `merged-session` | `.plan/telemetry/MERGED-SESSION-TODOS.md` | `area:l5` `repo:fusion` `source:merged-session` |
 | 49 | Q-1 Q_12 plain encoder suboptimal scale fit: 41.45 dB@n=256 vs K_H (24 iters) ~59 dB. | `fusion` | `checkbox` | `.plan/review-tracking/DEFECTS.md` | `area:q-1` `repo:fusion` `source:checkbox` |
-| 50 | Q-10 BitNet comparison bench prints FALSE claims (says "QUANT Mixed (1.50 bpw) WINS at LOWER bpw" | `fusion` | `checkbox` | `.plan/review-tracking/DEFECTS.md` | `area:q-10` `repo:fusion` `source:checkbox` |
+| 50 | Q-10 BitNet comparison bench prints FALSE claims (says "Quant Mixed (1.50 bpw) WINS at LOWER bpw" | `fusion` | `checkbox` | `.plan/review-tracking/DEFECTS.md` | `area:q-10` `repo:fusion` `source:checkbox` |
 | 51 | Q-11 Ternary (QuantEngine {-1,0,+1}) exists only as in-memory engine; not a wire format. | `fusion` | `checkbox` | `.plan/review-tracking/DEFECTS.md` | `area:q-11` `repo:fusion` `source:checkbox` |
 | 52 | Q-2 Q_6 same issue (3 iters, no golden section): 31.08 dB@256 | `fusion` | `checkbox` | `.plan/review-tracking/DEFECTS.md` | `area:q-2` `repo:fusion` `source:checkbox` |
 | 53 | Q-3 Q_3 same issue: 11.91 dB@256 (cap 1.0 NMSE barely passes at 0.064) | `fusion` | `checkbox` | `.plan/review-tracking/DEFECTS.md` | `area:q-3` `repo:fusion` `source:checkbox` |
