@@ -70,7 +70,7 @@ Legend: ✅ done/verified · 🟡 partial (state given) · 🔴 blocked (externa
 | 22 | **QuantumFusion (C++)** | **~10%** | 🟡 D-48 brand/design in `.plan`; no C++ implementation | design → implement |
 | 23 | **Docs/dash/telemetry regen** | **~90%** | 🟡 dashboard regens clean except staircheck; DECISIONS/INDEX/LADDER/PLAN updates uncommitted (this turn commits them) | keep regen after every change |
 | 24 | **Quality Iteration (D-61)** | **0%** | ⚪ planned wave — spec + acceptance criteria locked (`QUALITY-ITERATION-PLAN.md`): every format ≥ ~94% floor, ≤ ~99.99%+, strictly monotonic per +0.25 BPW | caps for 153 formats + fusion-imatrix saliency + staircheck monotonicity (Colab-unblocked) |
-| 25 | **Sunforge native low-bit pre-training (D-62)** | **0%** | ⚪ methodology declared (D-62, operator artifact): native ~1.75/~2.00 BPW from initialization — no PTQ, no fake-quant QAT, no FP master weights; `.qckpt` checkpoints (D-63); TRC/TPU research proposal | discrete low-bit optimizer research (open, measured not assumed) + native-training loop + `.qckpt` wire spec |
+| 25 | **Sunforge native low-bit pre-training (D-62)** | **0%** | ⚪ methodology declared (D-62, operator artifact): native ~1.75/~2.00 BPW from initialization — no PTQ, no fake-quant QAT, no FP master weights; `.qckpt` checkpoints (D-63); TRC/TPU research proposal | discrete low-bit optimizer research (open, measured not assumed) + native-training loop + `.qckpt` wire spec; flagship scope D-65 (`SUNFORGE-EXECUTIVE-SUMMARY.md`) |
 
 ### Open rulings needed from user (block T-KS8/Gate/PR-merge completeness)
 0. **D-41 bar tension (discovered 2026-12-05 during staircheck diagnosis):** the ≥0.5% relative-PPL

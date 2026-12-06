@@ -1218,3 +1218,35 @@ keep 0.5% everywhere / scope the bar per-family / define a smaller bar for high-
 **Status: OPEN — operator will rule later; the verifier stays honestly RED until ruled + real
 data; NOT weakened silently (R-HARD-008).** Also: `FORMAT_LADDER=137` in staircheck.py is
 D-38-era; when D-59 lands (target 153) the constant + sweep scope get reconciled with it.
+
+---
+
+## D-65 · Sunforge flagship scope declared (operator, 2026-12-06)
+
+**Rule (operator, executive-summary artifact pasted 2026-12-06, filed verbatim as
+`.plan/docs/operation-clean/SUNFORGE-EXECUTIVE-SUMMARY.md`):** Sunforge flagship scope is
+DECLARED as a provisional planning target (NOT implemented, no compute procured, no weights exist):
+- Two model products under the Sunforge project: **Claude Haiku 5** (public, safety-first) and
+  **Claude Luna 5** (enterprise/internal, gated IAM + audit). "Claude"-prefixed names are
+  operator-chosen project names only — NOT an Anthropic endorsement or trademark use
+  (disclaimer recorded in the artifact; public materials must carry it).
+- Architecture target: ~3T sparse MoE, 48 MoE layers x 64 experts = 3,072 experts, Top-1-4
+  routing (average Top-2, ~96 experts/token aggregate), expert-choice-style routing with
+  residency/prefetch management; dense/sparse parameter split TBD by experiment (provisional).
+- Token budget PROVISIONAL: 128T / 192T / 256T scenarios (operator finalizes later; compute
+  per artifact formula ~6 x N_active x tokens; TRC covers prototyping only — flagship training
+  needs a dedicated cluster, not procured).
+- Stealth development: confidential until independent evaluation + safety gates pass; Haiku
+  public reveal only after gates; Luna internal/vetted partners only. Human-data-first triple
+  pipeline (opt-in conversations, real-world execution projects, scientific discovery records;
+  provenance-tracked, privacy-filtered), heavy RLHF/post-training, offline batch updates only
+  (no live end-of-turn weight updates).
+- Low-bit honesty line: surrogate options discussed in the artifact (e.g. higher-precision
+  forward/backward with quantized updates) are RESEARCH HYPOTHESES inside the artifact;
+  **D-62 remains binding** (native ~1.75/~2.00 BPW from initialization, no FP master-weight
+  copies, no fake-quantization QAT) unless the operator explicitly amends D-62. The `sol-4-flash`
+  ruler model (4B, 1.5 BPW; MASTER_PLAN NEW-3) precedes flagship scale-up; DeepSeek V4.1 Flash
+  is the benchmark reference (NEW-2).
+- Status: scope DECLARED + filed; implementation, compute procurement and trademark clearance
+  are open/future waves. No performance claim is made or implied.
+
