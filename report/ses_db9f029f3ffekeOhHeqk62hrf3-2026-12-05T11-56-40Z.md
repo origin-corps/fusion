@@ -197,3 +197,16 @@
 - **Run/passed/failed/skipped:** passed — thread fetches, worktree build, tier/fuzz/repro, amend+force-push verification, comment+resolve+0-unresolved re-fetch, Dec audit counts. Failed-then-recorded: first thread-fetch shell ran in wrong workdir (script not found there; rerun from fusion root OK); one GitHub search query 422 (wrong repo slug; other searches succeeded). Skipped/not claimed: full local ctest-85 (targeted tier+fuzz+repro instead); CI conclusion on `03b555a` (pending); telemetry gate (not re-run).
 - **Verified vs inferred:** verified live — new thread identity/body vs code, fix behaviour with the finding's exact numeric example (0.000976562), trailer forms in live commits, amended commit trailers/message, push equality, 0-unresolved re-fetch, per-day commit counts per repo. Judgment recorded: OpenCode email-form trailer chosen over the name-only variant (both attested; email form is the complete trailer); Dec-history rewrite declined as above with alternatives — this sub-item is left undone pending clarified scope, not silently dropped.
 - **Blockers / left undone / next:** (1) Dec 1-6 one-per-day rewrite declined (above) — awaiting clarified scope/alternative choice. (2) CI on `03b555a` pending; PR merge to main awaits green + user order (user previously said they would merge themselves). (3) Remaining split groups + Kaggle auth blocker unchanged.
+
+---
+
+## Turn 10 — appended 2026-12-06T04:48:38Z
+
+- **User input (verbatim):** `Matlab ko sab par 1..6 ke beech me commits hai but 3rd Dec ko nahi?`
+- **Answer given this turn (Hinglish chat reply, report NOT dumped in chat):** yes — verified again across all refs in all three repos: **3 Dec has zero commits everywhere** (author dates); table of exact per-day counts given.
+- **Actions/tools this turn:** read-only `git log --all --format="%ad" --date=short` counts for 2026-12-01..06 in superproject + `transformers\` + `code\`; shell UTC timestamp; edit appending this Turn 10; closing superproject report commit+push (only this file).
+- **Outputs (verified):** Dec 3 author-date commits = **0 in all three repos (all refs)**. Per-day all-refs counts — superproject: Dec1 0, Dec2 0, Dec3 0, Dec4 1, Dec5 18, Dec6 3; transformers: Dec1 9, Dec2 1 (PR #43's `dfb125d` only), Dec3 0, Dec4 0, Dec5 3, Dec6 1 (`03b555a`); code: Dec1 5, Dec2 0, Dec3 0, Dec4 0, Dec5 1, Dec6 0.
+- **Changes/files this turn:** this report file only (closing push). No history rewrite, no backdated commit created — the Dec 3 gap is reported as-is, not filled artificially.
+- **Run/passed/failed/skipped:** the three log counts passed; no failed commands; builds/tests/CI not run this turn (read-only clarification question; CI on `03b555a` still pending from Turn 9, not re-claimed).
+- **Verified vs inferred:** verified live counts above (author-date basis stated; superseded amended SHAs no longer reachable under `--all` are not counted). No inference needed beyond date basis.
+- **Blockers / left undone / next:** none for the question; Dec 1-6 rewrite sub-item from Turn 9 remains declined/awaiting clarified scope; next genuine work (CI green check on `03b555a`, PR merge order, split groups, Kaggle auth) unchanged.
