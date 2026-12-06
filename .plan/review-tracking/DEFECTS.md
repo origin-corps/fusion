@@ -56,7 +56,7 @@ Source: test_format_audit + test_fuzz_codec + bench_industry_real + source audit
       path caps at 43.77 even though 12-bit levels should give ~57+ dB (level grid).
 - [ ] Q-8 Q_G_16_K_* shows 16.00 claimed vs 16.5 wire in audit row (Q_G_16_K_L 89.95@16.00) — wire table says 16.5. Check types.h format_bpw for Q_G_16_K_* == 16.0? MISMATCH with Q_G_16 = 16.5.
 - [ ] Q-9 test_format_audit Q_MX rows: Q_MX_16_5 45.51 dB vs Q_MX_12_5 46.97 — inversion (16>12 should be better).
-- [ ] Q-10 BitNet comparison bench prints FALSE claims (says "QUANT Mixed (1.50 bpw) WINS at LOWER bpw"
+- [ ] Q-10 BitNet comparison bench prints FALSE claims (says "Quant Mixed (1.50 bpw) WINS at LOWER bpw"
       while actual bpw=5.16 vs BitNet 4.25). Hardcoded victory strings — bench honesty bug.
 - [ ] Q-11 Ternary (QuantEngine {-1,0,+1}) exists only as in-memory engine; not a wire format.
       Need ternary wire format at 1.58-2.0 BPW beating BitNet at same BPW.
