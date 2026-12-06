@@ -291,6 +291,18 @@
 
 ---
 
+## Turn 18 — appended 2026-12-06T06:08:29Z
+
+- **User input (verbatim):** `Yaar; usme 2 changes the jo maine tumhe diye the naa?`
+- **Answer given this turn (Hinglish chat reply, report NOT dumped in chat):** yes — exactly 2 file changes were in his Turn 17 paste: (1) `tests/test_tokenizer.cpp` +109 (`#undef NDEBUG` already on main; TempVocab/persistence/rejected-load tests applied, verified, landed as `e05aaa5`), (2) `tests/test_server_contract.cpp` +78 (only filename/counts/UI chrome in the paste, no code lines — not applied, still pending the agent's actual diff). PR #44's merge was a separate instruction in the same message, not one of the 2 pasted file changes.
+- **Actions/tools this turn:** shell UTC timestamp; edit appending this Turn 18; closing superproject report commit+push (only this file). No code changes this turn.
+- **Changes/files this turn:** this report file only (closing push).
+- **Run/passed/failed/skipped:** timestamp + report push passed; no builds/tests run (clarification turn, answer grounded in Turn 17's verified paste/diff record).
+- **Verified vs inferred:** verified from the conversation record itself (Turn 17 paste contents + Turn 17 diff/build outputs: tokenizer diff exactly +109 matching paste count; server_contract paste contained no code lines). No new inference.
+- **Blockers / left undone / next:** server_contract +78 still needs its actual diff/branch from the agent; all other open items unchanged (pin update to `e05aaa5`, CI on `e05aaa5`, split groups, Kaggle auth, Dec-3 honest-commit offer).
+
+---
+
 ## Turn 16 — appended 2026-12-06T05:57:59Z
 
 - **User input (core, Hinglish):** "Koi naa! Ab base me merge karenge ham; jab complete ho jaayega CI and then Colab se GPU / NVIDIA / CUDA ka jugaad ho jaayega and then TPU par bhi karenge optimizations and wahaa preperation karke sab tasks complete karenge; priority order ke according!"
