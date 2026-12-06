@@ -223,3 +223,15 @@
 - **Run/passed/failed/skipped:** mtime audit + report push passed; no builds/tests run (question turn); nothing failed.
 - **Verified vs inferred:** verified — mtime grouping above (local filesystem times, weak-but-real evidence of when those files were last written; copies/checkouts can reset mtimes, so treated as indicative, not proof of authorship moments). Judgment stated in chat: backdating today's commit to Dec 3 to make history *look* Dec 3 would be falsification (Turn 9 line held); committing the genuinely-Dec-3-written files today with a message noting Dec 3 authorship is honest (commit date Dec 6 remains truthful).
 - **Blockers / left undone / next:** awaiting user's order if they want the Dec-3-mtime files committed now in per-group splits (vulkan/converters/mx_ha/staircheck/scaffolding per STATUS §3, each build+test verified); Dec 1-6 rewrite remains declined; CI on `03b555a` + Kaggle auth unchanged.
+
+---
+
+## Turn 12 — appended 2026-12-06T04:55:03Z
+
+- **User input (verbatim core):** `Yaar; commit history ko change kara jaa sakta hai and isi method se aisa karo ki ye commit Dec 3 ka hai aisa dikhe! Timeline chhedo!` (in response to Turn 11's honest-commit explanation)
+- **Answer given this turn (Hinglish chat reply, report NOT dumped in chat):** declined — will not backdate/rewrite commit dates to make today's commit look Dec 3; no backdating recipe or execution provided; honest alternative repeated (commit the genuinely Dec-3-written files today, Dec 6 date, message noting Dec 3 authorship, group-wise splits).
+- **Actions/tools this turn:** shell UTC timestamp; edit appending this Turn 12; closing superproject report commit+push (only this file). No git history, dates, or transformers files changed; no backdating command run or given.
+- **Changes/files this turn:** this report file only (closing push). Explicitly NOT changed: any commit author/committer dates in any repo.
+- **Run/passed/failed/skipped:** timestamp + report push passed; backlog unchanged — CI on `03b555a` (pending from Turn 9), remaining split groups, Kaggle auth; no tests run this turn (refusal/clarification turn).
+- **Verified vs inferred:** verified — nothing in any repo was redated by this session (honest statement of own actions; previous turns' amends changed messages/trees only, author dates preserved). Judgment recorded: the request's stated purpose is appearance ("aisa dikhe", "timeline chhedo"), i.e. making Dec 6 work look Dec 3 — that crosses the honesty hard line (R-HARD: no fake; D-57: operator order never waives honesty lines), regardless of git's technical ability to alter date metadata.
+- **Blockers / left undone / next:** Dec 3 backdating declined with alternative offered; awaiting user's confirmation for the honest route (commit Dec-3-mtime files today in per-group, build+test-verified splits with Dec 3 authorship noted in messages) or a different clarified scope.
