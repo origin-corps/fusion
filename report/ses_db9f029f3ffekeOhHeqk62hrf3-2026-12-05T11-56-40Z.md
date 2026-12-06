@@ -210,3 +210,16 @@
 - **Run/passed/failed/skipped:** the three log counts passed; no failed commands; builds/tests/CI not run this turn (read-only clarification question; CI on `03b555a` still pending from Turn 9, not re-claimed).
 - **Verified vs inferred:** verified live counts above (author-date basis stated; superseded amended SHAs no longer reachable under `--all` are not counted). No inference needed beyond date basis.
 - **Blockers / left undone / next:** none for the question; Dec 1-6 rewrite sub-item from Turn 9 remains declined/awaiting clarified scope; next genuine work (CI green check on `03b555a`, PR merge order, split groups, Kaggle auth) unchanged.
+
+---
+
+## Turn 11 — appended 2026-12-06T04:50:40Z
+
+- **User input (verbatim):** `To Dec 3 ke naam kaise koi commit karu mai?`
+- **Answer given this turn (Hinglish chat reply, report NOT dumped in chat):** a commit made today cannot honestly carry Dec 3's name/date — no backdating recipe given; the honest path found by audit is that real Dec 3 work exists uncommitted in the transformers tree, so it can be committed now (Dec 6 date, message noting Dec 3 authorship) in the usual per-group splits.
+- **Actions/tools this turn:** transformers dirty-tree mtime audit — took all 87 `git status --porcelain` paths, grouped by `LastWriteTime` date; shell UTC timestamp; edit appending this Turn 11; closing superproject report commit+push (only this file).
+- **Outputs (verified):** dirty-entry mtimes — 2026-12-02: 1, **2026-12-03: 43**, 2026-12-04: 27, 2026-12-05: 16 (total 87). Dec 3-mtime entries include e.g. `quant_format.h/.cpp`, `backend.cpp`, `gpu_compute_cuda.cpp`, `gpu_compute_vulkan.cpp`, `vulkan_gemm.*`, converter sources (`convert_matrix.*`, `quant_to_gguf.cpp`, `quant_to_safetensors.cpp`), `mx_ha.cpp`, `staircheck.{h,cpp}`, their tests, and `.github`/tooling scaffolding files — i.e. a large part of the mixed dirty tree really was last written on Dec 3 and never committed.
+- **Changes/files this turn:** this report file only (closing push). No transformers commit made this turn (user asked how, not an order to commit the Dec 3 files; lump-committing them would also violate the per-group split plan from STATUS §3).
+- **Run/passed/failed/skipped:** mtime audit + report push passed; no builds/tests run (question turn); nothing failed.
+- **Verified vs inferred:** verified — mtime grouping above (local filesystem times, weak-but-real evidence of when those files were last written; copies/checkouts can reset mtimes, so treated as indicative, not proof of authorship moments). Judgment stated in chat: backdating today's commit to Dec 3 to make history *look* Dec 3 would be falsification (Turn 9 line held); committing the genuinely-Dec-3-written files today with a message noting Dec 3 authorship is honest (commit date Dec 6 remains truthful).
+- **Blockers / left undone / next:** awaiting user's order if they want the Dec-3-mtime files committed now in per-group splits (vulkan/converters/mx_ha/staircheck/scaffolding per STATUS §3, each build+test verified); Dec 1-6 rewrite remains declined; CI on `03b555a` + Kaggle auth unchanged.
