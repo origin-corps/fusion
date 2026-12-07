@@ -500,3 +500,15 @@
 - **Verified vs inferred:** verified — run conclusions (47657832608 success after rerun; 47665691528 success 9/9; ee978ff CI Build/macOS/CodeQL success), HEAD timeout values (60/75/45 via git show), anon GHCR 401 probes, diff-reviewed casing replacements, ls-remote main d2049fb. Inferred — user linked the ghcr package themselves before the rerun (job success is the evidence; the linking click itself was not observed).
 - **Blockers / left undone / next:** (1) USER: make both ghcr packages public (refresh command or UI steps in final message) — then agent verifies anon pull. (2) Agent: deliberate superproject pin update (transformers -> ee978ff, code -> its main) + telemetry regen when staircheck artifact exists. (3) Z2 code casing wave (~138 symbols) as its own task. (4) IMPLEMENTATION-ORDER P1-P5 unchanged.
 
+---
+
+## Turn 32 — appended 2026-12-07T01:30:00Z
+
+- **User inputs (core, Hinglish):** "Setting is disabled by organization administrators" error report; "Kaise hatau policy?"; "Inherit access from source repository bhi tick karna hai kya?"; "Maine internal waale me bhi tick kar diya!"; "Done!" — plus the earlier correction that origin-labs-ai was the org renamed to origin-corps, and that login+refresh was already done.
+- **Diagnosis (verified):** org Package Creation visibility policy was restricting public packages; visibility change has NO REST API endpoint (full docs endpoint list scanned — only list/get/delete/restore; PATCH returns 404). samgsx = org admin (membership API role=admin); origin-labs-ai account is not an org member (404), origin-labs-ai org was renamed to origin-corps (operator-stated).
+- **Resolution (user-executed UI, agent-verified):** user (samgsx, browser) set Org Settings -> Packages -> Package Creation = Public only (Internal tick corrected back), left "Inherit access from source repository" ticked (org default for NEW packages only, unaffected), then Danger Zone -> Change visibility -> Public on all three org packages.
+- **Verification (2026-12-07):** API visibility=public for `transformers`, `fusion-server`, `origin-router`; anonymous GHCR pull (no auth) returns tags b13 / b13 / 0.6+latest respectively. All three COMPLETE.
+- **Also corrected this turn:** agent's earlier anonymous verification had checked the wrong namespace (`samgsx/origin-router`, personal, already public) — the real org package `origin-corps/origin-router` was private until this turn; admitted openly to user. Docs warning noted: once public, a package cannot be made private again (user's explicit choice).
+- **Run/passed/failed:** passed — user policy+visibility changes, agent API+anon verification. Failed-then-fixed: Internal tick misstep (reverted to Public-only by user). Skipped: nothing pending on packages now.
+- **Blockers / left undone / next:** packages DONE. Global leftovers unchanged: superproject pin updates (deliberate commit), Z2 code casing wave, telemetry gate honestly RED until staircheck artifact + regen, IMPLEMENTATION-ORDER P1-P5.
+
