@@ -105,6 +105,7 @@ def main():
 
     # 4. ledger
     L += ["## 4. Phase-0 ledger (master plan)", ""]
+    plan = ""
     try:
         plan = open(PLAN, encoding="utf-8").read()
         for tag in ["OPEN-DECISION", "OPEN-RESEARCH", "OPEN-DESIGN", "OPEN-UNKNOWN", "OPEN-ACTION"]:
