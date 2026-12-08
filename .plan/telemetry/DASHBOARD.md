@@ -4,12 +4,12 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-12-08 16:03:12** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-12-08 17:18:01** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `2de216c chore(pins): update submodule pins to live mains (transformers ee978ff index-only to preserve dirty tree, code 19a0c2f)`
-- branch: `## main` (dirty entries: 224)
+- HEAD: `24ae893 docs(plan): LADDER codec_available 69 -> 138 against live quant/types.h + dashboard regen`
+- branch: `## main` (dirty entries: 222)
 - submodule `code`: ## main...origin/main
 - submodule `transformers`: ## feat/inferno-kernel-backends
 - push: operator-ordered 2026-11-13 (commit + push all three repos)
@@ -18,7 +18,7 @@
 
 | Verifier | Exit | Verdict |
 |---|---|---|
-| `verify_step1.py` | 0 | **PASS**   rows=162  headings=162  gaps=13 |
+| `verify_step1.py` | 1 | **FAIL**   - every source heading has a row  (1 unmapped) |
 | `step2_fix2_verify.py` | 0 | **PASS** STEP 2 ALL CHECKS PASSED |
 | `step3_verify.py` | 0 | **PASS** report     : C:\Users\thaku\Workspaces\fusion\.plan\.rea-tmp\step3_anc |
 | `step3_subanchors.py` | 0 | **PASS** wrote C:\Users\thaku\Workspaces\fusion\.plan\.rea-tmp\step3_subanchors |
@@ -38,7 +38,7 @@ check-consistency: exit=0 **13/13 checks passed**
 | Repo | Modified | Untracked | Remote |
 |---|---|---|---|
 | `code` | 0 | 0 | `origin-labs-ai/code.git` |
-| `transformers` | 29 | 58 | `origin-labs-ai/transformers.git` |
+| `transformers` | 30 | 59 | `origin-labs-ai/transformers.git` |
 
 > Working tree held peer-session work - **operator ordered commit + push on 2026-11-13.**
 >
