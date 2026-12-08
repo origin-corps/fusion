@@ -512,3 +512,74 @@
 - **Run/passed/failed:** passed — user policy+visibility changes, agent API+anon verification. Failed-then-fixed: Internal tick misstep (reverted to Public-only by user). Skipped: nothing pending on packages now.
 - **Blockers / left undone / next:** packages DONE. Global leftovers unchanged: superproject pin updates (deliberate commit), Z2 code casing wave, telemetry gate honestly RED until staircheck artifact + regen, IMPLEMENTATION-ORDER P1-P5.
 
+
+
+---
+
+## Turn 33 - appended 2026-12-08 (resume session)
+
+- **User inputs (core, Hinglish):** "RESUME!" (checkpoint resume: KS1-KS8 verification,
+  six Operation Clean fixes rebuild/test, DEFECTS reconciliation, stop only when honestly
+  complete); then KleidiAI objection: release line "- macOS Apple Silicon (arm64, KleidiAI
+  enabled) [DISABLED](https://github.com/ggml-org/llama.cpp/pull/23780)" must not show a
+  llama.cpp link - either our own link if such a PR exists, or no blue/underlined hyperlink
+  at all; plus "bataa ki kahaa tak pahuche; kitna bacha hai!".
+- **KleidiAI resolution (verified):** `gh search issues/prs KleidiAI --repo
+  origin-corps/transformers` returns `[]` for both - our repo has NO KleidiAI PR/issue, so
+  per the user's rule the link was removed: release.yml now emits plain
+  "macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED" (commit `7bb0651`). Published
+  release bodies b10/b11/b12/b13 verified to contain no ggml-org/llama.cpp link (b13 edit
+  attempt: 0 occurrences; the link only existed in the workflow template after `ca78ed5`).
+- **KS1-KS8 verification (verified):** `.ztmp/ks1_8_full.log` - KS1 5/5, KS2 5/5, KS3 3/3,
+  KS4 3/3, KS5 1/1, KS6 3/3, KS7 2/2 (+ bench_kshift output), KS8 2/2. All green.
+- **Full build (verified):** `cmake --build build-p1` EXIT=0 with adapters ON (D-2) after
+  fixing two latent breaks the exposure revealed: quant_refcheck (undeclared `meta_`
+  shard map -> explicit shard-name->index map + tensor shard_idx + json_parser link +
+  POSIX index path) and bench_full (clang-cl min/max macros -> NOMINMAX).
+- **Full ctest (verified):** run 1: 91/92, sole failure test_streaming_empty_prompt.
+  Root cause: this session's added empty-prompt guard pre-empted the pre-existing guard,
+  breaking its event contract (start,error + "prompt_ids must not be empty"). Redundant
+  guard removed; targeted 4/4 green. Run 2: **92/92 passed, 0 failed** (580s class run,
+  -j4; log `.ztmp/full_ctest2.log`).
+- **Extra fixes this turn (verified by targeted tests):** DDP Bucket.numel was never
+  assigned by build_buckets (allreduce operated on 0 elements) - now set with .size;
+  ASYNC DDP self-deadlock (async_sync_loop + sync_gradients double-lock) - loop lock
+  dropped; build_linux.sh now FAILs on missing expected binaries. Trainer tests green.
+- **Transformers commits pushed to main (verified ls-remote eb4ccb6):** `0128aa3`
+  fix(model) GQA/KV/async locks; `2596e68` fix(inference) pool geometry (tokenizer
+  Unigram bounds landed in the same commit via a staging race - content correct, message
+  pool-focused); `6cc68d4` fix(codec) dead Q6K removal; `5861bcd` fix(trainer) DDP;
+  `e8106b6` fix(adapters) D-2 + refcheck + bench honesty + build_linux; `7bb0651`
+  fix(release) KleidiAI plain DISABLED; `319bac9` test(codec) strict audit + wire
+  floors/exit-code; `9337080` test(regressions) GQA/unigram/pool; `eb4ccb6` docs(readme)
+  provenance. Worktree `.ztmp/wt-p1-ks8` scratch `.ztmp/` left uncommitted.
+- **DEFECTS.md reconciliation (superproject `344dee0` + dashboard regen):** 58 open
+  checkboxes -> all G/E/F/B scope items terminal-resolved with measured evidence
+  (wire budgets 380 checks 0 failures incl. honest exit code; strict audit 0 violations;
+  real-weight bench Q-12 +5.70/+8.26 dB WIN vs binary ref, E1b K-tiers genuine). A1
+  medium/low tail reconciled in new section A2: fixed/retired items listed (rope_avx2
+  stride, gemv reduction, QUANT_SANITIZE wiring, Dockerfile server stage, retired
+  scripts/vision), still-open items tracked openly (below). Telemetry Gate RED solely on
+  staircheck FAIL/NO_DATA - honest, unchanged, no fake green.
+- **Superproject pushes (verified ls-remote 20ce6ec):** `24ae893` (prior LADDER/dashboard,
+  previously unpushed) + `344dee0` (DEFECTS + dashboard) + `20ce6ec` (pin transformers ->
+  eb4ccb6, index-only; dirty stale checkout untouched) + this report file (closing push).
+  User-side superproject deletions (AGENTS-RULES-INDEX.md root, .quant fixtures) and
+  untracked fixture/.gguf files untouched all turn.
+- **Run/passed/failed/skipped:** passed - KS1-KS8 8/8, full build, full ctest 92/92,
+  targeted suites (transformer/tokenizer/pool/streaming/trainer), KleidiAI searches +
+  release-body checks, both pushes. Failed-then-fixed: streaming test guard duplicate,
+  quant_refcheck compile/link, bench_full macros, parallel-commit staging race (content
+  verified in HEAD). Skipped/not claimed: A2 open items (next list), QUALITY-ITERATION
+  PLANNED wave (D-61/D-62/D-65 - operator-opened, compute-gated), staircheck measured
+  sweep (no GPU/Kaggle auth), Dec-3 committer-date backdating (honest route still awaits
+  user confirmation), test_server_contract +78 paste content still missing.
+- **Verified vs inferred:** verified - all test/build/push outcomes above, gh search
+  empties, release body scans, gate RED cause. Inferred - none material this turn.
+- **Blockers / left undone / next:** (1) A2 open fixes: AGI flywheel code-exec isolation,
+  hf_streamer bearer-token popen lines, server INADDR_ANY + auth-default-open
+  (serve/quant_server), GNU -march=native, vestigial quant_config.h includes, ZeRO
+  unshard all-gather, linear_forward_fp8 per-forward requant perf. (2) Staircheck/D-41:
+  full measured sweep needs GPU compute (Kaggle/Colab unauthenticated). (3) Dec-3 date:
+  awaiting user confirmation of honest author-preserved route. (4) test_server_contract
+  +78 content recovery from user paste.
