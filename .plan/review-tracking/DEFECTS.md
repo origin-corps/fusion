@@ -281,38 +281,57 @@ Execution priority when opened: (1) the declared-but-undefined attention variant
 plug-and-play runtime via adapter/third_party runtime. Claims re-verified live
 2026-12-08 (transformers @ be45c1c):
 
-- [ ] **I-1 Undefined attention variants.** MultiQueryAttention /
-      GroupedQueryAttention / SlidingWindowAttention / ALiBi are declared in
-      include/quant/inference_opt.h:278,296,316,333 with ZERO definitions in src/
-      (inference_serve.cpp:5-9 note admits this). Fix when opened: implement real
-      bodies wired into the model paths (MQA/GQA semantics must match the GQA
-      handling in transformer.cpp) or remove the declarations if superseded —
-      decision with evidence at implementation time. No silent stubs either way.
-- [ ] **I-2 Tokenizer unification.** quant_infer/quant_server load tokenizer.json
-      from the model dir; engines/inference/inference.cpp:97 (InferenceEngine::load)
-      still hard-requires a legacy `<model>.vocab` BPETokenizer file and fails
-      without it. (tools/serve.cpp was already fixed in an earlier bug-census pass:
-      tokenizer.json + Qwen35Tokenizer attempt + loud .vocab fallback warning —
-      the quoted claim is stale for serve.cpp, true for InferenceEngine.)
-      Fix: InferenceEngine::load resolves model-dir/tokenizer.json the same way.
-- [ ] **I-3 DynamicBatcher char-level ids.** inference_serve.cpp:100
-      text_to_token_ids maps bytes via `(unsigned char)c % vocab_size` (used by
-      EmbeddingEndpoint/Reranker at :143,:194); extract_hidden_state there also
-      sizes its KVCache with num_heads, not num_kv_heads (same GQA sizing bug
-      class fixed in generator.cpp via kv_heads_for). Fix: wire the real
-      tokenizer + kv_heads_for sizing.
-- [ ] **I-4 GGUF plug-and-play runtime.** DenseModel::load (src/model/model.cpp:337)
-      rejects every non-.quant path and strict-assigns LLaMA-style tensor names,
-      throwing on any miss. Operator direction: add DIRECT runtime GGUF loading
-      via the adapter/third_party runtime path (feed the tensor map without a
-      conversion step; .quant stays the native trained/served format per README
-      vision). Includes removing the unmeasured "~40-45% more compute-efficient"
-      claim embedded in the rejection error string (model.cpp:341-343) unless
-      measured and cited.
-- [ ] **I-5 GPU backend completeness.** 18 GPU backend files register in CMake
-      (CMakeLists.txt:249,256) under the D-07 "~18 GPU backends" documented
-      exception. Status is mixed, not uniform: CUDA/HIP/Metal wrappers are REAL
-      (alloc/upload/kernel/download), SYCL gained real DPC++ kernels 2026-12-08,
-      several others (CANN etc.) still fail loud by design. Fix queue: per-backend
-      REAL verdicts with on-device evidence, one backend at a time; no backend
-      may claim availability without executed kernels.
+- [x] **I-1 Undefined attention variants — DONE 2026-12-08** (transformers
+      `2d50c4b`): real definitions landed in src/inference/inference_attention.cpp
+      (shared core: projections optional via additive set_weights, KVCache
+      append/get_all resolution sized by KV heads, exact-repeat GQA expansion,
+      causal sliding window, standard ALiBi slopes). Regression suite
+      tests/test_attention_variants.cpp covers shared-KV identity, GQA expansion
+      means, SWA window means, ALiBi bias values, and incremental-vs-full cache
+      equivalence. (A latent Tensor numel()==1-on-default trap found en route is
+      documented in code; emptiness is tested via data().)
+- [x] **I-2 Tokenizer unification — DONE 2026-12-08** (transformers `a697b50`):
+      InferenceEngine::load now resolves model-dir/tokenizer.json
+      (Qwen35Tokenizer) first, then embedded GGUF tokenizer, then legacy
+      <model>.vocab, failing only when none exist (message names both paths).
+      Its config reader also only understood the legacy field-sequential
+      layout, so no DenseModel::save file could ever load; it now accepts the
+      canonical raw-struct block first (size-discriminated). json_parser.cpp
+      moved into quant_tokenizer so consumers link without per-exe copies.
+- [x] **I-3 DynamicBatcher char-level ids — DONE 2026-12-08** (transformers
+      `a724403`): DynamicBatcher/EmbeddingEndpoint/Reranker accept
+      set_tokenizer() and encode/decode through the real tokenizer (byte ids
+      only as documented fallback). extract_hidden_state now sizes its KVCache
+      by KV heads and reshapes the flat Embedding output to {1,S,hidden}
+      (previously embed()/score() threw "reshape: size mismatch" on ANY model).
+      Same KV-heads sizing fixed in DenseModel::forward's two self-allocated
+      cache sites (model.cpp) — GQA forward was broken there too.
+- [x] **I-4 GGUF plug-and-play runtime — DONE 2026-12-08** (transformers
+      `43b123b`): adapters::load_dense_from_gguf parses GGUF v2/v3 metadata +
+      tensor infos, gates on llama architecture and the bridge-supported
+      dequant set (F32/F16/Q4_0/Q4_1/Q5_0/Q5_1/Q8_0/Q8_1/Q2_K/Q6_K/Q2_0;
+      Q4_K/Q5_K/Q8_K/IQ fail loud by name), maps llama names onto
+      DenseModel's strict layout (tied lm_head fallback), and strict-assigns
+      via the extracted DenseModel::load_weights_from_map.
+      adapters::load_model_any dispatches by GGUF magic; wired into
+      InferenceEngine::load (+ embedded-tokenizer fallback), quant_infer,
+      quant_server, quant_serve. The unmeasured "~40-45% more
+      compute-efficient" claim in load()'s error string is removed.
+      Remaining GGUF gap: Q4_K/Q5_K/Q8_K/IQ dequantizers in gguf_bridge
+      (tracked under I-5-style per-type work; loader rejects them honestly).
+- [~] **I-5 GPU backend completeness — AUDITED 2026-12-08, gaps remain.**
+      Per-backend verdicts (wrapper + impl evidence, direct-read):
+      REAL pass-through: CUDA, Metal, SYCL (new DPC++ kernels), DirectX,
+      HIP (gemm hiprtc-JIT + elementwise; gemv + layernorm added 2026-12-08
+      in `9aafbfd` — on-device execution still pending ROCm hardware),
+      RPC, ZenDNN, OpenCL.
+      PARTIAL: Vulkan — elementwise dispatch code is real but the shipped
+      SPIR-V blobs fail structural validation (compute_ready()=false ->
+      every op throws fail-loud); gemm/gemv/softmax/norms have no shaders.
+      Fix = regenerate valid SPIR-V blobs + missing shaders (tracked here).
+      THROW-ONLY (honest stubs, wrappers refuse to fake): CANN (null
+      descriptors), OpenVINO (CPU triple-loop impl), VirtGPU (CPU stub,
+      no virgl), WebGPU, MUSA, Hexagon (no HVX kernels), ZDNN (host CPU).
+      Remaining queue, one backend at a time with on-device evidence:
+      Vulkan blob regeneration, then CANN/OpenVINO/Hexagon real kernels.
+      No backend may claim availability without executed kernels (D-07).
