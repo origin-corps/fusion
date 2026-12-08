@@ -4,12 +4,12 @@
 
 > **CONTEXT-RECOVERY (one-shot handoff):** read this file -> `.plan/telemetry/TODO-TREE.md` -> `.plan/docs/operation-clean/DECISIONS.md` -> OPERATOR REMINDER at the top of the master plan. Full workflow: `.plan/BLUEPRINT.md`.
 
-> Generated: **2026-12-07 18:09:15** - regen: `python .plan/telemetry/gen_dashboard.py`
+> Generated: **2026-12-08 16:03:12** - regen: `python .plan/telemetry/gen_dashboard.py`
 
 ## 0. Superproject git (fusion repo)
 
-- HEAD: `447d6ed docs(report): D-55 Turn 32 (all three ghcr packages public, anon-pull verified)`
-- branch: `## main` (dirty entries: 88)
+- HEAD: `2de216c chore(pins): update submodule pins to live mains (transformers ee978ff index-only to preserve dirty tree, code 19a0c2f)`
+- branch: `## main` (dirty entries: 224)
 - submodule `code`: ## main...origin/main
 - submodule `transformers`: ## feat/inferno-kernel-backends
 - push: operator-ordered 2026-11-13 (commit + push all three repos)
