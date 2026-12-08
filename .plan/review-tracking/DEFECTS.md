@@ -83,6 +83,17 @@ Fixed/retired since the original audit (verified in source):
 - quant_config.h "never included" — VERIFIED NOT A BUG 2026-12-08: included by
   tools/transformers_cli.cpp (QUANT_VERSION_*), installed for SDK consumers, and
   staged into XCFramework headers by release.yml. Earlier grep missed tools/.
+- Release-pipeline breaks found by live runs 2026-12-08 — ALL FIXED and verified
+  by published release b24 (40 assets): bench_industry_real <cfloat> (above);
+  AVX512-without-FMA target mismatch (probe FMA bit + compiler flag bundle +
+  matrix defines, arch/compiler commits); windows-rocm HIP SDK staging (scripted
+  AMD EULA POST download, silent install, versioned-DLL canonical staging);
+  SYCL FP32/FP16 real kernels (P2); s390x 26.04 sysroot builds (CPU+zDNN).
+- update-readme-docs workflow always-red — FIXED 2026-12-08: counter script was
+  deleted with scripts/ (3832542) while the workflow kept invoking it; script now
+  embedded in the workflow, provenance grep scoped to README/docs (it previously
+  matched the PR template's own prohibition text). First green run 48068055668;
+  README refreshed 85 -> 89 tests by the script itself.
 
 Still open (tracked, not hidden — fix tasks, in severity order):
 - [ ] MSVC branch still force-defines __AVX2__ (cmake/compiler.cmake MSVC block);
