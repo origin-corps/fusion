@@ -131,7 +131,7 @@ See `.plan/docs/operation-clean/DECISIONS.md` **D-33** and
 
 ## 6. Numbered rule registry + D-55 session report rule + rule timing + `/skip-rule`
 
-**Completeness.** This section + `AGENTS-RULES-INDEX.md` number EVERY project
+**Completeness.** This section + `docs/AGENTS-RULES-INDEX.md` number EVERY project
 rule; nothing is silently missed; unverified items are marked. Canonical source
 for decisions = `.plan/docs/operation-clean/DECISIONS.md` (append-only); this
 AGENTS.md + index are the numbered cross-reference (reference once; don't fork,
@@ -141,7 +141,7 @@ timestamp + source, appended to DECISIONS + index + this file; never silently
 dropped. **`/skip-rule <number>`** (or several) skips that rule for the task;
 without it nothing is skipped; **hard lines (R-HARD-*, §4 safety, maker policy,
 identity, no-secrets, no-fake, no-silent, no-test-weakening, oversight) cannot
-be skipped.** See `AGENTS-RULES-INDEX.md` for full text + `R-UNKNOWN` honest
+be skipped.** See `docs/AGENTS-RULES-INDEX.md` for full text + `R-UNKNOWN` honest
 not-scanned list. Prior sections remain in force (§1-§5).
 
 **R-HARD-001..010** safe>ethical>honest>helpful; never undermine
