@@ -260,3 +260,48 @@ Conclusion:
 These are marked verified-not-a-bug for the shipped distribution, not "fixed". Re-open only if
 the legacy CF agent runtime is reintroduced; the findings remain valid for `cf-old/`.
 Revalidated 2026-12-08: the shipped tree still does not contain these modules.
+
+## I. Real-world inference gaps — operator-deferred queue (recorded 2026-12-08)
+
+**Operator order (2026-12-08):** quoted external analysis below is recorded now and
+implemented ONLY when the operator says so ("baad me jab mai bolunga tab karenge").
+Execution priority when opened: (1) the declared-but-undefined attention variants,
+(2) tokenizer unification, (3) DynamicBatcher real-tokenizer wiring, (4) GGUF
+plug-and-play runtime via adapter/third_party runtime. Claims re-verified live
+2026-12-08 (transformers @ be45c1c):
+
+- [ ] **I-1 Undefined attention variants.** MultiQueryAttention /
+      GroupedQueryAttention / SlidingWindowAttention / ALiBi are declared in
+      include/quant/inference_opt.h:278,296,316,333 with ZERO definitions in src/
+      (inference_serve.cpp:5-9 note admits this). Fix when opened: implement real
+      bodies wired into the model paths (MQA/GQA semantics must match the GQA
+      handling in transformer.cpp) or remove the declarations if superseded —
+      decision with evidence at implementation time. No silent stubs either way.
+- [ ] **I-2 Tokenizer unification.** quant_infer/quant_server load tokenizer.json
+      from the model dir; engines/inference/inference.cpp:97 (InferenceEngine::load)
+      still hard-requires a legacy `<model>.vocab` BPETokenizer file and fails
+      without it. (tools/serve.cpp was already fixed in an earlier bug-census pass:
+      tokenizer.json + Qwen35Tokenizer attempt + loud .vocab fallback warning —
+      the quoted claim is stale for serve.cpp, true for InferenceEngine.)
+      Fix: InferenceEngine::load resolves model-dir/tokenizer.json the same way.
+- [ ] **I-3 DynamicBatcher char-level ids.** inference_serve.cpp:100
+      text_to_token_ids maps bytes via `(unsigned char)c % vocab_size` (used by
+      EmbeddingEndpoint/Reranker at :143,:194); extract_hidden_state there also
+      sizes its KVCache with num_heads, not num_kv_heads (same GQA sizing bug
+      class fixed in generator.cpp via kv_heads_for). Fix: wire the real
+      tokenizer + kv_heads_for sizing.
+- [ ] **I-4 GGUF plug-and-play runtime.** DenseModel::load (src/model/model.cpp:337)
+      rejects every non-.quant path and strict-assigns LLaMA-style tensor names,
+      throwing on any miss. Operator direction: add DIRECT runtime GGUF loading
+      via the adapter/third_party runtime path (feed the tensor map without a
+      conversion step; .quant stays the native trained/served format per README
+      vision). Includes removing the unmeasured "~40-45% more compute-efficient"
+      claim embedded in the rejection error string (model.cpp:341-343) unless
+      measured and cited.
+- [ ] **I-5 GPU backend completeness.** 18 GPU backend files register in CMake
+      (CMakeLists.txt:249,256) under the D-07 "~18 GPU backends" documented
+      exception. Status is mixed, not uniform: CUDA/HIP/Metal wrappers are REAL
+      (alloc/upload/kernel/download), SYCL gained real DPC++ kernels 2026-12-08,
+      several others (CANN etc.) still fail loud by design. Fix queue: per-backend
+      REAL verdicts with on-device evidence, one backend at a time; no backend
+      may claim availability without executed kernels.
