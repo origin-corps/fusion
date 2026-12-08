@@ -60,21 +60,36 @@ Fixed/retired since the original audit (verified in source):
   async_mutex_ before calling sync_gradients() (which locks it in ASYNC mode).
 - build_linux.sh silently skipping missing binaries — FIXED 2026-12-08: missing
   expected binary now FAILs the script.
+- bench_industry_real missing <cfloat> — FIXED 2026-12-08: FLT_MAX failed every
+  Linux/macOS release build once adapters entered the default build (D-2);
+  reproduced in WSL with release args, fixed, full build green.
+- hf_streamer bearer token on popen command lines — FIXED 2026-12-08: headers now
+  travel via a temp curl -K config (deleted after the run); URLs shell-quoted and
+  scheme-joined correctly at all three popen sites.
+- Servers bound INADDR_ANY with permanently-open auth — FIXED 2026-12-08:
+  HTTPServer/quant_server default to loopback bind (--host opt-in, IPv4-literal
+  validated, fail-loud) and gained --auth-token / QUANT_AUTH_TOKEN wiring with a
+  401 gate; Dockerfile fusion-server stage passes --host 0.0.0.0 explicitly.
+- GNU -march=native — FIXED 2026-12-08: removed (host-ISA baking / SIGILL class);
+  SIMD selection stays with the QUANT_AVX2/AVX512 options like the Clang branch.
+- AGI flywheel shell execution — FIXED 2026-12-08: all compile/run paths now exec
+  argv directly (fork/execvp POSIX with process-group kill on timeout;
+  CreateProcess + JobObject containment on Windows). A full OS sandbox
+  (userns/seccomp/container) remains future hardening, not a silent gap.
+- ZeRO unshard_gradient clone-as-allgather — FIXED 2026-12-08: now throws (the
+  class owns no process group, so no honest all-gather exists there);
+  shard_gradient validates rank/world_size (was div-by-zero) and documents
+  remainder-to-last-rank.
+- quant_config.h "never included" — VERIFIED NOT A BUG 2026-12-08: included by
+  tools/transformers_cli.cpp (QUANT_VERSION_*), installed for SDK consumers, and
+  staged into XCFramework headers by release.yml. Earlier grep missed tools/.
 
 Still open (tracked, not hidden — fix tasks, in severity order):
-- [ ] agi_flywheel compiles+executes generated code via std::system("sh -c ...")
-      and cl.exe with no verified OS-level isolation (src/agi/agi_flywheel.cpp:1500, :1813).
-- [ ] hf_streamer puts the bearer token on a popen command line
-      (src/trainer/hf_streamer.cpp:212-220, :248-254) — visible in process lists.
-- [ ] Servers bind INADDR_ANY; serve's HTTPServer auth exists but the token
-      defaults empty (= open) and tools/serve.cpp never sets one
-      (src/server/http_server.cpp:367, :254-259; tools/quant_server.cpp:150).
-- [ ] GNU Release still uses -march=native (cmake/compiler.cmake:47); the primary
-      Clang path is probe-gated instead. MSVC branch still force-defines __AVX2__.
-- [ ] quant_config.h is generated+installed but #included by no source (0 includes);
-      runtime dispatch is cpuid-probe based, so the header is vestigial.
-- [ ] ZeRO unshard_gradient returns a local clone (no all-gather);
-      linear_forward_fp8 re-quantizes weights on every forward (perf).
+- [ ] MSVC branch still force-defines __AVX2__ (cmake/compiler.cmake MSVC block);
+      Clang/GNU paths are probe/option gated.
+- [ ] linear_forward_fp8 transposes+requantizes weights on every forward (perf).
+      Safe caching needs weight versioning in Tensor (in-place training updates
+      would silently stale a ptr-keyed cache) — do not cache until that lands.
 
 ## B. Quantization quality defects (measured, 2026-10-17)
 Source: test_format_audit + test_fuzz_codec + bench_industry_real + source audit
