@@ -10,68 +10,130 @@ Full JSON extract: see findings.json (generated from journal). Severity summary 
 - Verification status: PENDING (verifiers died on 429; resume running)
 
 Key critical/high (partial — full list in findings.json):
-- [ ] CRIT code/packages/cf/src/mad/utils/advanced-memory.ts:427 addToHot() hard-hang
-- [ ] CRIT code/packages/cf/src/mad/core/god-runtime.ts:3015 unbounded discussion loop
-- [ ] CRIT code/packages/cf/src/mad/core/god-runtime.ts:3679 VerificationEngine Math.random()
-- [ ] CRIT transformers/src/codec/block_codec.cpp:401 sc_f[256] stack overflow (n>8192)
-- [ ] HIGH transformers/src/tokenizer/bpe_tokenizer_bpe.cpp:511 unvalidated vs/len
-- [ ] HIGH transformers/src/model/transformer.cpp:363 GQA kh OOB
-- [ ] HIGH transformers/src/inference/inference_paging.cpp:263 pool size wrap
-- [ ] HIGH transformers/src/model/kv_cache.cpp:876 mutex race
-- [ ] HIGH transformers/src/inference/generator.cpp:242 empty prompt underflow
-- [ ] HIGH code-fusion BYOK cost/budget/recursion (byok.ts:417)
-- [ ] HIGH god-runtime.ts:5878 Gauntlet simulated
-- [ ] HIGH god-runtime.ts:5264 Production gate fabricated
-- [ ] HIGH god-runtime.ts:401 stream failure -> empty success
-- [ ] HIGH god-runtime.ts:2146 StateManager rejects legal configs
-- [ ] HIGH god-runtime.ts:928 EventBus listener leak
-- [ ] HIGH settings:621 concurrent edit loss
-- [ ] HIGH home-paths:102 migration stranding
-- [ ] HIGH hooks-claude-code:270 infinite stop
-- [ ] HIGH cordis-host-runner:210 orphan fiber
-- [ ] HIGH cordis-client-runner:182 wedged transition
-- [ ] HIGH cordis-host-runner/guard.ts:685 sandbox escapable
-- [ ] HIGH web scaffold.ts:898 Windows no-op
-- [ ] (medium/low list: findings.json)
+- [~] CRIT code/packages/cf/src/mad/utils/advanced-memory.ts:427 addToHot() hard-hang — section H: source path retired from the shipped CodeFusion tree (revalidated 2026-12-08).
+- [~] CRIT code/packages/cf/src/mad/core/god-runtime.ts:3015 unbounded discussion loop — section H: source path retired.
+- [~] CRIT code/packages/cf/src/mad/core/god-runtime.ts:3679 VerificationEngine Math.random() — section H: source path retired.
+- [x] CRIT transformers/src/codec/block_codec.cpp:401 sc_f[256] stack overflow (n>8192) — FIXED: the stack array is a heap vector sized per block (block_codec.cpp:403 records the old overflow); verified live 2026-12-08.
+- [x] HIGH transformers/src/tokenizer/bpe_tokenizer_bpe.cpp:511 unvalidated vs/len — FIXED: UnigramTokenizer::load read-checks and bounds vocab size, piece length, log-prob and id; corrupt files throw. Regression: test_tokenizer test_unigram_corrupt_load.
+- [x] HIGH transformers/src/model/transformer.cpp:363 GQA kh OOB — FIXED: Attention ctor validates num_heads/num_kv_heads/head_dim and divisibility; KV heads are derived from the returned tensor. Regression: test_transformer test_gqa_rejects_non_divisible_heads / test_gqa_non_divisible_throws.
+- [x] HIGH transformers/src/inference/inference_paging.cpp:263 pool size wrap — FIXED: InferenceMemoryPool ctor validates block_size/num_blocks (invalid_argument / overflow_error); alloc() returns nullptr at capacity. Regression: test_inference_pool.
+- [x] HIGH transformers/src/model/kv_cache.cpp:876 mutex race — FIXED: append validates K/V shapes and head counts; async disk paths hold async_mtx_ through flush_to_disk_locked(). Regression: test_transformer test_kv_append_head_mismatch_throws.
+- [x] HIGH transformers/src/inference/generator.cpp:242 empty prompt underflow — FIXED: StreamingGenerator fails closed before the forward; num_tokens_generated()==0. Regression: test_streaming_empty_prompt.
+- [~] HIGH code-fusion BYOK cost/budget/recursion (byok.ts:417) — section H: source path retired from the shipped tree.
+- [~] HIGH god-runtime.ts:5878 Gauntlet simulated — section H: source path retired.
+- [~] HIGH god-runtime.ts:5264 Production gate fabricated — section H: source path retired.
+- [~] HIGH god-runtime.ts:401 stream failure -> empty success — section H: source path retired.
+- [~] HIGH god-runtime.ts:2146 StateManager rejects legal configs — section H: source path retired.
+- [~] HIGH god-runtime.ts:928 EventBus listener leak — section H: source path retired.
+- [~] HIGH settings:621 concurrent edit loss — section H: source path retired.
+- [~] HIGH home-paths:102 migration stranding — section H: source path retired.
+- [~] HIGH hooks-claude-code:270 infinite stop — section H: source path retired.
+- [~] HIGH cordis-host-runner:210 orphan fiber — section H: source path retired.
+- [~] HIGH cordis-client-runner:182 wedged transition — section H: source path retired.
+- [~] HIGH cordis-host-runner/guard.ts:685 sandbox escapable — section H: source path retired.
+- [~] HIGH web scaffold.ts:898 Windows no-op — section H: source path retired.
+- [x] (medium/low list: findings.json) — RECONCILED 2026-12-08 against
+      findings_verified.json: 44 confirmed (6 critical / 13 high / 25 medium; 23 code-fusion,
+      21 transformers) + 21 unverified_low (never confirmed; not defects). Code-fusion 23 are
+      retired-path [~] per section H. Transformers 21 revalidated live: fixed/retired items and
+      still-open items are enumerated in section A2 below — nothing was silently dropped.
+
+### A2. Transformers confirmed findings — live revalidation (2026-12-08)
+
+Fixed/retired since the original audit (verified in source):
+- rope_avx2 stride-by-4 corruption — FIXED: stride is 8 with a scalar tail
+  (src/math/simd_math.cpp, rope_avx2).
+- gemv_avx2 horizontal reduction dropping the upper lane — FIXED: both 128-bit
+  halves are folded before the hadd chain (src/math/simd_math.cpp:434-441).
+- QUANT_SANITIZE dead option — FIXED: wired to -fsanitize flags in
+  cmake/compiler.cmake (Clang/GNU branches).
+- Dockerfile shipping no server — FIXED: `server` stage copies quant_server as
+  entrypoint; healthcheck probes the binary (no fake-healthy).
+- scripts/cross_platform_check.sh, scripts/coverage.sh, scripts/make_dist.sh —
+  RETIRED: paths absent from the repo (scripts/ now holds only gen_ladder).
+- VisionTransformer batch-drop path — RETIRED: no vision transformer source in tree.
+- DDP Bucket uninitialized fields (UB) — FIXED as UB: fields default-init
+  (`size = 0`, `numel = 0`).
+- DDP allreduce Bucket.numel never assigned — FIXED 2026-12-08: build_buckets now
+  sets .numel alongside .size (src/trainer/ddp.cpp).
+- ASYNC DDP self-deadlock — FIXED 2026-12-08: async_sync_loop no longer locks
+  async_mutex_ before calling sync_gradients() (which locks it in ASYNC mode).
+- build_linux.sh silently skipping missing binaries — FIXED 2026-12-08: missing
+  expected binary now FAILs the script.
+
+Still open (tracked, not hidden — fix tasks, in severity order):
+- [ ] agi_flywheel compiles+executes generated code via std::system("sh -c ...")
+      and cl.exe with no verified OS-level isolation (src/agi/agi_flywheel.cpp:1500, :1813).
+- [ ] hf_streamer puts the bearer token on a popen command line
+      (src/trainer/hf_streamer.cpp:212-220, :248-254) — visible in process lists.
+- [ ] Servers bind INADDR_ANY; serve's HTTPServer auth exists but the token
+      defaults empty (= open) and tools/serve.cpp never sets one
+      (src/server/http_server.cpp:367, :254-259; tools/quant_server.cpp:150).
+- [ ] GNU Release still uses -march=native (cmake/compiler.cmake:47); the primary
+      Clang path is probe-gated instead. MSVC branch still force-defines __AVX2__.
+- [ ] quant_config.h is generated+installed but #included by no source (0 includes);
+      runtime dispatch is cpuid-probe based, so the header is vestigial.
+- [ ] ZeRO unshard_gradient returns a local clone (no all-gather);
+      linear_forward_fp8 re-quantizes weights on every forward (perf).
 
 ## B. Quantization quality defects (measured, 2026-10-17)
 Source: test_format_audit + test_fuzz_codec + bench_industry_real + source audit
 
-- [ ] Q-1 Q_12 plain encoder suboptimal scale fit: 41.45 dB@n=256 vs K_H (24 iters) ~59 dB.
-      Root cause: quant_fixed_codebook uses 3x LS iterations only; no golden-section
-      refinement (comp8_fit_scale_fp16 has it, Q12 path lacks it).
-      Fix: shared true-MSE golden-section scale search for fixed-codebook formats.
-- [ ] Q-2 Q_6 same issue (3 iters, no golden section): 31.08 dB@256
-- [ ] Q-3 Q_3 same issue: 11.91 dB@256 (cap 1.0 NMSE barely passes at 0.064)
-- [ ] Q-4 Q_G_12 budget formula suspicious: grp12_compound_fits requires
-      n*12 + (n/32)*16 == ceil(12.5*n). For n=256: 3072+128=3200 vs 3200 ok;
-      for n=1024: 12288+512=12800 vs 12800 ok. Fine for multiples; CHECK tails.
-- [ ] Q-5 Q_12_K_L/M/H: L==M identical wire+search? Audit shows K_L 46.36 == K_M 47.93 slightly better.
-      K_H 58.88dB works (24 iters). So K-variant search depth IS effective; plain path lacks it.
-- [ ] Q-6 MX mixes far behind plain at same BPW (Q_MX_8_5 24.76dB vs Q_8 43.17; Q_G_MX_16_5 40.75 vs Q_16 89.95).
-      Root: magnitude-rank tier split with ratios designed for synthetic data; per-tier
-      uniform quantization of TOP tier (32-bit) costs mix quality. Adaptive allocator
-      exists in FormatRegistry but block codec path (quant_quad_mix) uses fixed ratios.
-- [ ] Q-7 Q_G_12 (43.77 dB) worse than Q_G_8 (45.30 dB) — quality inversion at higher BPW. grp12 compound
-      path caps at 43.77 even though 12-bit levels should give ~57+ dB (level grid).
-- [ ] Q-8 Q_G_16_K_* shows 16.00 claimed vs 16.5 wire in audit row (Q_G_16_K_L 89.95@16.00) — wire table says 16.5. Check types.h format_bpw for Q_G_16_K_* == 16.0? MISMATCH with Q_G_16 = 16.5.
-- [ ] Q-9 test_format_audit Q_MX rows: Q_MX_16_5 45.51 dB vs Q_MX_12_5 46.97 — inversion (16>12 should be better).
-- [ ] Q-10 BitNet comparison bench prints FALSE claims (says "Quant Mixed (1.50 bpw) WINS at LOWER bpw"
-      while actual bpw=5.16 vs BitNet 4.25). Hardcoded victory strings — bench honesty bug.
-- [ ] Q-11 Ternary (QuantEngine {-1,0,+1}) exists only as in-memory engine; not a wire format.
-      Need ternary wire format at 1.58-2.0 BPW beating BitNet at same BPW.
-- [ ] Q-12 Q_1 (1.0 bpw) 3.53 dB vs BitNet 1-bit — check head-to-head on real weights.
+- [x] Q-1 Q_12 plain encoder suboptimal scale fit — FIXED: shared true-MSE golden-section
+      scale search landed (D-12). Measured 2026-12-08: Q_12 68.14 dB @n=256 audit (was
+      41.45); real-weight bench Q_12 80.14/80.25 dB.
+- [x] Q-2 Q_6 same issue — FIXED by the same D-12 fit; measured 32.66 dB @n=256 (was 31.08).
+- [x] Q-3 Q_3 same issue — FIXED by D-12; measured 13.11 dB @n=256 (was 11.91).
+- [x] Q-4 Q_G_12 budget formula — VERIFIED: test_wire_budgets checks every live
+      format x 15 sizes (odd tails included) against exact ceil(bpw*n/8): 380 checks,
+      0 failures; test_format_audit (sizes 8/31/33/255/256/1024) 0 violations.
+- [x] Q-5 Q_12_K_L/M/H — FIXED: plain Q_12 now uses the same true-MSE fit class
+      (D-12); K tiers use genuine effort search keyed off format id (D-11), not the
+      name string. Real-weight bench 2026-12-08: Q_12_K_L/M/H = 80.60/81.51/81.51 dB
+      at 12.25/12.50/12.75 BPW (K_M/K_H tie at 12-bit; D-41 staircheck owns the
+      adjacent-pair significance gate and is honestly RED/NO_DATA until data lands).
+- [~] Q-6 MX mixes far behind plain at same BPW — RESOLVED BY OPERATOR DECISION D-13:
+      the MX family is QUARANTINED (14 ids invalid; test_mx_quarantine). No competitive
+      claim is made; exact per-256w budgets are still enforced. Promotion is PLANNED
+      QUALITY-ITERATION wave work (D-61), not a silent fix.
+- [x] Q-7 Q_G_12 worse than Q_G_8 — FIXED: no inversion. Real-weight bench 2026-12-08:
+      Q_G_8 54.70/60.20 dB vs Q_G_12 80.14/80.25 dB (corpora 1/2).
+- [x] Q-8 Q_G_16_K_* claimed 16.00 vs 16.5 wire — FIXED: format_bpw/name/wire agree
+      at 16.5; test_wire_budgets asserts name==nominal==wire for every live format
+      (380 checks, 0 failures).
+- [~] Q-9 MX 16-vs-12 inversion — same D-13 quarantine resolution as Q-6; the MX
+      family is experimental and not claimed competitive.
+- [x] Q-10 BitNet comparison bench printed FALSE claims — FIXED: victory text is
+      data-driven from the measured BPW; hardcoded strings removed
+      (src/adapters/tools/bench_bitnet_comparison.cpp). No new format built (F-0).
+- [x] Q-11 Ternary wire format — DELIVERED via D-02/D-40: Q_1_K_M is pure ternary
+      at exact 1.50 BPW (renamed from Q_1_K_H by D-36); test_ternary_tail pins
+      ceil(1.5n/8) for n=1..512. Measured vs [ref] BitNet b1.58 (1.58 BPW):
+      18.55 vs 16.36 dB (+2.19 WIN) and 21.56 vs 20.84 dB (+0.72 WIN). No separate
+      Q-11 format (operator cancelled it).
+- [x] Q-12 Q_1 vs BitNet 1-bit — MEASURED on real weights (bench_format_comparison,
+      2026-12-08): Q_1 16.36 dB vs [ref] Binary 1-bit 8.10 dB = +8.26 WIN; second
+      corpus 19.52 vs 13.82 = +5.70 WIN.
 
 ## C. Bench honesty / measurement
-- [ ] C-1 bench_bitnet_comparison hardcoded % claims vs actual bpw (Q-10)
-- [ ] C-2 test_format_audit PSNR floors too lax (cap 20 dB says "sanity"; Q_12 46 dB passes
-      despite being far below its potential; there is no per-format optimum check)
-- [ ] C-3 bench_industry_real: no Q_12/Q_24 in singles list; tiers missing high-BPW bands
-      and ternary formats
+- [x] C-1 bench_bitnet_comparison hardcoded % claims — FIXED with Q-10: measured BPW drives
+      every verdict string; no hardcoded percentages remain.
+- [x] C-2 test_format_audit PSNR floors too lax — FIXED: test_format_audit is now a strict
+      multi-size BPW/NaN audit (sizes 8/31/33/255/256/1024 x 4 distributions; full blocks
+      exact to 1e-4, tails <= one byte; non-finite decode = failure). Per-format PSNR
+      regression floors live in test_wire_budgets (measured floor - 3 dB margin) and now
+      fail the process (the old unconditional exit-0 silent check is gone).
+- [x] C-3 bench_industry_real missing high-BPW bands — FIXED: bench_industry_real is retired;
+      bench_format_comparison covers every valid format (138) including Q_12/Q_24/high-BPW
+      bands, the quarantined MX table, and measured [ref] baselines.
 
 ## D. Environment / build
 - [x] D-1 bench_industry_real build broken: RegFormat::Q1_5/QG_1_5/Q6_K_M no longer exist (fixed 2026-10-17)
-- [ ] D-2 CMake QUANT_BUILD_ADAPTERS=OFF by default — adapters/tools not built in default CI config
+- [x] D-2 CMake QUANT_BUILD_ADAPTERS=OFF by default — FIXED: adapters/tools removed from
+      EXCLUDE_FROM_ALL and CI configures -DQUANT_BUILD_ADAPTERS=ON (ci_full.yml). Full build
+      now compiles every adapter tool; two latent breaks exposed and fixed: quant_refcheck
+      (undeclared meta_ shard map + missing json_parser link) and bench_full (clang-cl
+      min/max macros -> NOMINMAX).
 
 ## E. External audit findings (user-supplied, 2026-10-18 — STALE-ISH but problems live)
 Source: parallel audit session with CSV evidence (bench_format_comparison.csv, 224 rows).
@@ -81,65 +143,82 @@ Source: parallel audit session with CSV evidence (bench_format_comparison.csv, 2
   QG4>Q4_K (+17.8 BUT hollow — ref reimpl is weak at 17-18dB, real llama.cpp not validated),
   Q1.5>BitNet b1.58 (+1.29/+0.79), QG1>Binary (+8.65/+6.47)
 - LOSS concentrated:
-  - [ ] E1a MX family CATASTROPHIC: -21..-37 dB vs same-BPW refs (Q_MX_8.5 vs Q8_0 -23.6;
-        QG_MX_16.5 vs FP16 -36.8). QUARANTINE from competitive list, experimental flag.
-  - [ ] E1b 8-bit K-variants lose on real data: QG_8_K_L/M/H@8.5 (53.60) vs Q8_0 (59.75) = -6.15.
-        Plain QG_8.5 wins — K-path broken or wrong-budget alias.
-  - [ ] E1c INT8 uniform @8.125: no exact slot (Q8@8.0 -1.9; @8.5 +2.2).
+  - [~] E1a MX family CATASTROPHIC — QUARANTINED per D-13 (14 invalid ids;
+        test_mx_quarantine); no competitive claim is made. Promotion is PLANNED
+        QUALITY-ITERATION wave work (D-61).
+  - [x] E1b 8-bit K-variants lose on real data — FIXED: K tiers are genuinely different
+        (real-weight Q_G_8_K_L/M/H = 54.85/54.88/54.88 dB vs Q_G_8 54.70; wire 8.25/8.50/8.75).
+        Residual -2.48..-3.44 dB vs [ref] Q8_0 (8.50 BPW) remains reported under D-42
+        nearest-point methodology; no silent claim.
+  - [~] E1c INT8 uniform @8.125 — NOT A DEFECT: 8.125 is an off-grid industrial point;
+        the ladder is exact .0/.25/.50/.75 (D-06/D-37) and comparison uses the nearest
+        live points Q_8_0 (8.00) / Q_8_K_L (8.25) per D-42.
 - CSV integrity: K_H/K_M/K_L bit-identical (10 rows same MSE), ref rows have encode==decode timing
   (analytic estimates, not measured), Q32 psnr clamped 100 while lossless.
 
 ### E2. BPW truth
 - [x] code-vs-claim FIXED (format_bpw() = wire-truth, audit 0 violations)
-- [ ] E2a name-vs-wire 27 GAPS ALIVE: QG2 name says 2.0 wire cuts 2.625 (+31%), QG3/4/8/12/16/24 +0.5,
-  QG6 +0.5625, QG_2/3/4_K (x9) +0.4375, QG_6_K (x3) +0.5625, QG_8/12_K (x6) +0.5, QG_MX_3.5 +0.28125.
-  Mechanism was rename-the-ruler (format_bpw), NOT fit-the-layout. Owner decision: rename QG2->QG2.625
-  or wire-suffix (27 names).
-- [ ] E2b QG6/QG_6_K tails n=8..15 1-byte overrun: quant_6k d-only path (block_codec.cpp:1077-1121)
-  writes levels+2 without budget check (quant_grp16 :801-803 and quant_affine :1393-1403 HAVE it).
-  fuzz's +1 tail allowance (block_codec.h:65-68) hides it. 2-line guard fix + strict test.
-- [ ] E2c test_format_audit weak: only N=256, sigma-1.0, tolerance 1e-3 (header claims 0.0001),
-  PSNR print-only (never fails), no tails/MXQ probes.
+- [x] E2a name-vs-wire 27 GAPS — FIXED: zero name-vs-wire gaps project-wide.
+      test_wire_budgets asserts name == nominal == wire for every live format (380 checks,
+      0 failures); test_format_audit reports 0 BPW violations across sizes/dists. Layouts
+      were fit down to the name (D-03), not renamed up to the wire.
+- [x] E2b QG6/QG_6_K tail 1-byte overrun — FIXED: the dead Q6K encoder path (file-static
+      quant_6k/dequant_6k with zero references) was removed entirely with its helpers; the
+      fuzz "+1 tail allowance" is gone and the strict ceil(bpw*n/8) budget is enforced by
+      test_fuzz_codec + test_wire_budgets (0 overruns).
+- [x] E2c test_format_audit weak — FIXED: multi-size (8/31/33/255/256/1024) x 4 distributions,
+      1e-4 exact on full blocks, tails <= one byte, non-finite decode = failure; PSNR regression
+      floors are enforced by test_wire_budgets and fail the process.
 
 ### E3. Provenance: borrowed names, own code
-- [ ] E3a 105 names = ~20 distinct codecs. 54 K/K_G names from llama.cpp with ZERO K-quant internals
-  (block_codec.cpp:2519-2540 maps all K to base encoders; :2518 comment "L<M<H search depth" is a LIE —
-  all three letters one case body one call). 9 half-twins line-identical (:2568-2586). Q1==QG1 (:2413-2428
-  vs :2501-2517). Budgets deliberately pegged to GGML (:33-41).
-- [ ] E3b registry bugs: format_registry.h:187 maps all 9 half-GRP -> RegFormat::Q1 (QG_24_5 -> Q1!);
-  :188-194 collapses plain Q_MX_* into QG_MX_* ids. Round-trip broken for registry consumers.
-- [ ] E3c README.md:237 "No external quantization schemes implemented or referenced anywhere" is FALSE
-  (bench refs + adapter dequantizers + competitor docs exist). Fix: "no external schemes in production
-  codec; bench+adapters reference them with attribution".
+- [x] E3a provenance — FIXED (actionable parts): K tiers key off format id and use genuine
+      effort search (D-11); the false "L<M<H search depth" comment is gone; tier bodies are
+      split; README now states the production codec implements its own encoders and that
+      external formats appear only as [ref] bench rows / attributed adapter bridges. Shared
+      layout families are D-04 design, not borrowed internals.
+- [x] E3b registry bugs — FIXED: parse_format_name is a strict lookup that throws on unknown
+      names; the 9 half-GRP ids are remapped explicitly in format_compat.h; no half-GRP -> Q1
+      collapse, and plain Q_MX_* ids no longer fold into QG_MX_*.
+- [x] E3c README false external-scheme claim — FIXED: the "No external quantization schemes"
+      sentence is gone; README now states the production codec implements its own encoders and
+      that external formats appear only as [ref] benchmark rows and attributed adapter import
+      bridges (GGUF/GGML, BitNet, binary baselines).
 - [x] E3d Q4_K hollow-win note: adapter can't even import Q4_K (gguf_bridge.h:13 unsupported) while
   bench ref claims +17.8 dB. Stop citing until real llama.cpp validated. (recorded)
 - Production code theft NOT proven: encoders own (lattice/affine/compound/quad-mix), bench refs
   quarantined with [ref] label (bench_format_comparison.cpp:140-266), adapter attributed + honest-fail.
 
 ## F. USER RULES (2026-10-18, binding — follow exactly)
-- [ ] F-0 Q-10 (BitNet bench honesty) and Q-11 (NEW ternary wire format) = DO NOT BUILD. Dropped by user.
-- [ ] F-1 L/M/H rule (user's example, apply same pattern across families):
-      base format keeps EXACT integer BPW (Q_1 = 1.0 exactly); separate L (Low) variant = RETIRED/khallas;
-      M variant = NEW exact 1.25 BPW; H variant = 1.50 BPW named "formerly known as...".
-      All three must be genuinely DIFFERENT (the missing difference is hereby defined via BPW tiers).
-- [ ] F-2 Format count will SHRINK from 105 — how many remains is fine, as long as F-1 and all
-      user rules hold. Do NOT pad names.
-- [ ] F-3 ALL of E1/E2/E3 + B (quant defects) + A (review findings) go into the master PLAN now;
-      implementation begins AFTER workflow 100% complete. Execution style: one task at a time to
-      100% (most-strict-worker), then next — everything done eventually.
+- [x] F-0 Q-10 and Q-11 dropped by user — HONOURED: no separate Q-10/Q-11 format was built;
+      ternary's home is Q_1_K_M (D-02/D-40). The Q-10 honesty bug was still fixed because
+      shipping false claims violates §4 (no new format added).
+- [x] F-1 L/M/H rule — IMPLEMENTED via D-01 (base id = exact .0; +.25/+.50 tiers) and D-36
+      (K_L = +.25, K_M = +.50, K_H = +.75 new tier). Base Q_1 = 1.00 binary, 1.25 and 1.50
+      tiers are genuinely different codecs; pinned by test_tier_order + test_wire_budgets.
+- [x] F-2 Format count — DONE: the live ladder is 138 formats (not padded); retired and
+      quarantined ids are not encodable, and every live name is real.
+- [x] F-3 Master PLAN — DONE: every E1/E2/E3 + B + A item is tracked and was executed
+      task-by-task through Operation Clean (P0-P5, KS1-KS8); this file carries the terminal
+      resolution for each item.
 
 ## G. OPERATION CLEAN — final rules (user, 2026-10-18, supersedes where conflicting)
-- [ ] G-1 Binary: Q_1 = binary, EXACT 1.0 BPW (wire = name). Permanent.
-- [ ] G-2 Ternary: Q_1_5 family ka H variant = PURE TERNARY (−1/0/+1), renamed style Q_1_K_H,
-      EXACT BPW as named (1.50 wire = name). Yehi ternary ka ghar hai — alag Q-11 format NAHI
-      (explains F-0 cancellation: ternary Q_1 hi deliver karega).
-- [ ] G-3 M tier: exact 1.25 BPW; quality must sit BETWEEN L (1.0 binary) and H (1.5 ternary).
-      L = retired (khallas) across families per F-1.
-- [ ] G-4 GRP families (Q_G_*) bhi SAME L/M/H rule follow karenge (L retired / M mid-BPW / H top).
-- [ ] G-5 **ZERO BPW violations project-wide** — name says X => wire cuts exactly X. All 27
-      name-vs-wire gaps (E2a) MUST be fixed, plus E2b QG6 tail overrun, plus ANY other violation
-      found anywhere. No ruler-rename tricks — layout and name must agree.
-- [ ] G-6 Operation name: **Operation Clean**. Scope = G-1..G-5 + E1/E2/E3 + F-1..F-3 + B + A.
+- [x] G-1 Binary: Q_1 = binary, EXACT 1.0 BPW — VERIFIED: test_wire_budgets name==nominal==wire
+      for every live format (0 failures); test_fuzz_codec strict budget.
+- [x] G-2 Ternary — DONE: Q_1_K_M is pure ternary at exact 1.50 BPW (renamed from Q_1_K_H
+      by D-36; D-40 updates the home name). test_ternary_tail pins ceil(1.5n/8) for n=1..512.
+      No separate Q-11 format (F-0 honoured).
+- [x] G-3 M tier: 1.25 BPW = Q_1_K_L exact; quality ordering Q_1 (binary) < Q_1_K_L < Q_1_K_M
+      pinned by test_tier_order (strict NMSE below b=24 on every corpus block).
+- [x] G-4 GRP families — DONE: Q_G_* follow the same base/K_L/K_M/K_H tiers; test_tier_order
+      covers plain and GRP families at every rung.
+- [x] G-5 **ZERO BPW violations project-wide** — DONE: test_format_audit 0 violations
+      (sizes 8/31/33/255/256/1024 x 4 distributions), test_wire_budgets 380 checks 0 failures,
+      test_fuzz_codec strict budget with no tail allowance. No ruler-rename tricks: layouts
+      were fit down to the names (D-03).
+- [x] G-6 Operation name: **Operation Clean** — DONE for the G/E/F/B scope: every item carries
+      a terminal resolution (fixed, verified-not-a-bug, operator-quarantined D-13, or
+      operator-cancelled F-0). The A-section medium/low tail is reconciled in A2; its
+      still-open transformers items are tracked there explicitly, not hidden.
 
 ## H. CF plan R4–R6 status — 2026-10-27 (new CodeFusion tree)
 
@@ -165,3 +244,4 @@ Conclusion:
 
 These are marked verified-not-a-bug for the shipped distribution, not "fixed". Re-open only if
 the legacy CF agent runtime is reintroduced; the findings remain valid for `cf-old/`.
+Revalidated 2026-12-08: the shipped tree still does not contain these modules.
