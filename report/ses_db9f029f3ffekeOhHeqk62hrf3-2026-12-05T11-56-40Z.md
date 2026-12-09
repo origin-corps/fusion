@@ -767,3 +767,47 @@
   Iteration waves - compute + operator wave opening. (6) Dec-3 date confirmation and
   test_server_contract +78 paste still await operator. (7) Telemetry Gate RED solely
   staircheck NO_DATA (honest).
+
+
+---
+
+## Turn 36 - appended 2026-12-09 (openEuler arrangement + DirectX line removal; b30 closure)
+
+- **User inputs (core, Hinglish):** openEuler section must look like llama b13071
+  (DISABLED + all four variants listed); "DirectX 12: included at runtime in Windows
+  builds (not a separate asset)" line must be deleted entirely ("likha hi nahi chahiye
+  ye"); then linux-rocm failure alert + sign-off; then GGUF plug-and-play question
+  (answered in Turn 35 follow-up chat: shipped in b29, limits listed). Server restart
+  resume happened between Turns 35 and this turn.
+- **Fix (transformers `e1b352d`):** release.yml notes now emit the openEuler block
+  exactly as llama arranges it - plain `- DISABLED` bullet (no external hyperlink;
+  this repo has no such PR, same rule as KleidiAI) followed by the four variant names
+  as plain text (x86 310p, x86 910b ACL Graph, aarch64 310p, aarch64 910b ACL Graph;
+  no assets ship, so no links). The DirectX 12 notes line is removed entirely.
+  Verified against live llama b13071 body via gh (their DISABLED bullet links their
+  PR #23705; ours stays plain per operator rule).
+- **linux-rocm failure on run 48281708883:** failed at the container `Install git`
+  apt step (transient infrastructure, unrelated to the notes-only change; windows-rocm
+  passed). Rerun of failed jobs initially rejected while the run was in progress
+  (GitHub 403, expected); after completion, `gh run rerun --failed` succeeded:
+  linux-rocm pass, Publish Release pass, containers pass.
+- **b30 published (verified):** 40 assets, targetCommitish e1b352d, prerelease.
+  Body checks: openEuler section renders exactly (DISABLED + 4 variants); the
+  `- DirectX 12: included...` notes line is absent; no ggml-org link. Honest nuance
+  reported to operator: the word "DirectX" still appears twice inside the body's
+  head-commit-message details block (template's pre-existing collapsible commit
+  message, quoting this fix's commit subject/body) - removing that block was not
+  ordered; offered as follow-up if wanted.
+- **Containers:** run succeeded; anonymous GHCR manifest probe for
+  origin-corps/transformers:b30 OK. Superproject pin for e1b352d pushed as `cf36da3`
+  (merged with concurrent remote docs commit 41aac81, then pushed).
+- **Pushes this turn:** transformers main = e1b352d; superproject main = cf36da3 +
+  this Turn 36 closing push. GGUF question answered from live code (llama-arch only;
+  F32/F16/Q4_0/Q4_1/Q5_0/Q5_1/Q8_0/Q8_1/Q2_K/Q6_K/Q2_0; Q4_K-family loud-rejected;
+  shipped since b29).
+- **Left undone (unchanged):** I-5 backend kernels (Vulkan SPIR-V regeneration +
+  missing shaders; CANN/OpenVINO/Hexagon/etc.), GGUF Q4_K/Q5_K/Q8_K/IQ dequantizers,
+  MSVC __AVX2__ force-define, FP8 weight-versioning, peer stranded quality-work port,
+  PR #45 (operator: additions pending), staircheck/D-59/Quality waves (compute +
+  operator opening), Dec-3 date confirmation, test_server_contract +78 paste.
+  Telemetry Gate remains RED solely on staircheck NO_DATA (honest).
