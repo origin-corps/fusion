@@ -681,3 +681,89 @@
   D-61/62/65) + D-59 153-format delta - operator-opened waves. (5) Dec-3 date pending
   operator confirmation. (6) test_server_contract +78 paste content still missing.
   (7) TODO-TREE 42 open markers (mostly the waves above).
+
+
+---
+
+## Turn 35 - appended 2026-12-09 (resume after server restart; Section I + final release closure)
+
+- **User inputs (core, Hinglish):** PR #45 alert ("dimaag fat jayega"); then explicit
+  order: PR par additions baaki hain, chhod do; undefined attention variants + GGUF
+  plug-and-play par lag jao. Then: docs/README workflow failures ("fix kar sab ka
+  sab"); "sab kuchh complete ho gaya? kya bacha hai?"; pointed check of peer session
+  report `report/2638b1ab-dc52-460c-8e25-554ed255dd-2026-12-08T11-14-18Z.md`;
+  CI Build gcc-15 failure alert; RESUME after server restart.
+- **PR #45 checked, left untouched (operator order):** transformers PR #45
+  `feat/llama-provenance-foundation` = 1,042,656 additions / 774 deletions / 2,311
+  files (third_party/tensor-core 1,788 files; 73 arch builders; 84 converter specs;
+  server 55 routes + GGUF generation; MTMD; HF adapters). GitHub mergeable=True /
+  UNSTABLE, diff contains zero `.py` files (operator rule intact), no textual
+  conflict with current main, but nearly all CI checks red. Per operator order
+  ("abhi is par additions baaki hai... chhod do ise") no merge/rebase/review action
+  was taken on it.
+- **Section I executed (operator opened the queue):**
+  - I-1 (`2d50c4b`): MultiQueryAttention/GrupedQueryAttention/SlidingWindowAttention/
+    ALiBi got real definitions in src/inference/inference_attention.cpp (shared core,
+    KV-heads cache resolution, causal SWA, standard ALiBi slopes) + tests.
+  - I-3 seam (`a724403`): DynamicBatcher/EmbeddingEndpoint/Reranker encode/decode via
+    wired real tokenizer (byte fallback documented); extract_hidden_state KV sizing by
+    KV heads + Embedding {1,S,hidden} reshape fix (embed/score previously threw on any
+    model); same sizing fix in DenseModel::forward local-cache sites.
+  - I-2 (`a697b50`): InferenceEngine::load resolves tokenizer.json -> embedded GGUF
+    tokenizer -> legacy .vocab; config reader accepts canonical raw-struct blocks
+    (legacy sequential kept as fallback); json_parser.cpp moved into quant_tokenizer.
+  - I-4 (`43b123b`): plug-and-play GGUF runtime in adapters (gguf_runtime: GGUF
+    v2/v3 parse, llama-arch gate, bridge-supported dequant set gate with loud
+    rejection by type name, strict-assign via extracted
+    DenseModel::load_weights_from_map); load_model_any wired into engine + tools;
+    unmeasured efficiency claim removed from load() error string.
+  - I-5 audit + HIP (`9aafbfd`): per-backend verdicts recorded in DEFECTS.md section I;
+    HIP gemv via generic GEMM kernel + real layernorm hiprtc kernel.
+- **Release/Ci failure archaeology after Section I (each fixed from CI-log evidence):**
+  - run 48098140923 xcframework fail: engine included adapters header while slices
+    build adapters OFF -> optional QUANT_ENGINE_GGUF_RUNTIME wiring (`a2f5260`).
+  - run 48098140699 CI Build fail: tools included adapters header unconditional under
+    adapters-OFF configs -> QUANT_TOOLS_GGUF_RUNTIME optional wiring (`d636f70`);
+    CI Build re-run 48103685679 SUCCESS (only warning: ilammy/msvc-dev-cmd@v1 Node20
+    forced to Node24 by GitHub, no newer major exists - job passes).
+  - run 48102494898 containers fail: Dockerfile builder adapters OFF -> tools failed
+    in image build; Dockerfile now -DQUANT_BUILD_ADAPTERS=ON (`b714ed1`) so shipped
+    images carry GGUF dispatch.
+- **Verification (this resume):** full build EXIT=0 earlier; full ctest 93/93 PASS;
+  final release run 48107167533 = completed/success, 37/37 jobs, 0 failures
+  (xcframework, Publish Release, Publish container packages all success).
+  Published release **b29**: 40 assets, targetCommitish b714ed1, prerelease;
+  key assets present (ubuntu-sycl-fp16, win-rocm-10.0, ubuntu-26.04-s390x,
+  ubuntu-26.04-zdnn-s390x, xcframework). Body checks 10/10 PASS (no llama.cpp link,
+  KleidiAI plain DISABLED, setup-guide x2, ROCm 10.0 x2, SYCL FP16 enabled, s390x
+  26.04 lines, ghcr b29 hyperlinks, no forbidden sentences). Anonymous GHCR manifest
+  probe for origin-corps/transformers:b29 OK.
+- **Peer report checked (`2638b1ab...2026-12-08T11-14-18Z.md`, Antigravity session):**
+  .ztmp inventory snapshot is dated but honest; inference-gap claims were accurate at
+  write time (since fixed by Section I; its serve.cpp claim was already stale). Its
+  Turn-8 codec quality work remains uncommitted on the stale transformers checkout
+  (branch feat/inferno-kernel-backends @ dfb125d) with a conflicted scratch worktree
+  .ztmp/wt-qual-pr - not ported this session; awaiting operator order. That peer report
+  file itself is uncommitted user-side material, left untouched.
+- **update-readme-docs:** green again on the Section I push (48098140549); README count
+  refreshed 89 -> 90 by the embedded counter (`adb9f81`).
+- **Pushes this turn (verified ls-remote):** transformers main = b714ed1 (chain:
+  2d50c4b, a724403, a697b50, 43b123b, 9aafbfd, adb9f81, a2f5260, d636f70, b714ed1);
+  superproject main pins this report's predecessor commits c9ba539 (DEFECTS I),
+  c92a4f1, 3c3c150, 9d3fb32, 78bee79 (pin b714ed1) + this Turn 35 closing push.
+- **Run/passed/failed/skipped:** passed - Section I targeted suites, full build,
+  ctest 93/93, CI Build green, final release run green, b29 publish + body checks,
+  anon GHCR probe. Failed-then-fixed with CI evidence: xcframework adapters-off,
+  CI Build tools adapters-off, containers Dockerfile adapters-off. Skipped by
+  operator order: PR #45 (additions pending); peer quality-work port (needs order).
+- **Verified vs inferred:** verified - run conclusions, b29 assets/body, GHCR anon
+  probe, ls-remote SHAs, local ON/OFF config builds. Inferred: none material.
+- **Blockers / left undone / next:** (1) I-5 remaining backend kernels (Vulkan valid
+  SPIR-V + gemm/softmax/norm shaders; CANN/OpenVINO/Hexagon/etc real kernels) and GGUF
+  Q4_K/Q5_K/Q8_K/IQ dequantizers - one backend/type at a time with device evidence.
+  (2) MSVC __AVX2__ force-define; FP8 requant needs Tensor weight versioning.
+  (3) Peer stranded quality work port - operator order needed. (4) PR #45 - operator
+  says additions pending. (5) Staircheck measured sweep / D-59 153-target / Quality
+  Iteration waves - compute + operator wave opening. (6) Dec-3 date confirmation and
+  test_server_contract +78 paste still await operator. (7) Telemetry Gate RED solely
+  staircheck NO_DATA (honest).
