@@ -232,7 +232,7 @@ blindness). A Track-B design that ignores either reproduces the published failur
 | `code` submodule | `1e72c52e0f3ffd72fbc6ba994fda0f4a6d63911a` (`recovery-2026-11-01-10-g1e72c52e0`) |
 | `transformers` submodule | `28373ed262b5347b2223323416fd9037e02c77bf` (`heads/main`) |
 | Branch | `main` on all three (`.gitmodules` is the source of truth) |
-| Remotes | `origin-labs-ai/code.git`, `origin-labs-ai/transformers.git` |
+| Remotes | `origin-corps/code.git`, `origin-corps/transformers.git` |
 
 The submodule pins are commits, not branches. A component change lands in the component first;
 the superproject then records the new pin and the cross-repository consequence. The pin update
@@ -1950,7 +1950,7 @@ until provenance is reviewed. The rules that protect a contributor:
 
 The `code` repository contains imported source trees, installers and payloads whose licences
 are not automatically granted by the repository; `THIRD_PARTY_NOTICES.md` catalogs them and
-names the issue URL for takedown requests (`origin-labs-ai/code/issues`). The engine carries
+names the issue URL for takedown requests (`origin-corps/code/issues`). The engine carries
 its own licence file; read it before redistributing.
 
 ## 📚 References

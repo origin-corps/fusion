@@ -117,7 +117,7 @@ See `.plan/docs/operation-clean/DECISIONS.md` **D-33** and
 - **Global docs.** Same rule across Fusion, `transformers`, `code`, `origin-site`,
   `origin-router`, `pandacode`, `_colab`, collaborations. Reference once; don't fork policy.
 - **Collaborations.** `pandacode`, `origin-site`, `origin-router`, `PandaCode`, `OriginRouter`;
-  `origin-site` canonical `https://github.com/origin-labs-ai/origin-site.git`; `origin-router`
+  `origin-site` canonical `https://github.com/origin-corps/origin-site.git`; `origin-router`
   external reference stale; `pandacode` unverified; `_colab` not found; no invented provenance.
 - **Labels.** Explicit non-default hex colors; no `#BFD4F2`/`BFD4F2`; no empty colors; no missing
   template label; `triage`; valid `area:*`, `kind:*`, `severity:*`, `source:*`, `verdict:*`,
