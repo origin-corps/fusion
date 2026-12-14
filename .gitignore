@@ -34,3 +34,10 @@ origin-site/
 .plan/telemetry/docgen/tf_facts.json
 __pycache__/
 *.pyc
+
+# Converter test scratch fixtures: generated at runtime by
+# make_fixture_dir() in tests and never committed (Turn 82 cleanup).
+fixture_*/
+
+# Local planning tree (not published on origin/main)
+.plan/
