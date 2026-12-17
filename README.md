@@ -10,6 +10,19 @@
   research index and the publishable documentation. Counts in this README are verified against
   the live tree (2026-12-06) with the commands in the colophon.
 
+  > **Documentation update (2026-12-17):** The complete three-set
+  > documentation is now in place and pinned on `main`. Superproject
+  > docs: `docs/` (17 folders, index `docs/README.md`, 260 lines).
+  > Engine docs: `transformers/docs/` reorganized into eight
+  > categories; the root keeps only `README.md` and `PROGRESS.md`.
+  > Launcher docs: `code/docs/` in nine categories with nine seat
+  > pages. Every markdown documentation page is at least 128 lines;
+  > all three set indexes exceed 256 lines. Inferno is documented
+  > under backends and kernels in every set, never under training.
+  > Pinned commits: `transformers @ 80d97eff`, `code @ dae9b873c`
+  > (see the "Documentation programme status" section at the end of
+  > this file and `docs/README.md` for the full map).
+
   <p>
     <a href="#-table-of-contents"><b>TOC</b></a> •
     <a href="#-vision"><b>Vision</b></a> •
@@ -2013,3 +2026,29 @@ Verify the headline counts yourself: `grep -E "FORMAT_COUNT|FORMAT_ID_SLOTS" tra
 the engine, and `node code/scripts/rebrand/check-consistency.mjs` (13/13). Decision history
 (D-01..D-64) lives in `.plan/docs/operation-clean/DECISIONS.md`; this README is the
 user/contributor guide, not the log.
+
+---
+
+## Documentation programme status (2026-12-17)
+
+The three-set documentation programme is complete on `main` and
+pinned (see the update note at the top of this file). Structural
+facts a reader can rely on without opening the sets:
+
+| Fact | Value |
+|---|---|
+| Superproject docs | `docs/` — 17 folders, index at `docs/README.md` (260 lines) |
+| Engine docs | `transformers/docs/` — eight categories; root keeps only `README.md` and `PROGRESS.md` |
+| Launcher docs | `code/docs/` — nine categories, nine seat pages under `registry-and-seats/seats/` |
+| Page floor | Every markdown documentation page is at least 128 lines |
+| Index floor | All three set indexes exceed 256 lines |
+| Inferno placement | `backend-and-kernels/inferno/` in the superproject and engine sets; never under training |
+| Publication material | No PDF-build logs, TeX sources, sidecars, or generated renders in any documentation set |
+| Pins | `transformers @ 80d97eff`, `code @ dae9b873c` on `main` |
+
+Historical numbers inside this file (for example 138 formats or
+85 tests in dated sections) describe their writing eras. Live
+counts are re-read from `types.h`, the engine test CMake file,
+and the launcher gate before quoting. The plan-record presence
+caveat documented in `docs/telemetry-and-planning/README.md`
+applies wherever this file references `.plan/` paths.
