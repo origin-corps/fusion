@@ -62,7 +62,7 @@ into `dense/`, `moe/`, `multimodal/`.
 simulator, bench. Category: backends and kernels, never training.
 Deep page: `../backend-and-kernels/inferno/README.md`.
 
-`tests/` (150 entries): test sources, `testing.h`,
+`tests/` (152 entries): test sources, `testing.h`,
 `CMakeLists.txt`, synth-file headers. The registered subset is
 defined by `tests/CMakeLists.txt`; never quote a prose test count.
 Guard names cited across this documentation set (wire budgets,

@@ -288,3 +288,24 @@ Continual learning: `fusion/docs/research-and-theorems/README.md`
 (catastrophic-forgetting section in the root README feature map).
 Training: `fusion/docs/training/README.md`. Inference stream:
 `fusion/docs/inference-and-serving/README.md`.
+
+## Latest-commit audit addendum (2026-12-18)
+
+Re-checked during the superproject outdated-claims audit against
+engine HEAD `c13a9f52` (subject: backend provenance documentation):
+
+- Search for `JEPA` (case-insensitive) across `transformers/src/`
+  and `transformers/include/` returns **zero matches**. No VL-JEPA
+  encoder, predictor, embedding loss, or selective-decoding code
+  exists in the engine today.
+- Recent engine commits since this record was written are grammar
+  bounds/CI hardening, chat universal-shim routing, folded-basis
+  quantization fixes, and documentation commits. None of them
+  starts VL-JEPA implementation.
+- Status therefore remains exactly section 13: **research
+  recorded; implementation later, gated by the Phase 0-6 plan.**
+  Phase 0 (frozen-encoder adapter contract plus embedding-loss
+  smoke tests) remains the next action when scheduled.
+- Live counts re-read at audit: `FORMAT_COUNT = 156`, headers 164
+  files (165 entries), `tests/` 152 entries, `src/multimodal/` 3
+  files, `src/fusion_mtmd/` 26 entries including `models/`.

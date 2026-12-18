@@ -104,7 +104,7 @@ Code: `transformers/inferno/`; headers in
 1. Host-specific appendices (benchmarks, probes) describe their
    host and date; re-measure before quoting.
 2. The 75-case test index is a historical count; the live test
-   directory listing (150 entries) governs today.
+   directory listing (152 entries) governs today.
 3. Session-log appendices are chronology evidence, cited by date.
 4. The header line-budget statement is the record's own rule for
    itself; it is not a claim about all engine headers.

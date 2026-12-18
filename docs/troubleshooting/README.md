@@ -38,7 +38,7 @@ strings in prose are stale against the file.
 Examples verified this pass: format count 69 (historical) and 138
 (snapshot-era table, `FORMAT_ID_SLOTS=180` at its writing) versus
 live `FORMAT_COUNT = 156`; test totals in older prose versus the
-live `tests/` listing (150 entries, registered subset defined by
+live `tests/` listing (152 entries, registered subset defined by
 CMake); payload totals versus a `skills/` listing past 120
 entries (truncated read, no total). Fix: quote the live header or
 listing in a docs change that cites it; never edit code to match

@@ -41,7 +41,7 @@ presence per checkout instead of asserting links.
 
 | | `transformers/` | `code/` |
 |---|---|---|
-| Owns | Ladder registry (`FORMAT_COUNT = 156` live), codec (22 files), model/MoE/hybrid (34 entries), inference (14), trainer (29 plus three engine folders), kernels (11), fifteen GPU backend files, math (6), Inferno (5 files plus 3 headers), tests (150 entries) | Registry (`arch/windows.json`), launcher window (4 files), nine seats, payloads (10 categories; skills listing past 120 entries), slider plugin (15 entries), rebrand tooling (12 files) |
+| Owns | Ladder registry (`FORMAT_COUNT = 156` live), codec (22 files), model/MoE/hybrid (34 entries), inference (14), trainer (29 plus three engine folders), kernels (11), fifteen GPU backend files, math (6), Inferno (5 files plus 3 headers), tests (152 entries) | Registry (`arch/windows.json`), launcher window (4 files), nine seats, payloads (10 categories; skills listing past 120 entries), slider plugin (15 entries), rebrand tooling (12 files) |
 | Deep docs | `transformers/docs/` (38 legacy files indexed in eight categories) | `code/docs/` (nine categories plus nine seat pages) |
 | Superproject view | `../transformers-engine/README.md` | `../code-launcher/README.md` |
 

@@ -19,7 +19,7 @@
   > pages. Every markdown documentation page is at least 128 lines;
   > all three set indexes exceed 256 lines. Inferno is documented
   > under backends and kernels in every set, never under training.
-  > Pinned commits: `transformers @ 80d97eff`, `code @ dae9b873c`
+  > Pinned commits: `transformers @ c13a9f52`, `code @ c73c86b7a`
   > (see the "Documentation programme status" section at the end of
   > this file and `docs/README.md` for the full map).
 
@@ -99,7 +99,7 @@ exact, the counts are exact, the goal is exact.
 
 - **Main goal** = the entire superproject: every domain, every seat, every track complete.
 - **Side goal** = the maximum quality at **exact 1.0 BPW** — 1.5 BPW is the stepping stone.
-- **138 live formats**, every name == nominal == wire BPW, every wire value on the
+- **156 live formats** (`FORMAT_COUNT` in `types.h`, progression through 153/154/156), every name == nominal == wire BPW, every wire value on the
   `.0 / .25 / .50 / .75` grid.
 - **One registry**: `arch/windows.json` is the single source of truth for the launcher's nine
   seats; aliases resolve to exactly one part.
@@ -255,8 +255,9 @@ hidden; the operator decides when to commit it.
 ### The two components at a glance
 
 **The engine** (`transformers/`): C++20, CMake, Ninja + clang builds (`build-norm/`).
-138 live formats (`FORMAT_COUNT = 138`, `types.h`), 85 registered tests including the codec
-fuzz corpus over all 138 formats. Security audit 1/10 complete (quant wire path, 23/0
+156 live formats (`FORMAT_COUNT = 156`, `types.h`), the registered test set defined by
+`tests/CMakeLists.txt` (count with `ctest -N` on a configured tree) including the codec
+fuzz corpus over the live ladder. Security audit 1/10 complete (quant wire path, 23/0
 regression). Build gate: configure with CMake + Ninja, then
 `ctest --test-dir build-norm -C Release` (see Verification & reproduction below).
 
@@ -283,7 +284,7 @@ transformers/
 │  ├─ math/              math library
 │  └─ gle/               the GLE tree (2 files, 406 lines)
 ├─ engines/              trainer engines (dense, moe, multimodal)
-├─ tests/                85 registered tests — the conformance surface
+├─ tests/                registered tests (CMake-defined) — the conformance surface
 ├─ bench/                benchmarks — not part of the default test run
 ├─ inferno/              the Inferno kernel + training engine
 └─ tools/                CLI tools
@@ -868,7 +869,7 @@ OCR-searchable text throughout.
 
 ## 🧩 Catalogs & Inventories (continued)
 
-### The engine test suite catalog (85 registered tests, verified 2026-12-06)
+### The engine test suite catalog (registered set per `tests/CMakeLists.txt`; historical snapshot verified 2026-12-06)
 
 | Test | What it guards |
 |---|---|
@@ -1073,8 +1074,8 @@ Every number in this README is reproducible. The table maps each claim to its co
 
 | Claim | Command | Expected |
 |---|---|---|
-| Live format counts | `grep -E "FORMAT_COUNT|FORMAT_ID_SLOTS" transformers/include/quant/types.h` | 138 live formats, 180 id slots (2026-12-06) |
-| Registered tests | `ctest --test-dir <build> -N` after configuring | 85 tests |
+| Live format counts | `grep -E "FORMAT_COUNT|FORMAT_ID_SLOTS" transformers/include/quant/types.h` | Live header values (156 formats at the 2026-12-18 audit) |
+| Registered tests | `ctest --test-dir <build> -N` after configuring | Registered set counted on the configured tree |
 | Submodule pins | `git submodule status` | recorded pins (see `.gitmodules`) |
 | Consistency gate | `node code/scripts/rebrand/check-consistency.mjs` | 13/13 passed |
 | Ternary wire | gate V22 in the engine tests | 1.50 exact |
@@ -2270,16 +2271,63 @@ variant artwork). Copies live at `docs/assets/fusion-logo.png`
 here, `transformers/docs/assets/logo.png`, and
 `code/docs/assets/logo.jpg`.
 
+## Latest-commit audit (2026-12-18)
+
+Read from the three repositories' recent commit subjects and
+re-checked against live listings. This audit supersedes older
+status sentences above where they conflict; dated historical
+sections keep their era labels.
+
+**Implemented recently (engine, beyond the documentation commits):**
+
+| Area | Evidence (commit subjects) |
+|---|---|
+| Grammar safety series | Live-stack frontier bound (2048), hard stack bounds (advance 8192 / reject-retained 16384), bounds 4096/4096 with per-case wall-time, retained-size bounds (8192 rules / 256k elements), per-string wall-clock test budgets, grammar integration running in CI under those bounds |
+| Chat routing | Per-invocation model/tokenizer configuration; non-qwen35 architectures routed through the universal shim runtime (strengthens the any-model path) |
+| Quantized weights | Folded-basis native `.quant` with engine un-rotation; blk-path un-rotation fix; primal-basis quality measurement mode for Bonsai-class models |
+| KV and server | Lazy KV growth on append with arch dense cap; signed manifest kind for int32 metadata arrays |
+| CI/gates | No-cancel per-run concurrency; runner-memory headroom adjustments; explicit not-applicable gate result when the local-only plan record is absent (validates the presence caveat in `docs/telemetry-and-planning/`); Apple/MSVC/Android/iOS gate fixes |
+| Notices | Third-party notices and license details revised |
+
+**Implemented recently (launcher, already reflected in the docs set):**
+
+| Area | Evidence |
+|---|---|
+| Ingot seat | Launch-contract validator merged (issue-37 line of work); contract check script in `scripts/rebrand/` |
+| Onyx seat | Editor-seat smoke check script and unit tests merged (issue-38 line of work) |
+| Dependencies | Dependabot grouped bumps merged |
+| Link hygiene | Stale remote links corrected in own docs only; vendored payload contents untouched |
+
+**Remaining, honestly inventoried (VL-JEPA included):**
+
+| Item | State at audit |
+|---|---|
+| VL-JEPA (arXiv:2512.10942) | **Not implemented**: zero JEPA matches in `transformers/src/` and `transformers/include/` at audit time; deep research plus gated Phase 0-6 plan recorded in `docs/research-and-theorems/vl-jepa-arxiv-2512-10942.md` |
+| Loop Quantization (Track B) | Never implemented anywhere; flagship open gap |
+| Sunforge native low-bit training waves | Programme recorded and measurement-gated; flagship scope declared, not trained |
+| MX Gate-Lift overhaul | Lifecycle recorded; dominance eligibility still gated on benches (quarantine honesty retained) |
+| NCM/DSpine integration | Generation-side programmes recorded; incremental adoption path defined, fused implementation pending |
+| EAIN unit | Literature-grounded design recorded; unit implementation is research-phase work |
+| Continual stacks | Three parallel stacks remain by explicit no-consolidation ruling; base-stack choice open |
+| Backend verification | Host-blocked and incomplete-source rows remain in the matrix until host/SDK evidence exists |
+| Publishable long-form programme | Excluded from documentation sets by ruling; programme state lives in the plan record, not here |
+
+Live counts re-read at audit: `FORMAT_COUNT = 156`; headers 164
+files (165 entries with the detail directory); `tests/` 152
+entries with the registered set defined by CMake; seat top-level
+counts unchanged (ingot 48, onyx 26, gsx-cli 19, codeix 2, zingma 2,
+sonar 2, zenix 2, merger 1, vs-ext 1).
+
 ## 🧾 Colophon
 
 | Fact | Value |
 |---|---|
 | Document | fusion/README.md |
 | Audience | users and contributors |
-| Counts verified | 2026-12-06 against the live tree |
+| Counts verified | 2026-12-18 audit against the live tree (see the Latest-commit audit section) |
 
 Verify the headline counts yourself: `grep -E "FORMAT_COUNT|FORMAT_ID_SLOTS" transformers/include/quant/types.h`
-(138 live formats, 180 id slots), `ctest --test-dir <build> -N` (85 registered tests) after configuring
+(live header values; 156 formats at the 2026-12-18 audit), `ctest --test-dir <build> -N` (registered set on a configured tree) after configuring
 the engine, and `node code/scripts/rebrand/check-consistency.mjs` (13/13). Decision history
 (D-01..D-64) lives in `.plan/docs/operation-clean/DECISIONS.md`; this README is the
 user/contributor guide, not the log.
@@ -2301,7 +2349,7 @@ facts a reader can rely on without opening the sets:
 | Index floor | All three set indexes exceed 256 lines |
 | Inferno placement | `backend-and-kernels/inferno/` in the superproject and engine sets; never under training |
 | Publication material | No PDF-build logs, TeX sources, sidecars, or generated renders in any documentation set |
-| Pins | `transformers @ 80d97eff`, `code @ dae9b873c` on `main` |
+| Pins | `transformers @ c13a9f52`, `code @ c73c86b7a` on `main` |
 
 Historical numbers inside this file (for example 138 formats or
 85 tests in dated sections) describe their writing eras. Live

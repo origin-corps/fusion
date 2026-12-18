@@ -52,7 +52,7 @@ ctest --test-dir transformers/build-norm -C Release --output-on-failure
 
 Expected: build completes, registered tests pass. Useful live
 counts (re-read before quoting): `include/quant/` has 165 public
-header entries; `tests/` has 150 entries with the registered
+header entries; `tests/` has 152 entries with the registered
 subset defined by `tests/CMakeLists.txt`; `src/codec/` has 22
 files; `src/model/` has 34 entries; `src/inference/` has 14;
 `src/trainer/` has 29.
