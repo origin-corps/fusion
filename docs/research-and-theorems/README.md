@@ -53,6 +53,7 @@ audit-ready only with claim, evidence, and a reproducible check.
 | Feedback exposure (arXiv 2609.30820) | Two failure modes any loop design must answer: protect the loop-entry adapter; accumulate Hessian statistics across recurrence steps |
 | Microscaling (arXiv 2310.10537) | Shared-exponent family, quarantined here after measurement |
 | DeltaNet (arXiv 2406.06484) | Delta-rule linear attention; proof basis for the delta associative lemma |
+| VL-JEPA (arXiv 2512.10942) | Vision-language JEPA: predicts continuous target-text embeddings instead of autoregressive tokens; selective decoding; deep record in [`vl-jepa-arxiv-2512-10942.md`](vl-jepa-arxiv-2512-10942.md) |
 
 Before quoting any external number in new work, re-resolve the
 source live. Headline summaries are the verified record's
@@ -119,6 +120,19 @@ against the live 156 count), both are stated and live code wins.
 | Measured result | Numbers plus run provenance, dated |
 | Implementation-verified identity | Test names plus registry/manifest/log anchors |
 | Quarantined family performance | Quarantine stated in the same sentence |
+
+## Recorded programme: VL-JEPA (arXiv:2512.10942)
+
+Full deep-research documentation:
+[`vl-jepa-arxiv-2512-10942.md`](vl-jepa-arxiv-2512-10942.md).
+Status: research recorded 2026-12-18; implementation later, gated
+by the plan's Phase 0-6 sequence (contract reproduction first, no
+parity claims from workstation-scale runs). Headline paper results
+as printed there: controlled-comparison advantage for embedding
+prediction over token prediction at matched data; selective
+decoding at about 2.85x fewer decode operations at similar
+quality; unified classification, retrieval, and discriminative
+VQA from one embedding space at 1.6B parameters.
 
 ## Cross-reference closure
 
