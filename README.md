@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./docs/assets/logo.svg" alt="Fusion" width="96" />
+  <img src="./docs/assets/fusion-logo.png" alt="Fusion" width="96" />
 
   # Fusion
 
@@ -399,7 +399,7 @@ reaches 100%, with a documented complete-by-reconstruction fallback.
 
 **D-18 · Execution name.** This effort is called **Operation Clean**.
 
-**D-19 · Strictness.** "koi chook nahi honi chahiye" — every task's DoD includes evidence
+**D-19 · Strictness.** "There must be no lapse" — every task's DoD includes evidence
 (grep-zero counts, test names, measured numbers), not claims. What is hidden or faked is a
 defect by definition.
 
@@ -767,7 +767,7 @@ green: if the test is wrong, the test is fixed with evidence.
 
 ### The defect register digest
 
-DEFECTS.md is the master defect list ("ek bhi item fix hone bina nahi chhodna"):
+DEFECTS.md is the master defect list ("not one item may be left without being fixed"):
 
 | Cluster | Contents |
 |---|---|
@@ -1028,45 +1028,40 @@ so a checkout never looks broken. The full 79-skill table lives in `code/README.
 - **Q_32:** float ceiling, no tiers - lossless is lossless.
 - **ID strategy:** ids kept in place, 36 holes retire, no renumber (D-08 persistence rule).
 
-## 🗣️ The decision traces (verbatim quotes)
+## 🗣️ The decision traces (English renderings)
 
-The decision log preserves the operator's wording verbatim so the intent survives translation.
-The traces below are the quoted anchors; the distilled rules are in the decision digest.
+The traces below are English renderings of the operator's recorded
+wording, so the intent survives in this document's language. The
+distilled rules are in the decision digest.
 
-- **D-01:** "jo Q_1 hai wo formerly known as L/M/H me se L yaani Low waala variant and L waala jo
-  separate hi unko khallas aur ye exact 1.0 BPW use karenge, fir M waala, ye 1.25 BPW exact use
-  karenge, H waale 1.50... har ek family me yahi rule hai aur jo L hai wahi base hai yaani .0 fir
-  M matlab .25 and H matlab .50 exact."
-- **D-02:** "jo Q_1 hai wo hi binary rahega aur jo Q_1_5 rahega jise Q_1_K_H bolenge ya isi type
-  kuch, ye pure ternary and exact itna BPW hi."
-- **D-03:** "QG2 hai to Q_G_2 rename, BPW ko kam karo ... exact G bolenge, formerly known as karke
-  code me likh sakte ho."
-- **D-05:** "macros, env's jaisi jagaho ko chhod ke kisi bhi file me 'QUANT' poora upper case me
-  naa ho dhyaan rakhna, 'Quant' hona chahiye har code me aur har jagah, docs me bhi."
-- **D-07:** "ek bhi dead code and stub nahi bachna chahiye, bas kuchh-kuchh stub chhode gay hai
-  majboori me unko exclude karke jaise ki 18 backends hai but wo available nahi hai optimizations
-  ke liye."
-- **D-15:** "Ye tum khud decide karo, priority tum apne hisaab se do sabko."
-- **D-16:** "ek ko pleetooge fir use 100% complete karoge uske best level pe, most strict worker
-  in the world ki tarah ... fir baari baari se sab ke sab 100% complete naa ho jaayenge tab tak
-  baari-baari se sabko ek ek karke karoge."
-- **D-17:** "Workflow 100% complete hone ke baad ham plan ko implement karenge" / "Plan complete
-  ho jaayega to workflow ke wait ke liye rukna."
-- **D-19:** "koi chook nahi honi chahiye" — the most-strict-worker standard, evidence not claims.
-- **D-24:** "Saath me maine code-fusion/ ko code/ me rename kar diya hai and transformers-fusion/
-  ko transformers/ me rename kar diya hai."
-- **D-26:** "IDEA! Bhai, .plan/_archive wo waala saara ka saara source yahaa copy kar! ... InNova.png
-  ko deleted hi rehne de! Jitna jo bhi files the - delete hue, sab ko yahaa uthaa ke le aa, kuchh
-  bhi override bhi naa ho! ... sab bas reference ke liye uthaa raha hu to uthaa le!"
-- **D-27:** "Jo bhi ye project dekhta hai to use lagta hai ki is project ka main target 1.5 BPW
-  hai... Is project ka main goal to poora Superproject hai! Side goal me 1.5 BPW par nahi, exact
-  1.0 BPW par maximum achieve karna hai, sab kuchh!" / "Aaj tak kisi ne Loop Quantization implement
-  bhi nahi kiya hai, koi bhi model ka!"
-- **D-28:** "poore fusion/ me jahaa bhi and kahi bhi Trans'F'ormers-Fusion likha hua hai, 'F'ormers
-  me to usko 'f' kardo, lower case kar do! Har ek jagah, docs se lekar code tak, jahaa jo bhi hai
-  - sab!"
-- **D-31:** "CodeFusion repo me 4096 LOCs ka README banega, Transfoemers-Fusion repo me 6144 LOCs
-  ka and Fusion me 2048 LOCs ka, exact! Bhai, mera exact matlab exact hi hota hai."
+- **D-01:** "Q_1 keeps the old standalone L duplicate retired; the base is L at exact 1.0 BPW,
+  M at exact 1.25 BPW, H at 1.50 — the same rule in every family: L is the base (.0), M is
+  +.25 and H is +.50, exact."
+- **D-02:** "Q_1 stays binary, and Q_1_5, which we will call Q_1_K_H or similar, is pure
+  ternary at exactly that BPW."
+- **D-03:** "Rename QG2 to Q_G_2 and bring the BPW down to the name; a formerly-known-as
+  comment in code is acceptable."
+- **D-05:** "Apart from macros and environment variables, 'QUANT' in full upper case must not
+  appear in any file; 'Quant' belongs in all code and everywhere else, documentation included."
+- **D-07:** "Not one dead-code helper or stub may survive, except the few stubs unavoidably
+  kept and excluded, such as the 18 backends that are not available for optimization."
+- **D-15:** "You decide this yourself; set the priorities in your own order."
+- **D-16:** "Take one item, complete it to 100 percent at its best level like the strictest
+  worker in the world, then take the next — one by one until everything is 100 percent complete."
+- **D-17:** "We implement the plan only after the workflow reaches 100 percent" / "When the
+  plan is complete, wait for the workflow."
+- **D-19:** "There must be no lapse" — the most-strict-worker standard, evidence not claims.
+- **D-24:** "I have also renamed code-fusion/ to code/ and transformers-fusion/ to
+  transformers/."
+- **D-26:** "Idea: copy all of that archive source here. Keep InNova.png deleted. Bring every
+  deleted file here; nothing may be overridden. It is all only for reference, so take it."
+- **D-27:** "Anyone seeing this project thinks its main target is 1.5 BPW. The main goal is
+  the whole Superproject. The side goal is maximum at exactly 1.0 BPW, not 1.5 BPW — everything."
+  / "To this day nobody has implemented Loop Quantization for any model."
+- **D-28:** "Everywhere in fusion/ that Trans'F'ormers-Fusion is written, make the 'f' lower
+  case — everywhere, from docs to code, wherever it appears: all of it."
+- **D-31:** "The CodeFusion README will be 4096 lines, the Transformers-Fusion README 6144
+  lines, and the Fusion README 2048 lines, exact. When I say exact, I mean exact."
 
 The traces are evidence, not style: a later reader can check the distilled rule against the
 operator's own words. Where a trace is dated, the date anchors it; where a supersession exists,
@@ -1134,8 +1129,8 @@ live checkboxes.
 | T8.2 | security audits 4-10 across Inferno |
 | T8.3 | gap review vs origin requirement — close every miss |
 
-The grind method is the operator's own: "ek specific to-do ko pakarenge, uske sub-to-dos
-banayenge, poora ek task ko hi aisa ragar ke karenge ki kuchh bhi chhootne naa paaye". One item
+The grind method is the operator's own: "We will take one specific task, make its
+sub-to-dos, and grind that one task so thoroughly that nothing is left behind". One item
 to 100% before the next; dashboard after every step; every claim carries command + output +
 file:line; never weaken a test.
 
@@ -1220,7 +1215,7 @@ The project's philosophy is written in its rules, not its slogans. Six principle
 
 1. **Exact or nothing.** A target that cannot be verified is not a target. Line counts, page
    counts, wire BPW, alias resolution — every quantity has an exact value and a checking
-   command. "Mera exact matlab exact hi hota hai."
+   command. "When I say exact, I mean exact."
 2. **Evidence, not claims.** Every fix carries its command, its output and its file:line. What
    is hidden or faked is a defect by definition (D-19).
 3. **The wire is sacred.** Checkpoints must decode forever or fail loudly — never silently
@@ -1400,7 +1395,7 @@ The ledger below is generated from the live tree: every row is computed by readi
 |---|---|
 | D-01 | Ladder pattern L/M/H (operator: 2026-10-22, "Info 5" + "Info 2") |
 | D-02 | Q_1 = binary, Q_1_K_H = pure ternary (operator, 2026-10-22) |
-| D-03 | Rewire direction (operator: "BPW ko kam karo") |
+| D-03 | Rewire direction (operator: "bring the BPW down") |
 | D-04 | GRP naming normalization |
 | D-05 | Casing: QUANT → Quant (operator, 2026-10-19) |
 | D-06 | BPW granularity (operator) |
@@ -2012,6 +2007,242 @@ against the live tree (138 formats, 85 registered tests); authoring-process note
 documents read as product documentation for users and contributors. Next: the 512-page PDF +
 DOCX publication with tables, contents, formulas, theorems, proofs and OCR-searchable text.
 ---
+
+## Complete feature and research map (2026-12-18)
+
+This section records, in one place, what the superproject can do,
+what is still work in progress, and where the evidence lives.
+Detail was taken from the operator reference library
+(`_archive/_draft/`: blueprint, master plan, research index,
+operation-clean records, telemetry, review tracking, and the
+recovered archive documents) and re-checked against live code
+listings. Where a claim is a design goal rather than a measured
+result, it is labeled as such.
+
+### Inference, anywhere: any model, any backend (design goal, verified per backend)
+
+The engine is architected so that, by design, literally any model
+can be loaded and run anywhere, on any backend, through two
+abstractions:
+
+- **Any model, through adapters.** `.quant` (QUA1) is the canonical
+  hub format. GGUF loads through the bridge adapter, HF checkpoints
+  through quant adapters, and both GGUF and `.quant` inputs execute
+  through a single runtime path. Converter output defaults to
+  native `.quant`. The universal loader contract
+  (`classify_quant_file`, `load_quant_universal`, factory front
+  door) routes text-architecture, multimodal-projector, and audio
+  classes by name and fails loudly on bare, unknown, or invalid
+  files instead of guessing.
+- **Any backend, through one backend interface.** Fifteen GPU
+  target families ship as `gpu_compute_<target>.cpp` files: CUDA,
+  HIP, Metal, OpenCL, Vulkan, SYCL, WebGPU, OpenVINO, CANN,
+  Hexagon, MUSA, ZDNN, ZendNN, VirtGPU, and RPC, plus CPU SIMD
+  kernels (quantized per-tier kernels, GEMM, flash attention) and
+  the iGPU zero-copy path.
+
+Honesty boundary, stated plainly: backend *presence* is not
+backend *verification*. The backend verification matrix records
+per-backend evidence by host and toolchain, including backends
+that are compile-only or unverified on a given host. Capability
+reporting fails loud. The design goal is universal reach; the
+verification matrix is the per-backend truth table, and this
+README does not upgrade unverified backends to verified ones.
+
+### Training: what exists, what is work in progress
+
+Training exists today in three engine families with registered
+tests: dense, MoE, and multimodal trainers (`engines/trainer/`,
+29 shared sources in `src/trainer/`), covering the core loop,
+fine-tuning, GRPO/reinforcement paths, distributed training
+(DDP, FSDP, pipeline, tensor parallelism), ZeRO-style memory
+offload, native low-bit weights with `.qckpt` persistence, and
+continual-learning hooks. The following are explicitly work in
+progress and will be fixed forward, in the open, as their own
+ programme items:
+
+| Work-in-progress area | Honest state |
+|---|---|
+| Sunforge native low-bit pre-training (D-62) | Recorded programme with measured gates; sub-2-BPW delivery is claimed only from model-level measurements, never from post-training quantization |
+| Loop Quantization (Track B) | Never implemented anywhere; the project's flagship open gap (see Loop Quant below) |
+| NCM integration | Research adopted incrementally by default; full fused generation head is a downstream sweep, not a finished feature |
+| DSpine integration | Speculative-decoding machinery exists; DSpine drafters and exact checkpoint ids must be verified at landing time |
+| EAIN neuron unit | Literature-grounded design recorded; the full unit (liquid time constants, two compartments, neuromodulated plasticity) is research-phase work |
+| MX overhaul (Gate-Lift) | Quarantined family being overhauled in place under recorded lifecycle; dominance claims stay excluded until measured |
+| Quality iteration wave (D-61) | Floor/ceiling/monotonicity programme with measured acceptance; honest caps stated until measured |
+| G-SHIFT and MX-SHIFT waves (D-60) | Declared future waves with operator-defined scope at wave start |
+| Continual-learning unification | Three parallel stacks exist; consolidation was explicitly rejected, so choosing the EAIN base stack remains an open design decision |
+| Flagship Sunforge models (D-65) | Scope declared as a planning target (Haiku/Luna-class project names, large sparse MoE target); not trained artifacts |
+
+### NCM × DSpine: the two generation mechanisms
+
+**NCM (Next-Concept Modeling, arXiv 2610.14162)** replaces
+left-to-right token prediction with a coarse-to-fine, level-by-level
+discrete-code generation: the model first sketches the whole answer
+at a coarse level, then fills detail level by level, predicting all
+codes within a level in parallel. Recorded evidence includes
+LM1B and OpenWebText generative improvements and the XSum result
+whose 31x speedup is versus a diffusion baseline, not versus
+autoregressive models generally — the record states that caveat
+explicitly and this README repeats it. Published checkpoints are
+task-specific (XSUM, WMT14 De-En, Sudoku, TinyStories, LM1B;
+OpenWebText pending); there is no general-purpose NCM chat
+assistant to download, so integration into this engine is the
+project's own work, by the incremental path by default.
+
+**DSpine (Adjacent Causal Injection, arXiv 2609.36173)** accelerates
+the autoregressive token loop losslessly: adjacent-token causal
+information is injected into drafting so a small drafter can predict
+the next chunk while the backbone verifies it. Published drafters
+exist for Qwen3-8B-class and Qwen3.8-27B-class targets (exact HF ids
+to be verified at landing). DSpine composes with NCM and with loop
+routing without touching output quality: NCM changes generation
+shape, DSpine changes the token loop, loop routing changes depth.
+
+**Composition order recorded in the plan:** engine first, then NCM
+for generation shape, then DSpine for the remaining autoregressive
+and loop steps (DSpine needs a stable target to draft for). The
+CodeFusion harness keeps owning variable-length, tool-using,
+open-ended behaviour; neither mechanism replaces the agent loop.
+
+### EAIN: Enhanced Artificial Intelligence Neurons
+
+EAIN is the hybrid neuron programme: one digital unit that holds a
+fast working state and a persistent state, updates continuously,
+and consolidates permanently important experience. The literature
+basis recorded in the master plan is specific:
+
+| Capability | Literature basis (recorded) |
+|---|---|
+| Liquid time constant inside the neuron | Liquid Time-constant Networks (1811.00321; AAAI-21 state-coupled variant 2006.04439; LTC-SE unification 2304.08691) |
+| Neuromodulated plasticity | Backpropamine (2002.10585): networks with neuromodulated plasticity trained by gradient descent, beating standard LSTMs on language modelling |
+| Two compartments (soma + dendrite) | TC-LIF line (2307.07231, 2308.13250, adaptive variant 2402.15969) and brain-state compartment work (2311.06074) |
+| Spiking with backprop | Surrogate-gradient SNN line including SLTT (2302.14311) and surrogate-free online training (2602.01978) |
+| Permanent consolidation | Already in-tree: ECC/Fisher importance (see Catastrophic Forgetting below) |
+| Local credit assignment | Three-factor local-plasticity rules with eligibility traces (2605.00402) |
+
+Honest ceiling, recorded in the plan and repeated here: temporal
+computation in naive recurrent training can be largely
+gradient-irrelevant, so EAIN's benefit is not expected from adding
+spikes for their own sake. The recorded bet is on liquid time
+constants (expressivity) and neuromodulated plasticity (what
+learns when), where measured gains are reported. The concrete
+unit shape the literature supports: state `h` with liquid time
+constant, eligibility trace, soma/dendrite compartments,
+reward-prediction-error-modulated plasticity, Fisher-importance
+consolidation — all differentiable.
+
+### Context Rot and Lost-in-the-Middle
+
+Two named failure modes of long-context attention are design
+targets here, with code-level insertion points recorded in the
+master plan (`transformer.cpp` attention forward: scale site,
+score-build sites, and the position-dependent causal mask
+identified as exactly the lost-in-the-middle term):
+
+- **Context rot** is the degradation of recall as total length
+  grows: softmax mass dilution (`p -> 1/n` for a needle token)
+  makes middle-of-context retrieval collapse with length.
+- **Lost-in-the-middle** is its positional form: beginnings and
+  ends are recalled better than the middle at long lengths.
+
+Recorded counter-designs: the `G` gate (selects a small subset of
+keys from the `S` index with length-invariant normalization,
+O(n) in sequence length) and `S` structure (a compact, indexable,
+never-discarded representation backed by `.idx`, so history is
+indexed rather than evicted, with window doubling 4M to 8M to
+16M because history cost lives in `S`, not the attention matrix).
+The constant-memory attention line (Cender) is the measured-size
+sibling: fixed recurrent state per layer, with design theorems
+and needle/RSS verification gates recorded in
+`docs/research-and-theorems/README.md`. Design theorems are
+labeled design theorems everywhere; none is quoted as a measured
+result.
+
+### Catastrophic forgetting and continual learning
+
+Permanence against catastrophic forgetting already has an in-tree
+primitive: ECC (elastic weight consolidation) with per-parameter
+Fisher importance, anchor weights, and importance decay in
+`continual_engine.h`, guarded by `test_continual_anticollapse`.
+The honest complication, recorded in the master plan section
+4.8a: there are **three parallel continual-learning stacks** —
+the full Fisher/anchor engine, a hand-rolled stability-plasticity
+rule in the adapters tree that the plan recorded as never
+instantiated, and a third trainer entry point — and consolidation
+of them was **explicitly rejected by operator ruling**. They stay
+parallel; deciding which stack EAIN sits on is an open design
+decision, not a cleanup to perform unasked. The plan also records
+a stability-plasticity hook found declared-but-dead (zero call
+sites workspace-wide at audit time); re-verify against live code
+before citing either way.
+
+### Loop Quantization (Track B) and looped transformers
+
+Loop transformers and loop quantization are different things and
+are never conflated in project records. Loop shapes taxonomy:
+model-loop (whole stack repeats), block-loop (middle segment
+repeats with injection), layer-loop (each layer recurs before the
+next). Looping buys depth at fixed parameter count; attention
+itself is unchanged by looping.
+
+Loop Quantization — quantizing looped models — has never been
+implemented for any model anywhere (master-plan fact, 2026-11-12
+audit). The verified evidence base:
+
+| Paper | Finding used |
+|---|---|
+| LoopQ (2605.16343) | Looped LMs are PTQ-sensitive via distribution shift, state reuse, and recursive error; fix is loop-aware scaling/alignment/calibration touching a tiny parameter fraction; large W4A4 gains versus static PTQ |
+| LoopQuant (2610.16368) | Adds cross-loop canonicalization, loop-wise precision allocation, and trajectory calibration; W4A4 result beats W4A8 baselines on its benchmark model |
+| Feedback Exposure (2609.30820) | INT4 fails first at the non-residual loop-entry adapter (no identity path, error fed back); fix accumulates calibration Hessians over all recurrence steps |
+
+Recorded consequences for this project: 1.5 BPW wire target is
+not blocked by looping if designed for; the loop-entry path needs
+an identity path; calibration must accumulate across all loop
+steps; the attention gate `G` is inside the quantization test set
+from the start; and adaptive-path quantization remains honestly
+UNKNOWN versus fixed-path published results.
+
+### Other programmes, briefly but completely
+
+| Programme | State |
+|---|---|
+| Track A ladder | 156 live formats in `types.h`; name equals wire BPW on the `.0/.25/.50/.75` grid |
+| K-shift expansion (D-34 onward) | ExoSpan 5-bit family, MX full grid, native FP8, staircase and dominance contracts, allocator work recorded in decisions |
+| Sunforge (D-62/D-65) | Native low-bit pre-training direction plus declared flagship scope; measurement-gated, artifact surrogates are hypotheses only |
+| `.qckpt` checkpoints (D-63) | Implemented format preserving native low-bit state with SHA trailer |
+| Inferno | Kernel-and-training engine (scheduler, format info, training simulator, bench), categorized under backends/kernels |
+| QuantumFusion naming layer | QuantumFusion / RCM / Grill / Mixture of Extensives (ARCH-MoE-V2) naming recorded in decisions |
+| Benchmarks/guards | CS-Bench, D&CC-Bench, MQC-Bench named in the plan registry; ruler model `sol-4-flash`; reference model `deepseek-v4.1-flash` |
+| Astra reporting | Recurrent-depth reporting recorded as reported-but-unconfirmed by its vendor; no plan element depends on it |
+
+### Every component, decision, and document (reference library map)
+
+The operator reference library at `_archive/_draft/` holds the
+full detail behind the summaries above. Its inventory, verified
+by directory reads during this update, is:
+
+| Snapshot area | Contents |
+|---|---|
+| Root files | `BLUEPRINT.md`, `DRAFT.md`, `PLAN.md` (completion loop Steps 1–6), `RESEARCH-INDEX.md` (R-01 to R-18), master plan (3180-line pasted record), governance plan, session plans |
+| `docs/operation-clean/` | `DECISIONS.md` (D-01..D-65 in snapshot; live log extends beyond), `LADDER.md`, `PLAN.md`, `DESIGN-KSHIFT.md`, quality/sunforge/flagship records |
+| `telemetry/` | Dashboard, TODO-TREE grind record, censuses, generator scripts |
+| `review-tracking/` | `DEFECTS.md`, `MASTER_PLAN.md`, final report, fix queues and verdict JSON |
+| `_archive/docs/` | Recovered archive documents: architecture, build, API reference, theorem/monograph drafts, strategy, production scorecard |
+| `.draft/` | Deep-research report draft |
+
+Live code always wins over snapshot prose. Where they disagree
+(format counts are the standing example), this README states the
+live value and labels the snapshot value as its era's record.
+
+### Logo assets
+
+README logos now come from the operator asset library
+`D:\_archive\assets\pics\ORIGIN_REF/` (Fusion `F_00.png`,
+Transformers `TF.png`, CodeFusion `CF_C.jpg`, plus ORIGIN and
+variant artwork). Copies live at `docs/assets/fusion-logo.png`
+here, `transformers/docs/assets/logo.png`, and
+`code/docs/assets/logo.jpg`.
 
 ## 🧾 Colophon
 
