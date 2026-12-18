@@ -2049,6 +2049,32 @@ reporting fails loud. The design goal is universal reach; the
 verification matrix is the per-backend truth table, and this
 README does not upgrade unverified backends to verified ones.
 
+**Provenance, stated plainly:** these backends are not empty stubs
+written for a label. The tensor-core tree
+(`transformers/third_party/tensor-core/`) is the vendored
+quant-tensor tree pinned to the llama.cpp-lineage upstream
+(`4b326040f9303c302abf1ab9703261be2286b167`): the verification
+matrix re-confirmed exact parity of the original 19 backend
+directories (blas, cann, cpu, cuda, et, hexagon, hip, hrx, metal,
+musa, opencl, openvino, rpc, sycl, virtgpu, vulkan, webgpu, zdnn,
+zendnn) and the later expansion grew the tree to 32 backend
+directories (adding cerebras, gaudi, ipu, sambanova, tenstorrent,
+tpu, trainium, graviton, nitro, groq, and the Fusion thin
+registrations below). That lineage carries years of upstream
+optimization in the vendored code — upstream issue and pull-request
+references remain visible throughout the vendored sources — and
+Fusion then renamed the tree to its own `quant-tensor-*` targets
+(new shipped files verified at zero upstream token occurrences in
+the matrix audit) and added native work on top: an engine-only
+native DirectX 12 backend, a native Vulkan iGPU zero-copy shared
+memory path registered thinly in tensor-core, a native RAM-swap
+tiling strategy, local-sharding distributed strategy, quant-first
+backend ordering, checked-width bugfixes in the native CUDA path,
+and format-aware per-tier kernels in `src/kernel/`. Upstream
+heritage plus those Fusion additions are the implementation; the
+verification matrix above remains the per-host truth table for
+which backends are verified, host-blocked, or incomplete here.
+
 ### Training: what exists, what is work in progress
 
 Training exists today in three engine families with registered
