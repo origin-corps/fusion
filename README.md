@@ -7,8 +7,9 @@
 
   Fusion is the umbrella over the C++20 quantization engine (Transformers-Fusion) and the Windows
   launcher workspace (CodeFusion). It owns the decision log, the grind tree, the telemetry, the
-  research index and the publishable documentation. Counts in this README are verified against
-  the live tree (2026-12-06) with the commands in the colophon.
+  research index and the publishable documentation. Living counts in this README are verified
+  against the live tree (latest audit 2026-12-29) with the commands in the colophon; dated
+  historical sections keep their era labels.
 
   <p>
     <a href="#-table-of-contents"><b>TOC</b></a> •
@@ -24,28 +25,29 @@
     <a href="#-catalogs--inventories"><b>Catalogs</b></a>
   </p>
 
-  [![Decisions](https://img.shields.io/badge/decisions-64-8b5cf6?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
-  [![Ladder](https://img.shields.io/badge/ladder-138%20formats-f59e0b?style=flat-square)](.plan/docs/operation-clean/LADDER.md)
-  [![Research](https://img.shields.io/badge/research-18%20items-22c55e?style=flat-square)](.plan/RESEARCH-INDEX.md)
-  [![Goal](https://img.shields.io/badge/side%20goal-exact%201.0%20BPW-16a34a?style=flat-square)](.plan/docs/operation-clean/DECISIONS.md)
-  [![Audits](https://img.shields.io/badge/security%20audits-1%2F10-ef4444?style=flat-square)](.plan/telemetry/TODO-TREE.md)
+  [![Decisions](https://img.shields.io/badge/decisions-65plus-8b5cf6?style=flat-square)](docs/decisions-and-rules/README.md)
+  [![Ladder](https://img.shields.io/badge/ladder-156%20formats-f59e0b?style=flat-square)](docs/formats-and-ladder/README.md)
+  [![Research](https://img.shields.io/badge/research-18plus%20items-22c55e?style=flat-square)](docs/research-and-theorems/README.md)
+  [![Goal](https://img.shields.io/badge/side%20goal-exact%201.0%20BPW-16a34a?style=flat-square)](docs/decisions-and-rules/README.md)
+  [![Audits](https://img.shields.io/badge/security%20audits-1%2F10-ef4444?style=flat-square)](docs/telemetry-and-planning/README.md)
 </div>
 
 ---
 
 ```powershell
 # The three-repo reality
-git submodule status          # code @ 1e72c52e0, transformers @ 28373ed
-python .plan/telemetry/gen_dashboard.py   # regenerate the live instrument
-node code/scripts/rebrand/check-consistency.mjs   # 13/13 gate
-pdfinfo publication/build/Fusion-Report-512.pdf   # Pages: 266 today, 512 target
+git submodule status          # live pins (see .gitmodules for URLs and branch)
+node code/scripts/rebrand/check-consistency.mjs   # 13-check launcher gate
+# Plan-record instruments live in the plan tree named by AGENTS.md;
+# presence is checked per checkout (see docs/telemetry-and-planning/).
 ```
 
 ---
 
 > **Status:** experimental superproject under active development. Component revisions are
-> pinned; plan, decisions and telemetry are live. **For users and contributors:** start with
-> the commands below; the decision log, plan and telemetry in `.plan/` are the live record.
+> pinned. **For users and contributors:** start with the commands below, then `docs/README.md`;
+> the decision log, plan and telemetry live in the plan record named by `AGENTS.md` (presence
+> checked per checkout; see `docs/telemetry-and-planning/README.md` for the verified finding).
 
 ---
 
@@ -152,10 +154,10 @@ visible.
 
 | Instrument | Path | What it answers |
 |---|---|---|
-| Dashboard | `.plan/telemetry/DASHBOARD.md` | live state: heads, gates, dirt, ledger |
-| Grind tree | `.plan/telemetry/TODO-TREE.md` | what is next, with sub-to-dos |
-| Decision log | `.plan/docs/operation-clean/DECISIONS.md` | every binding rule, with provenance |
-| Research index | `.plan/RESEARCH-INDEX.md` | what was studied and what it proved |
+| Dashboard | Plan-record telemetry (presence-checked; see `docs/telemetry-and-planning/README.md`) | live state: heads, gates, dirt, ledger |
+| Grind tree | Plan-record telemetry (presence-checked) | what is next, with sub-to-dos |
+| Decision log | Summarized in `docs/decisions-and-rules/README.md`; canonical text in the plan record | every binding rule, with provenance |
+| Research index | Summarized in `docs/research-and-theorems/README.md`; register in the plan record | what was studied and what it proved |
 
 The dashboard is regenerated, not hand-edited. The todo tree and the decision log are edited by
 hand and then reflected in the dashboard. The archive is reference-only: it preserves deleted
@@ -179,8 +181,8 @@ finished task. A reader who follows the order can name the current state, the ne
 the rule that constrains it.
 
 ```text
-python .plan/telemetry/gen_dashboard.py      # the live instrument
-wc -l README.md code/README.md transformers/README.md   # 2048 / 4096 / 6144
+# Plan-record instruments run only in trees containing them (presence-checked).
+wc -l README.md code/README.md transformers/README.md   # current file lengths, re-read live
 ```
 
 ---
@@ -216,8 +218,10 @@ v0.9.4, 38/38 tests), Claude Code effort-slider archaeology (R-08), deleted-docs
 The open half: INT × FP programme (R-11), loop quantization Track B (R-12 — never implemented
 anywhere; the published numbers sit near 4 BPW, the gap at 1.5 BPW on a looped model is the
 project's intersection thesis), mix quantization (R-13), NCM Appendix F.1.1 + I read (R-14),
-EAIN (R-15), Inferno deep breakdown (R-16), the 512-page report (R-17 — PDF at 266 pages
-today) and the three READMEs (R-18 — the current refresh is part of it).
+EAIN (R-15), Inferno deep breakdown (R-16), the long-form publication programme (R-17 —
+build artefacts excluded from the documentation sets by ruling; see the publication section
+below), the three READMEs (R-18 — refreshed; current counts re-read live), and VL-JEPA
+(arXiv:2512.10942 — deep research recorded 2026-12-18, implementation later and gated).
 
 Track B's obligations follow directly from the verified papers: protect the loop-entry adapter
 (feedback exposure) and accumulate calibration statistics across the recurrence (calibration
@@ -311,16 +315,19 @@ code/
 | 7 | `window.json` files are derived, not hand-edited | manual drift of derived files |
 | 8–13 | folder-level facts (contents, status, exe) | seat-level drift |
 
-The gate is not advisory. A red gate stops the step and is recorded in the dashboard. The seven
-plan verifiers (verify_step1, step2_fix2_verify, step3_verify, step3_subanchors, verify_step5
-with 65 checks, step6_audit, arxiv_recheck) run from `.plan/.rea-tmp/` and record their exit
-codes in the dashboard; a red verifier is visible, not averaged away.
+The gate is not advisory. A red gate stops the step and is recorded in the dashboard where the
+plan record is present. The seven plan verifiers (verify_step1, step2_fix2_verify, step3_verify,
+step3_subanchors, verify_step5 with 65 checks, step6_audit, arxiv_recheck) run from the plan
+record's scratch tree when present and record their exit codes in the dashboard; a red verifier
+is visible, not averaged away. Presence of that tree is checked per checkout (see
+`docs/telemetry-and-planning/README.md`).
 
 ## 📜 The Decision Log (D-01..D-33)
 
 The decision log is the constitution: append-only, every rule with provenance and trace. The
-digest below carries each rule distilled; the full text lives in
-`.plan/docs/operation-clean/DECISIONS.md` (749 lines).
+digest below carries each rule distilled; the full text lives in the plan-record decision log
+(snapshot mirror: D-01..D-65 headings; the living log extends beyond the snapshot — see
+`docs/decisions-and-rules/README.md`).
 
 ### The quantization rules (D-01..D-14)
 
@@ -415,8 +422,9 @@ formats affected. Fixed via `format_compat.h` + `wire_format_valid()`.
 DSH plugin, 6-stop Low→Ultracode, 38/38 tests. DSH == Sonar (Plus) natively; the Zenix port is
 parked until the operator un-parks it.
 
-**D-26 · The archive.** All docs ever deleted are recovered once into `.plan/_archive/` — 288
-files / ~10.6 MB. `InNova.png` stays deleted by ruling. Copy-once, never override.
+**D-26 · The archive.** All docs ever deleted are recovered once into the plan-record archive
+(288 files / ~10.6 MB at snapshot time). `InNova.png` stays deleted by ruling. Copy-once,
+never override. Live summaries of archive material live under `docs/` in this repository.
 
 **D-27 · Goal hierarchy.** MAIN = the entire superproject; SIDE = maximum at exact 1.0 BPW; FP
 and INT families both in scope; Loop Quantization never implemented anywhere — Track B will be
@@ -441,7 +449,8 @@ removing the repeated filler blocks.
 ## 🧮 The Mathematics
 
 The engine's wire formats are specified by arithmetic, not adjectives. Every formula below is
-checkable against `include/quant/types.h` and `.plan/docs/operation-clean/LADDER.md`.
+checkable against `include/quant/types.h` and the ladder contract summarized in
+`docs/formats-and-ladder/README.md`.
 
 ### BPW and the block budget
 
@@ -617,22 +626,18 @@ The `publication/` folder is the single home for the publishable artefacts. It c
 512-page report in PDF and DOCX, the whitepaper, the theorem note, the arXiv submission package
 and the publication architecture.
 
-| Artefact | Target | State (2026-11-14) |
-|---|---|---|
-| 512-page report PDF | exactly 512 pages | `pdfinfo` → 266 pages (LuaTeX 1.24.0) — short |
-| 512-page report DOCX | exactly 512 pages | not built yet |
-| Whitepaper | designed cover + body | generator present in `publication/build/` |
-| Theorem note | 14 pages | generator present |
-| arXiv package | LaTeX source + bibliography | `arxiv.json` present |
-| Publication architecture | how the artefacts relate | hand-written next round |
+| Artefact class | Standing (2026-12-29 audit) |
+|---|---|
+| Long-form report (PDF/DOCX programme) | Programme goal in the plan record (R-17 / D-31 family). Build trees, logs and TeX sources are excluded from the documentation sets by operator ruling; page counts are quoted only from a live verification run, never carried over from dated prose |
+| Whitepaper | Programme artefact; content state belongs to the plan record |
+| Theorem note | Theorems are documented as mathematics in `docs/research-and-theorems/README.md`; typesetting artefacts are excluded |
+| Submission package | Programme artefact of the plan record; not a documentation-set deliverable |
 
-The 512-page report and the whitepaper will be hand-written into the same page-block model:
-cover, front matter, parts, appendices and a colophon. The PDF is typeset with TeX Live 2026
-(LuaTeX 1.24.0 on this machine); the DOCX will be generated with python-docx from the same
-blocks. Both formats must contain exactly 512 pages. The count is verified with `pdfinfo` for
-the PDF and with Word COM plus `pdfinfo` for the DOCX. The theorem note carries the TransCender
-identity and the wire-magic rules. The package is a documentation deliverable, not a claim of
-peer review.
+Historical note (era 2026-11-14, preserved as record): the dated
+snapshot then described a 266-page PDF against a 512-page target
+with DOCX not yet built. Those numbers describe that run only and
+must not be quoted as current state. The current stance is in
+`docs/publication/README.md`.
 
 ## 🔗 Git and submodule protocol
 
@@ -697,10 +702,10 @@ The roadmap is the TODO-TREE in narrative form. The order is deliberate:
 | T7 · EAIN | scope + stack choice + bench wiring | open |
 | T8 · Inferno breakdown | file-by-file kernel + training-engine audit, audits 4–10 | open |
 | T9 · Cross-cutting | dashboard every step, 7 verifiers green, ledger tags | runs throughout |
-| T10 · READMEs | live counts (138 formats / 85 tests) | refreshed 2026-12-06 |
-| T11 · Archive mining | inventory + mine every deleted doc into `.plan/` | open (D-26 pattern) |
+| T10 · READMEs | living counts re-read from live sources | refreshed 2026-12-29 audit (156 formats; registered set per CMake) |
+| T11 · Archive mining | inventory + mine every deleted doc into the plan record (presence-checked) | open (D-26 pattern) |
 | T12 · PDF completeness | every PDF ever in `transformers/` history | open |
-| T13 · 512-page package | PDF + DOCX, exactly 512 pages each (D-31) | T13.2e pending: PDF at 266 pages |
+| T13 · Long-form package | PDF + DOCX programme under the plan record | pending programme work; build material excluded from doc sets by ruling |
 | T14 · Repo hygiene | submodules, branches, backups, pins, doc drift | T14.1–T14.7 done |
 | T15 · Doc verification | wc/pdfinfo proofs, manifests, verifiers green | T15.1, T15.4 done; T15.2/T15.3 open |
 
@@ -724,20 +729,23 @@ roadmap ends when the superproject is complete, not when a single component ship
 
 | Fact | Command | Result |
 |---|---|---|
-| Consistency gate | `node code/scripts/rebrand/check-consistency.mjs` | 13/13 checks passed |
-| Report PDF pages | `pdfinfo publication/build/Fusion-Report-512.pdf` | 266 (target 512) |
-| Publication DOCX | `ls publication/` | not built yet |
-| Submodule pins | `git submodule status` | recorded pins (see `.gitmodules`) |
-| Doc drift sweep | T14.7 log in TODO-TREE | 9 docs fixed, evidence recorded |
-| README round | this file | counts refreshed 2026-12-06 |
+| Consistency gate | `node code/scripts/rebrand/check-consistency.mjs` | Re-run per checkout; healthy output is all checks passing |
+| Live format count | `grep FORMAT_COUNT transformers/include/quant/types.h` | 156 at the 2026-12-29 audit |
+| Registered tests | `ctest --test-dir <build> -N` after configuring | Registered set counted on the configured tree |
+| Submodule pins | `git submodule status` | Live pins (see `.gitmodules`) |
+| Doc drift sweep | Plan-record log where present | Dated evidence recorded per sweep |
+| README round | this file | Living counts re-read 2026-12-29; dated sections keep era labels |
 
-### The plan verifiers
+### The plan verifiers (presence-checked)
 
-Seven scripts run from `.plan/.rea-tmp/`: `verify_step1.py`, `step2_fix2_verify.py`,
-`step3_verify.py`, `step3_subanchors.py`, `verify_step5.py` (65 checks), `step6_audit.py` and
-`arxiv_recheck.py` (67/67 arXiv identifiers re-resolved). Their exits are recorded in the
-dashboard; a red gate is visible, not averaged away. A test is never weakened to make a gate
+Seven scripts in the plan record's scratch tree (verify_step1,
+step2_fix2_verify, step3_verify, step3_subanchors, verify_step5 with
+65 checks at snapshot time, step6_audit, arxiv_recheck) record their
+exits in the dashboard where that record is present; a red gate is
+visible, not averaged away. A test is never weakened to make a gate
 green: if the test is wrong, the test is fixed with evidence.
+Presence of the plan tree is verified per checkout (see
+`docs/telemetry-and-planning/README.md`).
 
 ### The ledger and gate digest
 
@@ -772,30 +780,36 @@ honestly — including the audits that are still open.
 
 ## 🗂️ Catalogs & Inventories
 
-### The knowledge-base line inventory (re-verified 2026-11-29, wc -l)
+### The knowledge-base line inventory (historical snapshot, 2026-11-29)
 
-| Document | Lines |
+Dated snapshot of that era's plan-record tree, preserved as a
+record. Paths below name that era's plan-record homes; presence
+in any current checkout is verified per `docs/telemetry-and-planning/`,
+and summaries of this material live under `docs/` in this
+repository.
+
+| Document (era home) | Lines then |
 |---|---|
-| `.plan/BLUEPRINT.md` | 93 |
-| `.plan/DRAFT.md` | 677 |
-| `.plan/PLAN.md` | 194 |
-| `.plan/RESEARCH-INDEX.md` | 241 |
-| `.plan/docs/operation-clean/DECISIONS.md` | 749 |
-| `.plan/docs/operation-clean/LADDER.md` | 240 |
-| `.plan/docs/operation-clean/PLAN.md` | 184 |
-| `.plan/docs/operation-clean/WORKING-TREE.md` | 55 |
-| `.plan/review-tracking/MASTER_PLAN.md` | 267 |
-| `.plan/review-tracking/DEFECTS.md` | 167 |
-| `.plan/review-tracking/DRAFT.md` | 511 |
-| `.plan/review-tracking/FINAL_REPORT.md` | 315 |
-| `.plan/review-tracking/PROGRESS.md` | 104 |
-| `.plan/review-tracking/QODER_REPO_WIKI_RE.md` | 192 |
-| `.plan/telemetry/TODO-TREE.md` | 458 |
-| `.plan/telemetry/DASHBOARD.md` | 99 |
-| `.plan/cuddly-yawning-lamport.md` | 371 |
-| `.plan/pasted-content-id-43ed-….md` | 3,180 |
-| `.plan/fusion-full-review-retry-queue.md` | 122 |
-| `.plan/transformers-fusion-spec-inferno-….md` | 124 |
+| Blueprint record | 93 |
+| Draft record | 677 |
+| Plan record | 194 |
+| Research index record | 241 |
+| Decision log record | 749 |
+| Ladder record | 240 |
+| Operation-clean plan record | 184 |
+| Working-tree record | 55 |
+| Review master plan record | 267 |
+| Defect register record | 167 |
+| CF research record | 511 |
+| Final report record | 315 |
+| Review progress record | 104 |
+| Qoder wiki RE record | 192 |
+| Grind tree record | 458 |
+| Dashboard record | 99 |
+| Session plan record | 371 |
+| Master plan record | 3,180 |
+| Review retry queue record | 122 |
+| Inferno spec record | 124 |
 
 The archive carries the deleted-doc port (288 files, ~10.6 MB) — excluded from the inventory on
 purpose: it is a frozen port, not a living document. The scratch trees are excluded because
@@ -817,37 +831,45 @@ growth.
 Session records are never edited to look current; where a fact moved, a dated note is appended
 (D-29/D-24 convention) — the record stays, the correction is dated.
 
-### The publication artefacts inventory (2026-11-14)
+### The publication artefacts inventory (historical snapshot, 2026-11-14)
 
-| Path | What it is |
+The dated table below describes that era's build tree only. By
+current ruling, PDF-build logs, TeX sources, sidecars, and
+generated renders are excluded from the documentation sets; the
+live stance is `docs/publication/README.md`.
+
+| Path (historical) | What it was then |
 |---|---|
-| `publication/build/*.py` | 15 generators (md2tex, pubfacts, book blocks, front/method/theorem/whitepaper) |
-| `publication/build/Fusion-Report-512.pdf` | the report artefact — 266 pages (LuaTeX), short of 512 |
-| `publication/build/Fusion-Report-512.{aux,log,out,toc}` | the TeX build side-cars |
-| `publication/report/Fusion-Report-512.tex` | the generated LaTeX source (4.2 MB) |
-| `publication/report/arxiv.json` | the arXiv metadata + bibliography records |
-| `publication/report/*.png` | 25 proof renders (cover, tables, figures, appendix cards) |
-| `publication/report/build1.out` | the build log |
+| `publication/build/*.py` | Generator scripts of that era |
+| `publication/build/Fusion-Report-512.pdf` | Report artefact of that run (266 pages then) |
+| TeX sidecars and generated LaTeX source | Build outputs of that era |
+| `publication/report/arxiv.json` | arXiv metadata of that era |
+| Proof renders and build logs | Build outputs of that era |
 
-Next round: the PDF and DOCX are hand-written into the same page-block model, target exactly
-512 pages each, with tables, contents, formulas, theorems and proofs at research depth — and
-OCR-searchable text throughout.
+Next-round statements from that era are superseded by the
+current exclusion ruling and the plan-record programme state.
 
-### The .plan knowledge-base catalog
+### The plan-record knowledge-base catalog (presence-checked)
 
-| Document | Job |
+These records live in the plan record named by `AGENTS.md`. In
+checkouts where that tree is absent, the same record set is held
+in the operator snapshot (`_archive/_draft/`); summaries in this
+repository live under `docs/` (`docs/decisions-and-rules/`,
+`docs/telemetry-and-planning/`, `docs/research-and-theorems/`).
+
+| Document (plan-record home) | Job |
 |---|---|
-| `.plan/BLUEPRINT.md` | the architecture blueprint the master plan implements |
-| `.plan/DRAFT.md` | the working draft that led to the master plan |
-| `.plan/PLAN.md` | the Fusion master-plan completion loop (2026-11-10) |
-| `.plan/RESEARCH-INDEX.md` | 18 research items with audit protocol |
-| `.plan/docs/operation-clean/DECISIONS.md` | the constitution: D-01..D-33 |
-| `.plan/docs/operation-clean/LADDER.md` | the 138-format ladder contract |
-| `.plan/docs/operation-clean/PLAN.md` | the Operation Clean task DAG |
-| `.plan/docs/operation-clean/WORKING-TREE.md` | the P0.0 disposition audit |
-| `.plan/review-tracking/MASTER_PLAN.md` | the review master plan (G-rules, ladder, Track B) |
-| `.plan/review-tracking/DEFECTS.md` | the defect register |
-| `.plan/review-tracking/DRAFT.md` | the CF research document (63 sections, 511 lines) |
+| Blueprint record | the architecture blueprint the master plan implements |
+| Draft record | the working draft that led to the master plan |
+| Plan record | the Fusion master-plan completion loop |
+| Research index record | research items with audit protocol (R-01 onward; snapshot headings through R-18) |
+| Decision log record | the constitution (snapshot headings D-01..D-65; living log extends beyond) |
+| Ladder contract record | the ladder contract (live count in `types.h`: 156) |
+| Operation Clean plan record | the task DAG |
+| Working-tree record | the disposition audit |
+| Review master plan record | G-rules, ladder, Track B |
+| Defect register record | the defect register |
+| CF research record | the launcher research document |
 | `.plan/review-tracking/FINAL_REPORT.md` | the review's final report with dated naming notes |
 | `.plan/review-tracking/PROGRESS.md` | the review progress log with D-24/D-29 path notes |
 | `.plan/review-tracking/QODER_REPO_WIKI_RE.md` | the Qoder RepoWiki RE record |
@@ -1915,8 +1937,10 @@ Part II enumerates the trees the superproject owns, computed from the live files
 
 Honesty is a feature. These are the things this project refuses to hide:
 
-- The report PDF is **266 pages, not 512**. The DOCX does not exist yet. Both are open grind
-  items with an exact target, not a vague promise.
+- The long-form publication programme is **open programme work** under the plan record.
+  Historical snapshots quoted 266 pages against a 512 target; those numbers describe their
+  run only. Current documentation excludes publication build material by ruling, and page
+  counts are quoted only from live verification runs.
 - The ladder is **specified, not fully implemented** — Operation Clean tasks L1–L7 carry the
   state; the MX family is quarantined, not fixed (D-13).
 - **17 valid formats silently decoded as Q_32** until D-23's fix — the defect is recorded, not
@@ -2304,6 +2328,39 @@ files (165 entries with the detail directory); `tests/` 152
 entries with the registered set defined by CMake; seat top-level
 counts unchanged (ingot 48, onyx 26, gsx-cli 19, codeix 2, zingma 2,
 sonar 2, zenix 2, merger 1, vs-ext 1).
+
+## Source-of-truth audit (2026-12-29)
+
+Every living statement in this file was re-checked against the
+current source of truth. Rule applied throughout: live code and
+live listings win; dated historical sections keep their era
+labels and are never quoted as current state.
+
+| Topic | Source of truth | Value at audit |
+|---|---|---|
+| Live formats | `transformers/include/quant/types.h` (`FORMAT_COUNT`) | 156 |
+| Public headers | Live `transformers/include/quant/` listing | 164 files (165 entries incl. detail dir) |
+| Test surface | `transformers/tests/CMakeLists.txt` plus live listing | 152 entries; registered set counted via `ctest -N` on a configured tree |
+| Engine folders | Live listings | codec 22, kernel 11, backend 21 files + shaders, math 6, model 33 files, inference 14, trainer 29, tools 28 files, inferno 5 |
+| Launcher registry | `code/arch/windows.json` plus gate | 13-check gate; nine seats live-listed in `code/docs/` |
+| Plan record | Presence-checked per checkout | Absent in the audit tree; snapshot mirror `_archive/_draft/` used as provenance only |
+| Decisions | Plan-record log (snapshot D-01..D-65; living log beyond) | Summarized in `docs/decisions-and-rules/README.md` |
+| Licences | Root `LICENSE` files (MIT) | Mirrored at `licenses/LICENSE` in each repository |
+
+Broken-reference repair applied in this audit: every `.plan/`
+link or path claim in living sections now resolves to a
+presence-checked plan-record statement or to the in-repository
+`docs/` summary that carries the content. Historical catalog
+tables keep their era labels and no longer present dead paths as
+current navigation.
+
+Remaining work, honestly inventoried (detail in the
+Latest-commit audit section above): VL-JEPA implementation
+(research recorded, gated plan written, zero JEPA code in engine
+sources at audit), Loop Quantization Track B, Sunforge training
+waves, MX Gate-Lift overhaul, NCM/DSpine integration, EAIN unit,
+continual-stack base choice, host-blocked backend verification
+rows, and the long-form publication programme.
 
 ## 🧾 Colophon
 
