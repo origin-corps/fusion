@@ -1088,12 +1088,12 @@ Every number in this README is reproducible. The table maps each claim to its co
 | Submodule pins | `git submodule status` | recorded pins (see `.gitmodules`) |
 | Consistency gate | `node code/scripts/rebrand/check-consistency.mjs` | 13/13 passed |
 | Ternary wire | gate V22 in the engine tests | 1.50 exact |
-| Report PDF | `pdfinfo publication/build/Fusion-Report-512.pdf` | 266 pages today; 512 target |
-| DOCX | `ls publication/` | absent today |
-| Knowledge-base sizes | `wc -l .plan/BLUEPRINT.md ...` | the catalog tables above |
-| Decision count | `grep -c "^## D-" .plan/docs/operation-clean/DECISIONS.md` | 33 |
-| Research count | `grep -c "^### R-" .plan/RESEARCH-INDEX.md` | 18 |
-| Defect clusters | `head -30 .plan/review-tracking/DEFECTS.md` | A-cluster counts |
+| Report PDF | Plan-record verification run (build artefacts excluded from doc sets) | Dated run values only; never carried in prose |
+| DOCX | Plan-record programme state | Programme item; see `docs/publication/README.md` |
+| Knowledge-base sizes | `wc -l` on the plan-record tree where present | Dated catalog snapshot above (2026-11-29 era) |
+| Decision count | `grep -c "^## D-"` on the plan-record decision log where present | Snapshot headings D-01..D-65; living log extends beyond |
+| Research count | `grep -c "^### R-"` on the plan-record research index where present | R-01 onward (snapshot through R-18) |
+| Defect clusters | Head of the plan-record defect register where present | Cluster counts as recorded there |
 | Dashboard | `python .plan/telemetry/gen_dashboard.py` | writes DASHBOARD.md |
 | Verifiers | `python .plan/.rea-tmp/verify_step5.py` | 65 checks green |
 
