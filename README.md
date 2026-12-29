@@ -1,5 +1,7 @@
 <div align="center">
-  <img src="./docs/assets/fusion-logo.png" alt="Fusion" width="96" />
+  <img src="./docs/assets/F.png" alt="Fusion" width="200" />
+  <img src="./docs/assets/TF.png" alt="Transformers-Fusion" width="200" />
+  <img src="./docs/assets/CF.jpg" alt="CodeFusion" width="200" />
 
   # Fusion
 
@@ -9,19 +11,6 @@
   launcher workspace (CodeFusion). It owns the decision log, the grind tree, the telemetry, the
   research index and the publishable documentation. Counts in this README are verified against
   the live tree (2026-12-06) with the commands in the colophon.
-
-  > **Documentation update (2026-12-17):** The complete three-set
-  > documentation is now in place and pinned on `main`. Superproject
-  > docs: `docs/` (17 folders, index `docs/README.md`, 260 lines).
-  > Engine docs: `transformers/docs/` reorganized into eight
-  > categories; the root keeps only `README.md` and `PROGRESS.md`.
-  > Launcher docs: `code/docs/` in nine categories with nine seat
-  > pages. Every markdown documentation page is at least 128 lines;
-  > all three set indexes exceed 256 lines. Inferno is documented
-  > under backends and kernels in every set, never under training.
-  > Pinned commits: `transformers @ c13a9f52`, `code @ c73c86b7a`
-  > (see the "Documentation programme status" section at the end of
-  > this file and `docs/README.md` for the full map).
 
   <p>
     <a href="#-table-of-contents"><b>TOC</b></a> •
