@@ -150,6 +150,25 @@ Snapshot index: `_archive/_draft/RESEARCH-INDEX.md` (provenance).
 5. Live-code disagreements are stated beside the item.
 6. External numbers are re-resolved before reuse, every time.
 
+## Detailed annex 3: plan-record content, arranged in place
+
+The plan-record contents that this documentation set summarizes
+are arranged as follows. Every item below resolves to an existing
+page in this set; no reader is sent to an absent tree.
+
+| Plan-record content (role) | Arranged at (in-repository home) |
+|---|---|
+| Blueprint and draft records | `../architecture/README.md` (topology and boundaries) |
+| Master plan and completion loop | `../architecture/README.md` (context-recovery contract) |
+| Research index (R-01 onward) | Sections A and B of this page |
+| Decision log (D-01 onward) | `../decisions-and-rules/README.md` |
+| Ladder contract | `../formats-and-ladder/README.md` plus live `types.h` |
+| Operation-clean plan and working-tree records | `../telemetry-and-planning/README.md` |
+| Review master plan and defect register | `../telemetry-and-planning/README.md` (defect flow) |
+| Grind queue and dashboard records | `../telemetry-and-planning/README.md` (instruments) |
+| VL-JEPA research (arXiv:2512.10942) | `vl-jepa-arxiv-2512-10942.md` in this folder |
+| Theorem records | Theorems section of this page |
+
 ## Cross-reference closure (annex 2)
 
 Mathematics: `../formats-and-ladder/README.md`. Decisions:

@@ -161,24 +161,31 @@ visible.
 
 The dashboard is regenerated, not hand-edited. The todo tree and the decision log are edited by
 hand and then reflected in the dashboard. The archive is reference-only: it preserves deleted
-documents once and never overrides them (D-26). The scratch trees are ignored by Git because
-they are regenerable.
+documents once and never overrides them (D-26). Retired and verified facts enter through dated
+records, never through silent rewrites.
 
-## 🧭 The context-recovery contract
+## 🧭 The context-recovery contract (regenerated 2026-12-29)
 
-A new agent reads four documents in order: the dashboard, the todo tree, the decision log, and
-the OPERATOR REMINDER at the top of the master plan.
+A new agent orients itself from the checked-in documentation set
+and the live tree, in this order:
 
-1. The dashboard reports live state: git heads, verifier exits, repo dirt, ledger counts and
-   domain coverage.
-2. The todo tree reports what is being worked and what comes next, with sub-to-dos.
-3. The decision log reports every binding ruling, with provenance and implementation trace.
-4. The master plan holds the long-form reasoning and the section-level evidence.
+1. `docs/README.md` — the three-set map, binding placements, and
+   reading paths for every topic.
+2. `docs/architecture/README.md` — repository topology from the
+   live submodule file, component boundaries, and the
+   plan-record presence finding (verified: the plan tree named by
+   rule files was absent in the audit tree; its record set is
+   held in the operator snapshot and summarized under `docs/`).
+3. `docs/decisions-and-rules/README.md` — how binding rulings are
+   recorded, with the digest and supersession honesty rules; the
+   canonical log lives in the plan record (presence-checked).
+4. `docs/telemetry-and-planning/README.md` — dashboards, grind
+   discipline, and defect flow, with the same presence rules.
 
 The contract exists because the project is larger than one context window and older than one
 session. A reader who skips the order tends to re-litigate a closed decision or to re-open a
 finished task. A reader who follows the order can name the current state, the next action and
-the rule that constrains it.
+the rule that constrains it — from documents that exist in this repository.
 
 ```text
 # Plan-record instruments run only in trees containing them (presence-checked).
@@ -702,10 +709,11 @@ The roadmap is the TODO-TREE in narrative form. The order is deliberate:
 | T7 · EAIN | scope + stack choice + bench wiring | open |
 | T8 · Inferno breakdown | file-by-file kernel + training-engine audit, audits 4–10 | open |
 | T9 · Cross-cutting | dashboard every step, 7 verifiers green, ledger tags | runs throughout |
-| T10 · READMEs | living counts re-read from live sources | refreshed 2026-12-29 audit (156 formats; registered set per CMake) |
+| T10 · READMEs | living counts re-read from live sources; every statement regenerated from current truth | refreshed in the 2026-12-29 audit (156 formats; registered set per CMake; plan-record references resolved via `docs/` summaries) |
 | T11 · Archive mining | inventory + mine every deleted doc into the plan record (presence-checked) | open (D-26 pattern) |
 | T12 · PDF completeness | every PDF ever in `transformers/` history | open |
 | T13 · Long-form package | PDF + DOCX programme under the plan record | pending programme work; build material excluded from doc sets by ruling |
+| T16 · VL-JEPA integration (new) | Embedding-space prediction programme, arXiv:2512.10942 | research recorded (`docs/research-and-theorems/vl-jepa-arxiv-2512-10942.md`); implementation later, gated Phase 0-6; zero JEPA code in engine sources at audit |
 | T14 · Repo hygiene | submodules, branches, backups, pins, doc drift | T14.1–T14.7 done |
 | T15 · Doc verification | wc/pdfinfo proofs, manifests, verifiers green | T15.1, T15.4 done; T15.2/T15.3 open |
 
@@ -736,16 +744,19 @@ roadmap ends when the superproject is complete, not when a single component ship
 | Doc drift sweep | Plan-record log where present | Dated evidence recorded per sweep |
 | README round | this file | Living counts re-read 2026-12-29; dated sections keep era labels |
 
-### The plan verifiers (presence-checked)
+### Verification instruments (current)
 
-Seven scripts in the plan record's scratch tree (verify_step1,
-step2_fix2_verify, step3_verify, step3_subanchors, verify_step5 with
-65 checks at snapshot time, step6_audit, arxiv_recheck) record their
-exits in the dashboard where that record is present; a red gate is
-visible, not averaged away. A test is never weakened to make a gate
-green: if the test is wrong, the test is fixed with evidence.
-Presence of the plan tree is verified per checkout (see
-`docs/telemetry-and-planning/README.md`).
+Verification today runs from checked-in commands, not from any
+absent scratch tree: the engine build and registered tests
+(`ctest` on a configured tree, set defined by
+`transformers/tests/CMakeLists.txt`), the launcher consistency
+gate (`node code/scripts/rebrand/check-consistency.mjs`, 13-check
+family), and live header/listing reads for every count. Plan-record
+verifiers from earlier eras are recorded history; where that record
+is present in a checkout its dashboard reflects them, and a red
+gate is visible, never averaged away. A test is never weakened to
+make a gate green: if the test is wrong, the test is fixed with
+evidence. Presence rules: `docs/telemetry-and-planning/README.md`.
 
 ### The ledger and gate digest
 
@@ -870,11 +881,11 @@ repository live under `docs/` (`docs/decisions-and-rules/`,
 | Review master plan record | G-rules, ladder, Track B |
 | Defect register record | the defect register |
 | CF research record | the launcher research document |
-| `.plan/review-tracking/FINAL_REPORT.md` | the review's final report with dated naming notes |
-| `.plan/review-tracking/PROGRESS.md` | the review progress log with D-24/D-29 path notes |
-| `.plan/review-tracking/QODER_REPO_WIKI_RE.md` | the Qoder RepoWiki RE record |
-| `.plan/telemetry/TODO-TREE.md` | the grind queue T1..T15 |
-| `.plan/telemetry/DASHBOARD.md` | the live instrument (generated) |
+| Final report record | the review's final report with dated naming notes |
+| Review progress record | the review progress log with D-24/D-29 path notes |
+| Qoder wiki RE record | the Qoder RepoWiki RE record |
+| Grind queue record | the ordered task queue (presence-checked; summarized in `docs/telemetry-and-planning/README.md`) |
+| Dashboard record | the generated live instrument (presence-checked) |
 
 ## 🧩 Catalogs & Inventories (continued)
 
@@ -1094,8 +1105,8 @@ Every number in this README is reproducible. The table maps each claim to its co
 | Decision count | `grep -c "^## D-"` on the plan-record decision log where present | Snapshot headings D-01..D-65; living log extends beyond |
 | Research count | `grep -c "^### R-"` on the plan-record research index where present | R-01 onward (snapshot through R-18) |
 | Defect clusters | Head of the plan-record defect register where present | Cluster counts as recorded there |
-| Dashboard | `python .plan/telemetry/gen_dashboard.py` | writes DASHBOARD.md |
-| Verifiers | `python .plan/.rea-tmp/verify_step5.py` | 65 checks green |
+| Dashboard | Plan-record generator where present (presence-checked) | Writes the dashboard record |
+| Verifiers | Plan-record verifier family where present | Exit codes recorded; red stays visible |
 
 Reproduction is the difference between a claim and a fact. A count that cannot be reproduced is
 not printed; a gate that cannot be run is not cited; a pin that cannot be resolved is not a pin.
@@ -1190,10 +1201,10 @@ arXiv identifiers checked against the abstract page. The arxiv_recheck verifier 
 | Seat | a component surface under windows/ with one registry entry |
 | Alias | Lite/Plus/Pro/Studio/Max/Ultra — one alias per part |
 | Chromix | the browser inside Codeix — not a separate part |
-| DSH | the DeepSeek Harness — Sonar's planned payload (seat empty today) |
-| Payloads | skills (79 dirs) + extras (4 zips) + empty seats, per-file manifests |
-| Grind tree | the T1..T15 queue in .plan/telemetry/TODO-TREE.md |
-| Dashboard | the generated live instrument (.plan/telemetry/DASHBOARD.md) |
+| DSH | the DeepSeek Harness — Sonar's payload lineage |
+| Payloads | ten categories under `code/payloads/`; `skills/` listing past 120 entries (no total asserted); per-directory manifests |
+| Grind tree | the ordered task queue in the plan record (presence-checked; summarized in `docs/telemetry-and-planning/README.md`) |
+| Dashboard | the generated live instrument in the plan record (presence-checked) |
 | Decision log | D-01..D-33, append-only, with operator traces |
 | Research index | R-01..R-18 with the audit protocol |
 | Defect register | DEFECTS.md — nothing silently open |
@@ -1213,8 +1224,8 @@ arXiv identifiers checked against the abstract page. The arxiv_recheck verifier 
 | STE | straight-through estimator — the trainable codebook path |
 | GLE | the gle/ tree — 2 files, 406 lines, audited clean |
 | Inferno | the kernel + training engine under inferno/ |
-| Archive | .plan/_archive — 288 files, reference-only, never overridden (D-26) |
-| Scratch trees | .rea-tmp — regenerable, untracked |
+| Archive | the plan-record archive — reference-only, never overridden (D-26) |
+| Scratch trees | regenerable scratch areas — untracked by design |
 | OC-G-n | Operation Clean's quant rules G-1..G-6 (decisions D-01..D-06) |
 | pdfinfo | the page-count verifier for the publication artefacts |
 | Word COM | the DOCX page-count verifier (python-docx build + COM count) |
@@ -1258,7 +1269,7 @@ $registry = Get-Content (Join-Path $root "arch\windows.json") -Raw | ConvertFrom
 ```
 
 1. **No argument → list.** The script prints the registry: codename, alias, folder, status,
-   contents for all seven parts, then the ladder order and the retired seats.
+   contents for all nine seats, then the ladder order and the retired seats.
 2. **Codename path.** `launch.ps1 onyx` matches `$_.codename -ieq $Part` — case-insensitive.
 3. **Alias path.** An unmatched argument resolves through `aliasResolve` in `windows.json`
    ("studio" → "Onyx"), and the script prints the resolution line.
@@ -1348,56 +1359,54 @@ magics; a truncated header fails closed (Theorem 3).
 
 **How do I run everything?**
 ```powershell
-node code/scripts/rebrand/check-consistency.mjs    # 13/13
-python .plan/telemetry/gen_dashboard.py            # dashboard
+node code/scripts/rebrand/check-consistency.mjs    # launcher gate (all checks pass)
 ctest --test-dir transformers/build-norm -C Release --output-on-failure
+# Plan-record dashboard generation runs only in trees containing the plan record (presence-checked).
 ```
 
 **What is the fastest way to get current?**
-Read the four instruments in order (context-recovery contract), then this README's TOC. The
-dashboard says what is live, the todo tree says what is next, the decision log says what binds,
-the research index says what is proven.
+Read `docs/README.md`, then `docs/architecture/README.md`, then the owning component index
+(context-recovery contract, regenerated). The dashboard record says what is live where present,
+the grind record says what is next, the decision summary says what binds, and the research
+summary says what is proven.
 
-## 🔜 Next round (the publication)
+## 🔜 Publication programme (current stance)
 
-The next round hand-writes the publication: the 512-page report in PDF and DOCX — tables,
-contents, formulas, theorems, proofs, OCR-searchable text, justify/center typography chosen per
-page. The page-block model: cover, front matter, parts, appendices, colophon. The facts come
-from this README's knowledge base; the research foundation carries the live-verified papers;
-the theorem note carries the Cender and wire-identity theorems at proof depth. TeX Live 2026
-(LuaTeX 1.24.0) typesets the PDF; python-docx builds the DOCX; `pdfinfo` and Word COM verify
-both at exactly 512 pages. The engine (publication/build/) stays available for verification,
-but the face is hand-written — same rule as this README.
+The long-form publication remains plan-record programme work.
+Current ruling, applied across all three documentation sets:
+PDF-build logs, TeX sources, sidecars, and generated renders are
+excluded from the documentation sets, and page counts are quoted
+only from a live verification run in the quoting change. The
+theorem content is documented as mathematics in
+`docs/research-and-theorems/README.md`. Historical statements
+about an exactly-512-page target describe that programme era;
+the live stance is `docs/publication/README.md`.
 
-## 📒 The live fact ledger
+## 📒 The fact ledger (regenerated 2026-12-29)
 
-The ledger below is generated from the live tree: every row is computed by reading the repository at build time (2026-11-14). No claim without a number; no number without a source.
+Every living row below is computed from the current tree or
+resolved to an in-repository summary. Historical snapshot rows
+from earlier eras are labeled with their date and are never
+quoted as current state; plan-record documents are cited by
+role with presence checked per checkout (see
+`docs/telemetry-and-planning/README.md`).
 
-### A. Document line counts (live `wc -l`)
+### A. Document line counts (current method)
 
-| Document | Lines |
+| Document | Lines (method) |
 |---|---|
-| `.plan/BLUEPRINT.md` | 93 |
-| `.plan/DRAFT.md` | 677 |
-| `.plan/PLAN.md` | 194 |
-| `README.md` | 2,048 |
-| `.plan/RESEARCH-INDEX.md` | 241 |
-| `.plan/docs/operation-clean/DECISIONS.md` | 749 |
-| `.plan/docs/operation-clean/LADDER.md` | 240 |
-| `.plan/docs/operation-clean/PLAN.md` | 184 |
-| `.plan/docs/operation-clean/WORKING-TREE.md` | 55 |
-| `.plan/review-tracking/MASTER_PLAN.md` | 267 |
-| `.plan/review-tracking/DEFECTS.md` | 167 |
-| `.plan/review-tracking/DRAFT.md` | 511 |
-| `.plan/review-tracking/FINAL_REPORT.md` | 315 |
-| `.plan/review-tracking/PROGRESS.md` | 104 |
-| `.plan/review-tracking/QODER_REPO_WIKI_RE.md` | 192 |
-| `.plan/telemetry/TODO-TREE.md` | 458 |
-| `.plan/telemetry/DASHBOARD.md` | 99 |
-| `.plan/cuddly-yawning-lamport.md` | 371 |
-| `.plan/pasted-content-id-43ed-ye-aur-melodic-puddle.md` | 3,180 |
-| `.plan/fusion-full-review-retry-queue.md` | 122 |
-| `.plan/transformers-fusion-spec-inferno-md-pla-pure-parrot.md` | 124 |
+| This README (`README.md`) | Re-read live (`Get-Content` count) before quoting |
+| Engine root README | Re-read live before quoting |
+| Launcher root README | Re-read live before quoting |
+| Plan-record documents | Dated snapshot preserved in the historical note below; re-count only in a tree containing them |
+
+Historical snapshot (2026-11-14 era, preserved as record):
+blueprint 93, draft 677, plan 194, research index 241, decision
+log 749, ladder 240, operation-clean plan 184, working-tree 55,
+review master plan 267, defects 167, CF research 511, final
+report 315, review progress 104, wiki RE 192, grind tree 458,
+dashboard 99, session plan 371, master plan 3,180, retry queue
+122, Inferno spec 124. Those numbers describe that run only.
 
 ### B. Decision id index (parsed from DECISIONS.md)
 
@@ -1560,30 +1569,16 @@ The ledger below is generated from the live tree: every row is computed by readi
 | 🔜 Next round (the publication) |
 | 📝 Changelog (of this README) |
 
-### F. Document hashes (sha256-16, live)
-| Document | sha256-16 |
-|---|---|
-| `.plan/BLUEPRINT.md` | `cbe32adc9b04ca67` |
-| `.plan/DRAFT.md` | `7a3bc982edde7957` |
-| `.plan/PLAN.md` | `2ab65bcd21626559` |
-| `README.md` | `9db91072e1a9cf66` |
-| `.plan/RESEARCH-INDEX.md` | `72aef2986b18b8c1` |
-| `.plan/docs/operation-clean/DECISIONS.md` | `4058cda5ecefccfb` |
-| `.plan/docs/operation-clean/LADDER.md` | `99d9e526d7ec7c49` |
-| `.plan/docs/operation-clean/PLAN.md` | `3eb8565cf44d9d4a` |
-| `.plan/docs/operation-clean/WORKING-TREE.md` | `870512485d391675` |
-| `.plan/review-tracking/MASTER_PLAN.md` | `6909b5fd60bd6d82` |
-| `.plan/review-tracking/DEFECTS.md` | `d31d316119e4a7e2` |
-| `.plan/review-tracking/DRAFT.md` | `a0e4a31e74245e0f` |
-| `.plan/review-tracking/FINAL_REPORT.md` | `f7fd0be9c5c35a31` |
-| `.plan/review-tracking/PROGRESS.md` | `47999c02c5b2b962` |
-| `.plan/review-tracking/QODER_REPO_WIKI_RE.md` | `e787428bd080be13` |
-| `.plan/telemetry/TODO-TREE.md` | `80019e2bc3d011e7` |
-| `.plan/telemetry/DASHBOARD.md` | `e952baaf633ffa5b` |
-| `.plan/cuddly-yawning-lamport.md` | `a5b76d3a34cde761` |
-| `.plan/pasted-content-id-43ed-ye-aur-melodic-puddle.md` | `2f6b169e6de7cf1a` |
-| `.plan/fusion-full-review-retry-queue.md` | `6a2d45e5467abadf` |
-| `.plan/transformers-fusion-spec-inferno-md-pla-pure-parrot.md` | `cebc6875e7d81d4c` |
+### F. Document integrity (current method)
+
+Integrity for living documents is commit-addressed: every
+file's current state is its pinned commit in this repository
+(`git log`, `git submodule status`), not a pasted hash table.
+Historical snapshot hashes from the 2026-11-14 era described
+that tree only and are preserved in the plan record where
+present; they are not quoted here as current identifiers.
+Verify any document by resolving its commit in this repository
+and reading the file at that commit.
 
 ### G. The component registry (parsed from arch/windows.json)
 | Codename | Alias | Folder | Status |
@@ -1993,15 +1988,18 @@ its own licence file; read it before redistributing.
 
 ### Internal
 
-7. `.plan/docs/operation-clean/DECISIONS.md` — the constitution (D-01..D-33, 749 lines).
-8. `.plan/docs/operation-clean/LADDER.md` — the 69-format ladder contract (240 lines).
-9. `.plan/review-tracking/MASTER_PLAN.md` — the review master plan (G-rules, Track B).
-10. `.plan/pasted-content-id-43ed-ye-aur-melodic-puddle.md` — the architecture master plan
-    (3,180 lines).
-11. `.plan/_archive/docs/THEOREM_CENDER.md` — the Cender theorems (draft proof, Gauntlet bar).
-12. `.plan/telemetry/TODO-TREE.md` — the grind queue (T1..T15).
-13. `.plan/RESEARCH-INDEX.md` — 18 research items with audit protocol.
-14. `transformers/docs/MODEL_MANIFEST.md` — the model manifest (SolIDX's home).
+7. Plan-record decision log — the constitution (snapshot headings D-01..D-65; living log
+   extends beyond), summarized in `docs/decisions-and-rules/README.md`.
+8. Plan-record ladder contract — live count in `types.h` (156), summarized in
+   `docs/formats-and-ladder/README.md`.
+9. Plan-record review master plan — G-rules and Track B (presence-checked).
+10. Plan-record architecture master plan — the long-form plan (presence-checked).
+11. Archived theorem record — the Cender theorems, summarized in
+    `docs/research-and-theorems/README.md`.
+12. Plan-record grind queue — ordered tasks (presence-checked; summarized in
+    `docs/telemetry-and-planning/README.md`).
+13. Plan-record research index — research items with audit protocol (R-01 onward).
+14. `transformers/docs/codec-and-model/MODEL_MANIFEST.md` — the model manifest (SolIDX's home).
 15. `code/BRAND.md` — the naming authority (decided vs not decided).
 
 ## 📜 License
@@ -2347,7 +2345,7 @@ labels and are never quoted as current state.
 | Decisions | Plan-record log (snapshot D-01..D-65; living log beyond) | Summarized in `docs/decisions-and-rules/README.md` |
 | Licences | Root `LICENSE` files (MIT) | Mirrored at `licenses/LICENSE` in each repository |
 
-Broken-reference repair applied in this audit: every `.plan/`
+Broken-reference repair applied in this audit: every plan-record
 link or path claim in living sections now resolves to a
 presence-checked plan-record statement or to the in-repository
 `docs/` summary that carries the content. Historical catalog
@@ -2373,8 +2371,8 @@ rows, and the long-form publication programme.
 Verify the headline counts yourself: `grep -E "FORMAT_COUNT|FORMAT_ID_SLOTS" transformers/include/quant/types.h`
 (live header values; 156 formats at the 2026-12-18 audit), `ctest --test-dir <build> -N` (registered set on a configured tree) after configuring
 the engine, and `node code/scripts/rebrand/check-consistency.mjs` (13/13). Decision history
-(D-01..D-64) lives in `.plan/docs/operation-clean/DECISIONS.md`; this README is the
-user/contributor guide, not the log.
+lives in the plan-record decision log (presence-checked), summarized in
+`docs/decisions-and-rules/README.md`; this README is the user/contributor guide, not the log.
 
 ---
 
@@ -2400,4 +2398,4 @@ Historical numbers inside this file (for example 138 formats or
 counts are re-read from `types.h`, the engine test CMake file,
 and the launcher gate before quoting. The plan-record presence
 caveat documented in `docs/telemetry-and-planning/README.md`
-applies wherever this file references `.plan/` paths.
+applies wherever this file references plan-record paths.

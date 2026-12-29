@@ -147,3 +147,18 @@ Contributing: `../contributing/README.md`. Decisions:
 `../decisions-and-rules/README.md`. Tools:
 `../tools-and-cli/README.md`. Troubleshooting:
 `../troubleshooting/README.md`.
+
+## Detailed annex 3: plan-record contents, arranged in place
+
+| Plan-record content (role) | Arranged at (in-repository home) |
+|---|---|
+| Dashboard and census records | This page (instruments and regeneration protocol) |
+| Grind queue record | This page (grind discipline) plus root README roadmap tables |
+| Review tracking and defect records | This page (defect flow) |
+| Session and queue records | This page (snapshot session-table reading rules) |
+| Decision and ladder records | `../decisions-and-rules/README.md`, `../formats-and-ladder/README.md` |
+
+Presence rule, restated: where the plan record is present in a
+checkout it is canonical; where absent (verified in the audit
+tree) this page is the in-repository home and says so. No number
+is quoted from an absent tree.
