@@ -67,8 +67,13 @@ UNICODE_TEXT = {
     "\u2717": r"\(\times\)", "\u00b7": r"\(\cdot\)",
 }
 
+# Ranges: emoticons/symbols-supplement 1F000-1FAFF (already covers regional
+# indicators 1F1E6-1F1FF, which CodeQL flagged as a redundant overlap),
+# misc symbols 2600-27BF, arrows 2190-21FF, technical 2300-23FF, plus VS16
+# and ZWJ. The overlap was removed rather than left as two spellings of the
+# same range.
 EMOJI_RE = re.compile(
-    "[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0001F1E6-\U0001F1FF"
+    "[\U0001F000-\U0001FAFF\U00002600-\U000027BF"
     "\U00002190-\U000021FF\U00002300-\U000023FF\uFE0F\u200d]+")
 
 
