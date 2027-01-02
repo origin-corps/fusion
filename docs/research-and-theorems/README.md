@@ -33,7 +33,7 @@ Section B, in progress or pending (operator-owned or queued):
 | R-12 | Loop Quantization (Track B) — never implemented anywhere | Flagship open gap; published numbers sit near 4 BPW |
 | R-13 | Mix Quantization | MX family quarantined in the ladder |
 | R-14 | NCM — Next-Concept Modeling (arXiv 2610.14162) | Appendix reading tracked in later decisions |
-| R-15 | EAIN (Enhanced Artificial Intelligence Neurons) | Design open |
+| R-15 | EIN (Enhanced Intelligence Neurons) | Design open |
 | R-16 | Inferno (kernel + training engine) | Category here: backends and kernels |
 | R-17 | Publishable research report (PDF + DOCX, 512 pages) | Programme goal; build material excluded from doc sets |
 | R-18 | The three project READMEs (publishable depth) | Exact-target programme |
@@ -102,7 +102,7 @@ against the live 156 count), both are stated and live code wins.
 ## Open-item handling rules
 
 1. Open items (loop quantization, mix quantization maturation,
-   EAIN design, publishable-report completion) are described as
+   EIN design, publishable-report completion) are described as
    open with owners and next evidence defined.
 2. Closed items keep their evidence links; closure is not a
    license to delete the trail.

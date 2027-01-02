@@ -1,5 +1,11 @@
 # Pending Decisions — Operator Rulings Needed (2026-12-31)
 
+> **STATUS 2027-01-01: ALL ITEMS RULED.** The operator delegated the sitting
+> ("saare ke saare decisions lena start kar!") and every item below was ruled
+> and recorded in `decision-log-detail.md` as **D-72…D-81**, with the Grill
+> Transformer park recorded as **D-71**. This page stays as the record of the
+> questions asked; the rulings themselves are in the decision log.
+
 One page, everything waiting on the operator, so the rulings can be given in
 one sitting and the millions-of-LOCs track opens. Each item states the
 question, the options, the recommendation, and the blast radius of the
@@ -48,7 +54,7 @@ append-only, next free id D-71 onwards).
 - **Recommendation:** shared weights + shared-KV (the memory argument is the
   entire point of looped inference at 1.0 BPW).
 
-### P-5. EAIN — scope, stack, benches (T7.1–T7.3)
+### P-5. EIN — scope, stack, benches (T7.1–T7.3)
 - **Question:** which implementable subset; which of the 3 parallel stacks;
   whether to wire CS-Bench/D&CC-Bench/MQC-Bench parity now.
 - **Recommendation:** implement the per-unit importance/decay + thresholded

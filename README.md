@@ -6,10 +6,13 @@
   **One superproject. Two components. One exact goal.**
 
   Fusion is the umbrella over the C++20 quantization engine (Transformers-Fusion) and the Windows
-  launcher workspace (CodeFusion). It owns the decision log, the grind tree, the telemetry, the
-  research index and the publishable documentation. Living counts in this README are verified
-  against the live tree (latest audit 2026-12-29) with the commands in the colophon; dated
-  historical sections keep their era labels.
+  launcher workspace (CodeFusion). It owns the detailed documentation set that carries the
+  decision log (`docs/decisions-and-rules/decision-log-detail.md`), the grind tree and telemetry
+  (`docs/telemetry-and-planning/grind-dashboard-detail.md`), the research index
+  (`docs/research-and-theorems/research-index-detail.md`), and the blueprint and master-plan
+  mechanisms (`docs/architecture/blueprint-masterplan-detail.md`). Living counts in this README
+  are verified against the live tree (latest audit 2026-12-29) with the commands in the colophon;
+  dated historical sections keep their era labels.
 
   <p>
     <a href="#-table-of-contents"><b>TOC</b></a> •
@@ -36,18 +39,21 @@
 
 ```powershell
 # The three-repo reality
-git submodule status          # live pins (see .gitmodules for URLs and branch)
+git submodule status          # live pins: transformers 52f52a5c, code 3213e9dc7 (2026-12-29 audit)
 node code/scripts/rebrand/check-consistency.mjs   # 13-check launcher gate
-# Plan-record instruments live in the plan tree named by AGENTS.md;
-# presence is checked per checkout (see docs/telemetry-and-planning/).
+# Detailed instruments, distilled into this repo from the snapshot mirror:
+#   docs/decisions-and-rules/decision-log-detail.md
+#   docs/telemetry-and-planning/grind-dashboard-detail.md
+#   docs/research-and-theorems/research-index-detail.md
+#   docs/architecture/blueprint-masterplan-detail.md
 ```
 
 ---
 
 > **Status:** experimental superproject under active development. Component revisions are
 > pinned. **For users and contributors:** start with the commands below, then `docs/README.md`;
-> the decision log, plan and telemetry live in the plan record named by `AGENTS.md` (presence
-> checked per checkout; see `docs/telemetry-and-planning/README.md` for the verified finding).
+> the decision-log detail, grind/dashboard detail, research-index detail, and blueprint detail
+> pages linked above carry the full distilled records in this repository.
 
 ---
 
@@ -59,7 +65,7 @@ node code/scripts/rebrand/check-consistency.mjs   # 13-check launcher gate
 - [The Context-Recovery Contract](#-the-context-recovery-contract)
 - [Research Foundation](#-research-foundation)
 - [Architecture](#-architecture)
-- [The Decision Log (D-01..D-33)](#-the-decision-log-d-01--d-33)
+- [The Decision Log (D-01..D-65)](#-the-decision-log-d-01--d-65)
 - [The Mathematics](#-the-mathematics)
 - [Theorems and Proofs](#-theorems-and-proofs)
 - [The Documentation Programme (D-31)](#-the-documentation-programme-d-31)
@@ -92,10 +98,15 @@ exact, the counts are exact, the goal is exact.
   `.0 / .25 / .50 / .75` grid.
 - **One registry**: `arch/windows.json` is the single source of truth for the launcher's nine
   seats; aliases resolve to exactly one part.
-- **One decision log**: D-01..D-33, append-only, every rule with provenance and trace.
-- **One grind tree**: T1..T15, one item to 100% before the next starts.
+- **One decision log**: snapshot detail D-01..D-65 in
+  `docs/decisions-and-rules/decision-log-detail.md`, append-only, every rule with provenance;
+  the living log extends beyond the snapshot.
+- **One grind tree**: T1..T15 in `docs/telemetry-and-planning/grind-dashboard-detail.md`,
+  one item to 100% before the next starts.
 - **Ten security audits**, each producing a finding, a severity, a fix and a regression test.
-- **A 512-page publication** in PDF and DOCX, built from the same facts as this README.
+- **A long-form publication programme** (the 512-page target is programme-era wording;
+  build material is excluded from the documentation sets by ruling and page counts are
+  quoted only from live verification runs — see `docs/publication/README.md`).
 
 ### Why?
 
@@ -117,8 +128,9 @@ Three failure modes kill AI infrastructure projects, and Fusion is built against
    size estimate downstream. Fusion's answer: the name is the contract (D-03), and 27
    name-vs-wire gaps were rewired, not renamed.
 2. **The silently open task.** A defect list that lets items fade into prose loses track. The
-   answer: DEFECTS.md stays the ledger, and the grind tree checkboxes leave nothing open
-   without a line that says so.
+   answer: the defect register stays the ledger (flow distilled in
+   `docs/telemetry-and-planning/grind-dashboard-detail.md`), and the grind tree checkboxes
+   leave nothing open without a line that says so.
 3. **The unexplainable product.** A capability without documentation is unfinished — the
    publication package, the three READMEs and the theorem note are deliverables, not
    afterthoughts.
@@ -135,7 +147,7 @@ Fusion is the superproject that turns three repositories into one product:
 
 | Repository | Role | Contents |
 |---|---|---|
-| `fusion/` (this repo) | the superproject | plan, decisions, telemetry, research, publication |
+| `fusion/` (this repo) | the superproject | decisions, telemetry, research, blueprint detail pages under `docs/`, publication programme |
 | `transformers/` | the engine | C++20 quantization, training, inference, serving |
 | `code/` | the launcher workspace | Launcher Desktop, nine component seats, payloads |
 
@@ -154,10 +166,11 @@ visible.
 
 | Instrument | Path | What it answers |
 |---|---|---|
-| Dashboard | Plan-record telemetry (presence-checked; see `docs/telemetry-and-planning/README.md`) | live state: heads, gates, dirt, ledger |
-| Grind tree | Plan-record telemetry (presence-checked) | what is next, with sub-to-dos |
-| Decision log | Summarized in `docs/decisions-and-rules/README.md`; canonical text in the plan record | every binding rule, with provenance |
-| Research index | Summarized in `docs/research-and-theorems/README.md`; register in the plan record | what was studied and what it proved |
+| Dashboard | `docs/telemetry-and-planning/grind-dashboard-detail.md` | live state: heads, gates, dirt, ledger (snapshot structure and discipline; live gate state only from an actual run) |
+| Grind tree | `docs/telemetry-and-planning/grind-dashboard-detail.md` | what is next, with sub-to-dos (T1..T15 snapshot digest with era labels) |
+| Decision log | `docs/decisions-and-rules/decision-log-detail.md` (summary: `docs/decisions-and-rules/README.md`) | every binding rule D-01..D-65, with provenance and status |
+| Research index | `docs/research-and-theorems/research-index-detail.md` (summary: `docs/research-and-theorems/README.md`) | what was studied (R-01..R-18) and what it proved, with evidence labels |
+| Blueprint and master plan | `docs/architecture/blueprint-masterplan-detail.md` | mechanisms: loop taxonomy, G/S, NCM, DSpine, EIN, context rot, K-shift |
 
 The dashboard is regenerated, not hand-edited. The todo tree and the decision log are edited by
 hand and then reflected in the dashboard. The archive is reference-only: it preserves deleted
@@ -172,15 +185,25 @@ and the live tree, in this order:
 1. `docs/README.md` — the three-set map, binding placements, and
    reading paths for every topic.
 2. `docs/architecture/README.md` — repository topology from the
-   live submodule file, component boundaries, and the
-   plan-record presence finding (verified: the plan tree named by
-   rule files was absent in the audit tree; its record set is
-   held in the operator snapshot and summarized under `docs/`).
+   live submodule file and component boundaries; then
+   `docs/architecture/blueprint-masterplan-detail.md` — the
+   blueprint, the master-plan completion loop, and the mechanisms
+   registry (loop taxonomy, G/S, NCM, DSpine, EIN, context rot),
+   distilled from the operator snapshot mirror.
+   (Verified presence finding: no plan-record folder exists in
+   this checkout, so the detail pages under `docs/` are the
+   in-repository homes of those records.)
 3. `docs/decisions-and-rules/README.md` — how binding rulings are
-   recorded, with the digest and supersession honesty rules; the
-   canonical log lives in the plan record (presence-checked).
+   recorded; then `docs/decisions-and-rules/decision-log-detail.md`
+   — the full per-decision digest D-01..D-65 with dates and status.
 4. `docs/telemetry-and-planning/README.md` — dashboards, grind
-   discipline, and defect flow, with the same presence rules.
+   discipline, and defect flow; then
+   `docs/telemetry-and-planning/grind-dashboard-detail.md` — the
+   grind tree, dashboard structure, census method, and defect
+   register flow in detail.
+5. `docs/research-and-theorems/README.md` — research summaries;
+   then `docs/research-and-theorems/research-index-detail.md` —
+   the full R-01..R-18 index with evidence labels and audit slots.
 
 The contract exists because the project is larger than one context window and older than one
 session. A reader who skips the order tends to re-litigate a closed decision or to re-open a
@@ -188,7 +211,7 @@ finished task. A reader who follows the order can name the current state, the ne
 the rule that constrains it — from documents that exist in this repository.
 
 ```text
-# Plan-record instruments run only in trees containing them (presence-checked).
+# Re-read live counts before quoting them; detail pages carry the snapshot records.
 wc -l README.md code/README.md transformers/README.md   # current file lengths, re-read live
 ```
 
@@ -213,19 +236,21 @@ internal anchors are the project's own audit trail.
 
 ### The internal research record
 
-The research index tracks 18 items (R-01..R-18). The audit-ready half: the master-plan loop
+The research index tracks 18 items (R-01..R-18; full detail in
+`docs/research-and-theorems/research-index-detail.md`). The audit-ready half: the master-plan loop
 (R-01: 117-row source coverage map, 13 gaps, KAT inventory, 156 line-anchors, 7-tree audit,
 8 decision gates, arXiv re-resolve 67/67), loop transformers research (R-02: three loop shapes,
-G/S formulations as master plan §5c.6), the traditional baseline (R-03), Track A ladder (R-04),
-CodeFusion per-part research (R-05: 64 sections × 32 lines of prose), the seven-seat
-reverse-engineering record (R-06), the effort-slider RE (R-07: `dsh-claude-effort-slider`
+G/S formulations as master plan §5c.6), the traditional baseline (R-03), Track A ladder (R-04;
+69-format wording in its snapshot title — live count 156), CodeFusion per-part research (R-05:
+64 sections × 32 lines of prose), the seat reverse-engineering record (R-06; nine live seat
+folders, seven registry parts), the effort-slider RE (R-07: `dsh-claude-effort-slider`
 v0.9.4, 38/38 tests), Claude Code effort-slider archaeology (R-08), deleted-docs recovery
-(R-09: 288 files into the archive) and the workspace rename (R-10).
+(R-09: 288 files into the archive at snapshot time) and the workspace rename (R-10).
 
 The open half: INT × FP programme (R-11), loop quantization Track B (R-12 — never implemented
 anywhere; the published numbers sit near 4 BPW, the gap at 1.5 BPW on a looped model is the
 project's intersection thesis), mix quantization (R-13), NCM Appendix F.1.1 + I read (R-14),
-EAIN (R-15), Inferno deep breakdown (R-16), the long-form publication programme (R-17 —
+EIN (R-15), Inferno deep breakdown (R-16), the long-form publication programme (R-17 —
 build artefacts excluded from the documentation sets by ruling; see the publication section
 below), the three READMEs (R-18 — refreshed; current counts re-read live), and VL-JEPA
 (arXiv:2512.10942 — deep research recorded 2026-12-18, implementation later and gated).
@@ -240,10 +265,10 @@ blindness). A Track-B design that ignores either reproduces the published failur
 
 | Pin | Value |
 |---|---|
-| `code` submodule | `1e72c52e0f3ffd72fbc6ba994fda0f4a6d63911a` (`recovery-2026-11-01-10-g1e72c52e0`) |
-| `transformers` submodule | `28373ed262b5347b2223323416fd9037e02c77bf` (`heads/main`) |
+| `code` submodule | `3213e9dc782ae7345404dee1f965427f9b7d4353` (`heads/main`; 2026-12-29 audit, `git submodule status`) |
+| `transformers` submodule | `52f52a5c8a820f250f95f09cdd8c95fbfa08b883` (2026-12-29 audit, `git submodule status`) |
 | Branch | `main` on all three (`.gitmodules` is the source of truth) |
-| Remotes | `origin-corps/code.git`, `origin-corps/transformers.git` |
+| Remotes | `origin-labs-ai/code.git`, `origin-labs-ai/transformers.git` (per `.gitmodules`) |
 
 The submodule pins are commits, not branches. A component change lands in the component first;
 the superproject then records the new pin and the cross-repository consequence. The pin update
@@ -253,39 +278,45 @@ hidden; the operator decides when to commit it.
 ### The two components at a glance
 
 **The engine** (`transformers/`): C++20, CMake, Ninja + clang builds (`build-norm/`).
-156 live formats (`FORMAT_COUNT = 156`, `types.h`), the registered test set defined by
-`tests/CMakeLists.txt` (count with `ctest -N` on a configured tree) including the codec
-fuzz corpus over the live ladder. Security audit 1/10 complete (quant wire path, 23/0
-regression). Build gate: configure with CMake + Ninja, then
+156 live formats (`FORMAT_COUNT = 156`, `types.h`), 164 public header files (165 entries
+including the `detail/` directory), `tests/` 152 entries excluding `CMakeLists.txt`
+(153 files listed in total; the registered set is defined by `tests/CMakeLists.txt` — count
+with `ctest -N` on a configured tree) including the codec fuzz corpus over the live ladder.
+Source folders at the audit: `src/codec` 22, `src/kernel` 11, `src/backend` 21 files plus
+`shaders/`, `src/math` 6, `src/model` 33 files (34 entries), `src/inference` 14,
+`src/trainer` 29; `tools/` 28 files; `inferno/` 5 files; `engines/` holds `inference`,
+`quant`, and `trainer` (dense, moe, multimodal). Security audit 1/10 complete (quant wire
+path, 23/0 regression, dated 2026-11-13). Build gate: configure with CMake + Ninja, then
 `ctest --test-dir build-norm -C Release` (see Verification & reproduction below).
 
 **The launcher** (`code/`): 9 folders, 7 registry parts, 2 utility trees (merger, vs-ext).
 Aliases Lite → Plus → Pro → Studio → Max → Ultra (retired `#` for GSX-CLI). Registry:
-`arch/windows.json`. Gate: 13/13 consistency checks. Payloads: 79 skill dirs (49 original +
-29 `ds-*` + hallmark), 4 extras zips. Onyx's executable is `Onyx.exe` (the RE'd Qoder build is
-retired; VS Code OSS 1.147.0 source is Onyx's present content).
+`arch/windows.json`. Gate: 13/13 consistency checks. Payloads: 954 skill directories /
+6,959 files, 4 extras zips (7 entries in `extras/` including manifest, README, and the
+extracted tree). Onyx's executable is `Onyx.exe` (the RE'd Qoder build is retired;
+VS Code OSS 1.147.0 source is Onyx's present content).
 
 ### The engine's internal structure
 
 ```
 transformers/
-├─ include/quant/        public headers — types.h (138-format registry), format_compat.h
+├─ include/quant/        public headers — types.h (156-format registry), format_compat.h
 ├─ src/
-│  ├─ codec/             block_codec, quant_format, codebook, scale fitting
-│  ├─ kernel/            SIMD kernels (txn_delta, attention, matmul)
-│  ├─ model/             transformer, kv_cache, attention, additive_delta_attention
-│  ├─ inference/         generator, paging, serving
-│  ├─ engines/trainer/   dense + MoE + multimodal trainer sources
+│  ├─ codec/             block_codec, quant_format, codebook, scale fitting (22 files)
+│  ├─ kernel/            SIMD kernels (txn_delta, attention, matmul) (11 files)
+│  ├─ model/             transformer, kv_cache, attention, additive_delta_attention (33 files)
+│  ├─ inference/         generator, paging, serving (14 files)
+│  ├─ trainer/           trainer core paths (29 files)
 │  ├─ adapters/          tools, qwen35 engine, import bridges
-│  ├─ backend/           GPU compute (D3D12, OpenCL, igpu zero-copy)
+│  ├─ backend/           GPU compute (D3D12, OpenCL, igpu zero-copy) (21 files + shaders/)
 │  ├─ server/            production_core serving
-│  ├─ math/              math library
-│  └─ gle/               the GLE tree (2 files, 406 lines)
-├─ engines/              trainer engines (dense, moe, multimodal)
-├─ tests/                registered tests (CMake-defined) — the conformance surface
+│  ├─ math/              math library (6 files)
+│  └─ gle/               the GLE tree (2 files)
+├─ engines/              inference, quant, trainer (trainer: dense, moe, multimodal)
+├─ tests/                registered tests (CMake-defined; 152 entries excl. CMakeLists.txt)
 ├─ bench/                benchmarks — not part of the default test run
-├─ inferno/              the Inferno kernel + training engine
-└─ tools/                CLI tools
+├─ inferno/              the Inferno kernel + training engine (5 files)
+└─ tools/                CLI tools (28 files)
 ```
 
 ### The launcher's internal structure
@@ -295,17 +326,17 @@ code/
 ├─ launcher/             index.html, launch.ps1, window.json — "Launcher" window
 ├─ arch/                 windows.json (registry), brand.ts, layouts.json, README.md
 ├─ windows/
-│  ├─ ingot/             ZCode (Zhipu) source monorepo — 160,239 files (3.9 GB)
+│  ├─ ingot/             ZCode (Zhipu) source monorepo — 160,239 files (3.9 GB, registry contents string)
 │  ├─ onyx/              VS Code OSS source (SOURCE/vscode-main); Qoder build retired
 │  ├─ codeix/            OpenAI Codex MSIX (ui-old, ui-new); browser = Chromix
 │  ├─ gsx-cli/           opencode workspace (MiMoCode source); alias seat retired (#)
 │  ├─ zingma/            Qoder's native Quest/agents window (SOURCE/ extracted)
-│  ├─ sonar/             empty — seat for the reverse-engineered DeepSeek Harness (DSH)
+│  ├─ sonar/             merger/ trees + window.json — DSH seat, not empty live
 │  ├─ zenix/             native Claude Desktop 5.1231.2 (SOURCE/ extracted)
 │  ├─ merger/            merged window utility (windows.lnk)
 │  └─ vs-ext/            VS Code extension utility tree
-├─ payloads/             skills (79 dirs), extras (4 zips), agents/bundled/plugins (empty seats)
-├─ scripts/rebrand/      rename, sync, consistency tooling
+├─ payloads/             skills (954 dirs / 6,959 files), extras (4 zips), agents/commands/hooks/loops/mcps/mods/plugins/settings
+├─ scripts/rebrand/      rename, sync, consistency tooling (12 files at audit)
 └─ BRAND.md              what is decided and what is not
 ```
 
@@ -322,18 +353,21 @@ code/
 | 7 | `window.json` files are derived, not hand-edited | manual drift of derived files |
 | 8–13 | folder-level facts (contents, status, exe) | seat-level drift |
 
-The gate is not advisory. A red gate stops the step and is recorded in the dashboard where the
-plan record is present. The seven plan verifiers (verify_step1, step2_fix2_verify, step3_verify,
-step3_subanchors, verify_step5 with 65 checks, step6_audit, arxiv_recheck) run from the plan
-record's scratch tree when present and record their exit codes in the dashboard; a red verifier
-is visible, not averaged away. Presence of that tree is checked per checkout (see
-`docs/telemetry-and-planning/README.md`).
+The gate is not advisory. A red gate stops the step and is recorded in the dashboard record
+(distilled in `docs/telemetry-and-planning/grind-dashboard-detail.md`). The seven snapshot
+plan verifiers (verify_step1, step2_fix2_verify, step3_verify, step3_subanchors, verify_step5
+with 65 checks, step6_audit, arxiv_recheck) are recorded history in that detail page with
+their era exit codes; a red verifier is visible, not averaged away. Live gate state today is
+only ever quoted from an actual run in this checkout (launcher gate above; engine `ctest`
+on a configured tree).
 
-## 📜 The Decision Log (D-01..D-33)
+## 📜 The Decision Log (D-01..D-65)
 
 The decision log is the constitution: append-only, every rule with provenance and trace. The
-digest below carries each rule distilled; the full text lives in the plan-record decision log
-(snapshot mirror: D-01..D-65 headings; the living log extends beyond the snapshot — see
+digest below carries D-01..D-33 distilled; the full per-decision detail for D-01..D-65 (dates,
+status, supersession chains) lives in
+`docs/decisions-and-rules/decision-log-detail.md` (distilled from the snapshot mirror;
+the living log extends beyond the snapshot — see also
 `docs/decisions-and-rules/README.md`).
 
 ### The quantization rules (D-01..D-14)
@@ -380,9 +414,11 @@ must never silently change encoder effort.
 12-iteration golden-section → FP16 snap ±6 sweep, in Q3/Q6/Q12 + Q2/Q4. Acceptance: `Q_12 ≥`
 old K_H within margin; the `Q_G_12 < Q_G_8` inversion gone.
 
-**D-13 · MX quarantine.** The 14 MX formats are quarantined: kept, registry-marked, documented
-as catastrophic (2-iteration-LS tier allocator, −21..−37 dB), excluded from dominance claims,
-not deleted — wire/persistence contracts hold. `Q_G_MX_3_5` rewires 3.78125 → 3.50.
+**D-13 · MX quarantine (D-13 era set).** The 14 MX formats of that era are quarantined: kept,
+registry-marked, documented as catastrophic (2-iteration-LS tier allocator, −21..−37 dB),
+excluded from dominance claims, not deleted — wire/persistence contracts hold.
+`Q_G_MX_3_5` rewires 3.78125 → 3.50. Later waves expanded the MX grid and the Gate-Lift
+lifecycle governs it now (see the decision-log detail page, D-35/D-38).
 
 **D-14 · Bench honesty.** Every printed bench number is measured, not hardcoded; every
 comparison uses one byte basis. `write_quant_mixed` honors `target_bpw`; the `pick(rs, q_ids, 7)`
@@ -692,7 +728,7 @@ The roadmap is the TODO-TREE in narrative form. The order is deliberate:
 2. **T10 READMEs** — live counts refreshed 2026-12-06 (see Current state below).
 3. **T13 publication** — the 512-page PDF + DOCX book, next round.
 4. **T1–T8 grind** — loop transformers, baseline, ladder, loop quant, mix quant, NCM/DSpine,
-   EAIN, Inferno — continues in parallel where it does not block.
+   EIN, Inferno — continues in parallel where it does not block.
 5. **T11/T12** — archive mining and the PDF completeness audit, queued after the grind.
 6. **T15** — verification and telemetry, runs throughout.
 
@@ -706,7 +742,7 @@ The roadmap is the TODO-TREE in narrative form. The order is deliberate:
 | T4 · Loop Quantization | LoopQ/LoopQuant feasibility at 1.5 BPW → Track B spec | open (world-first target) |
 | T5 · Mix Quantization | mixed-format literature + MX ruling (D-13) | open |
 | T6 · DSpine × NCM | NCM full read (F.1.1 + I) + merger design | T6.3 (V20 fix) done; rest open |
-| T7 · EAIN | scope + stack choice + bench wiring | open |
+| T7 · EIN | scope + stack choice + bench wiring | open |
 | T8 · Inferno breakdown | file-by-file kernel + training-engine audit, audits 4–10 | open |
 | T9 · Cross-cutting | dashboard every step, 7 verifiers green, ledger tags | runs throughout |
 | T10 · READMEs | living counts re-read from live sources; every statement regenerated from current truth | refreshed in the 2026-12-29 audit (156 formats; registered set per CMake; plan-record references resolved via `docs/` summaries) |
@@ -1143,9 +1179,9 @@ live checkboxes.
 | T6.2 | DSpine 3c spec x NCM 3b spec — merger design, one generation mechanism doc |
 | T6.3 | V20 code-generator bounds — DONE 2026-11-13 (heap buffer, loud gate, 12 regressions) |
 | T6.4 | security audit 3/10 — generation paths (V20 class: JIT-emitted C++ bounds) |
-| T7.1 | EAIN scope: per-unit importance/decay, thresholded activation, local plasticity |
-| T7.2 | EAIN stack choice ruling — which of the 3 parallel stacks |
-| T7.3 | EAIN bench wiring (CS-Bench / D&CC-Bench / MQC-Bench parity targets) |
+| T7.1 | EIN scope: per-unit importance/decay, thresholded activation, local plasticity |
+| T7.2 | EIN stack choice ruling — which of the 3 parallel stacks |
+| T7.3 | EIN bench wiring (CS-Bench / D&CC-Bench / MQC-Bench parity targets) |
 | T8.1 | full Inferno kernel + training-engine breakdown (file-by-file, call graph) |
 | T8.2 | security audits 4-10 across Inferno |
 | T8.3 | gap review vs origin requirement — close every miss |
@@ -1313,10 +1349,13 @@ retired (`#`) and maps to no part. Chromix is not a part — it is the browser i
 
 ## ❓ FAQ
 
-**Why 138 formats?**
-Because the live enum says 138 (`FORMAT_COUNT = 138`, `types.h`) on the .0/.25/.50/.75
-grid. D-59 plans 15 more formats (target 153) in the next ladder wave, appended after the
-current id space with no renumbering; the §1.0 budget argument survives as design note D-22a.
+**Why 156 formats?**
+Because the live enum says 156 today (`FORMAT_COUNT = 156`, `types.h`, progression
+138 → 153 → 154 → 156 per the header comment) on the .0/.25/.50/.75 grid. The ladder grew
+through recorded decisions (K-shift expansion, ladder-completeness spec, later additions),
+appended after the existing id space with no renumbering; the §1.0 budget argument survives
+as design note D-22a. Verify with
+`grep FORMAT_COUNT transformers/include/quant/types.h` before quoting any total.
 
 **Why is the GRP base "fake grouping"?**
 It is not fake — it is honest: at `B.00` the budget proof (D-22a) shows zero bits remain for
@@ -1461,7 +1500,7 @@ dashboard 99, session plan 371, master plan 3,180, retry queue
 | R-12 | Loop Quantization (Track B) - never implemented anywhere |
 | R-13 | Mix Quantization |
 | R-14 | NCM - Next-Concept Modeling (arXiv 2610.14162) |
-| R-15 | EAIN (Enhanced Artificial Intelligence Neurons) |
+| R-15 | EIN (Enhanced Intelligence Neurons) |
 | R-16 | Inferno (kernel + training engine) |
 | R-17 | Publishable research report (PDF + DOCX, 512 pages) |
 | R-18 | The three project READMEs (publishable depth) |
@@ -2012,10 +2051,11 @@ evidence, not a transfer of rights. When in doubt, ask the maintainer before red
 
 ## 📝 Changelog
 
-**2026-12-06 · Documentation refresh.** Headline counts across the three READMEs re-verified
-against the live tree (138 formats, 85 registered tests); authoring-process notes removed so the
-documents read as product documentation for users and contributors. Next: the 512-page PDF +
-DOCX publication with tables, contents, formulas, theorems, proofs and OCR-searchable text.
+**2026-12-06 · Documentation refresh (historical).** Headline counts across the three READMEs
+were re-verified against the live tree at that time (138 formats, 85 registered tests then);
+authoring-process notes were removed so the documents read as product documentation for users
+and contributors. Superseded by the 2026-12-29 source-of-truth audit and the gauntlet
+regeneration (156 formats; registered set per CMake counted via `ctest -N`).
 ---
 
 ## Complete feature and research map (2026-12-18)
@@ -2103,11 +2143,11 @@ progress and will be fixed forward, in the open, as their own
 | Loop Quantization (Track B) | Never implemented anywhere; the project's flagship open gap (see Loop Quant below) |
 | NCM integration | Research adopted incrementally by default; full fused generation head is a downstream sweep, not a finished feature |
 | DSpine integration | Speculative-decoding machinery exists; DSpine drafters and exact checkpoint ids must be verified at landing time |
-| EAIN neuron unit | Literature-grounded design recorded; the full unit (liquid time constants, two compartments, neuromodulated plasticity) is research-phase work |
+| EIN neuron unit | Literature-grounded design recorded; the full unit (liquid time constants, two compartments, neuromodulated plasticity) is research-phase work |
 | MX overhaul (Gate-Lift) | Quarantined family being overhauled in place under recorded lifecycle; dominance claims stay excluded until measured |
 | Quality iteration wave (D-61) | Floor/ceiling/monotonicity programme with measured acceptance; honest caps stated until measured |
 | G-SHIFT and MX-SHIFT waves (D-60) | Declared future waves with operator-defined scope at wave start |
-| Continual-learning unification | Three parallel stacks exist; consolidation was explicitly rejected, so choosing the EAIN base stack remains an open design decision |
+| Continual-learning unification | Three parallel stacks exist; consolidation was explicitly rejected, so choosing the EIN base stack remains an open design decision |
 | Flagship Sunforge models (D-65) | Scope declared as a planning target (Haiku/Luna-class project names, large sparse MoE target); not trained artifacts |
 
 ### NCM × DSpine: the two generation mechanisms
@@ -2141,9 +2181,9 @@ and loop steps (DSpine needs a stable target to draft for). The
 CodeFusion harness keeps owning variable-length, tool-using,
 open-ended behaviour; neither mechanism replaces the agent loop.
 
-### EAIN: Enhanced Artificial Intelligence Neurons
+### EIN: Enhanced Artificial Intelligence Neurons
 
-EAIN is the hybrid neuron programme: one digital unit that holds a
+EIN is the hybrid neuron programme: one digital unit that holds a
 fast working state and a persistent state, updates continuously,
 and consolidates permanently important experience. The literature
 basis recorded in the master plan is specific:
@@ -2159,7 +2199,7 @@ basis recorded in the master plan is specific:
 
 Honest ceiling, recorded in the plan and repeated here: temporal
 computation in naive recurrent training can be largely
-gradient-irrelevant, so EAIN's benefit is not expected from adding
+gradient-irrelevant, so EIN's benefit is not expected from adding
 spikes for their own sake. The recorded bet is on liquid time
 constants (expressivity) and neuromodulated plasticity (what
 learns when), where measured gains are reported. The concrete
@@ -2207,7 +2247,7 @@ the full Fisher/anchor engine, a hand-rolled stability-plasticity
 rule in the adapters tree that the plan recorded as never
 instantiated, and a third trainer entry point — and consolidation
 of them was **explicitly rejected by operator ruling**. They stay
-parallel; deciding which stack EAIN sits on is an open design
+parallel; deciding which stack EIN sits on is an open design
 decision, not a cleanup to perform unasked. The plan also records
 a stability-plasticity hook found declared-but-dead (zero call
 sites workspace-wide at audit time); re-verify against live code
@@ -2316,7 +2356,7 @@ sections keep their era labels.
 | Sunforge native low-bit training waves | Programme recorded and measurement-gated; flagship scope declared, not trained |
 | MX Gate-Lift overhaul | Lifecycle recorded; dominance eligibility still gated on benches (quarantine honesty retained) |
 | NCM/DSpine integration | Generation-side programmes recorded; incremental adoption path defined, fused implementation pending |
-| EAIN unit | Literature-grounded design recorded; unit implementation is research-phase work |
+| EIN unit | Literature-grounded design recorded; unit implementation is research-phase work |
 | Continual stacks | Three parallel stacks remain by explicit no-consolidation ruling; base-stack choice open |
 | Backend verification | Host-blocked and incomplete-source rows remain in the matrix until host/SDK evidence exists |
 | Publishable long-form programme | Excluded from documentation sets by ruling; programme state lives in the plan record, not here |
@@ -2356,7 +2396,7 @@ Remaining work, honestly inventoried (detail in the
 Latest-commit audit section above): VL-JEPA implementation
 (research recorded, gated plan written, zero JEPA code in engine
 sources at audit), Loop Quantization Track B, Sunforge training
-waves, MX Gate-Lift overhaul, NCM/DSpine integration, EAIN unit,
+waves, MX Gate-Lift overhaul, NCM/DSpine integration, EIN unit,
 continual-stack base choice, host-blocked backend verification
 rows, and the long-form publication programme.
 

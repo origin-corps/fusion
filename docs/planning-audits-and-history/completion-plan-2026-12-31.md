@@ -79,7 +79,7 @@ it and tracks only the deltas.**
 - [ ] D4. T4.1 – T4.4 (**Loop Quantization — Track B, world-first**)
 - [ ] D5. T5.1 – T5.3 (mix-quant research + MX ruling + audit 2)
 - [ ] D6. T6.1, T6.2, T6.4 (NCM appendix, merger design, audit 3)
-- [ ] D7. T7.1 – T7.3 (EAIN scope, stack, benches)
+- [ ] D7. T7.1 – T7.3 (EIN scope, stack, benches)
 - [ ] D8. T8.1 – T8.3 (Inferno breakdown + audits 4–10 + gap review)
 - [ ] D9. T11.1 – T11.3 (archive mining into the repo docs)
 - [ ] D10. T12.1 – T12.4 (PDF audit + recovery)
